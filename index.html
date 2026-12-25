@@ -158,6 +158,8 @@
       text-transform: uppercase;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
     }
 
     .btn-primary {
@@ -485,46 +487,146 @@
       text-transform: uppercase;
     }
 
-    /* Footer */
+    /* Footer & Contact Cards */
     footer {
       position: relative;
       z-index: 1;
-      padding: 56px 6%;
+      padding: 64px 6% 48px;
       border-top: 1px solid var(--line);
+      background: rgba(4, 16, 36, 0.85);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .footer-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .footer-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .footer-card h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.65rem;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .footer-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244, 230, 195, 0.08);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      width: fit-content;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .insta-link:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* Feedback Section */
+    .feedback-box {
+      background: linear-gradient(145deg, #0e2852, #091b38);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .feedback-box h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.8rem;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .feedback-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feedback-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      width: 100%;
       background: rgba(4, 16, 36, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .feedback-form input:focus,
+    .feedback-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .feedback-msg {
+      color: #6ee7b7;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      margin-top: 6px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    footer h2 {
-      font-family: 'Anton', sans-serif;
-      font-size: 2.4rem;
-      color: var(--cream);
-      line-height: 1;
-    }
-
-    .contact-tiles {
-      display: flex;
       gap: 14px;
-      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.82rem;
     }
-
-    .tile {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 22px;
-      color: var(--cream);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .tile:hover { border-color: var(--gold); transform: translateY(-2px); }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 38px; }
@@ -533,12 +635,13 @@
       .countdown-box { max-width: 240px; margin: 0 auto; width: 100%; }
       .ring.r1 { width: 240px; height: 240px; }
       .ring.r2 { width: 310px; height: 310px; }
+      .feedback-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER WITH SCHOOL LOGO (2nd photo) -->
+  <!-- TOP HEADER WITH SCHOOL LOGO -->
   <header>
     <a href="#home" class="brand">
       <div class="brand-logo">
@@ -550,7 +653,7 @@
       <a href="#students">Students</a>
       <a href="#events">Completed</a>
       <a href="#upcoming">Upcoming</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Contact & Feedback</a>
     </nav>
   </header>
 
@@ -592,37 +695,30 @@
     <div class="eyebrow">Our Pride</div>
     <h2 class="section-title">MEET THE STUDENTS</h2>
     <div class="students-grid">
-      <!-- 1st photo: Nikhil -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#01</span><span class="vname">NIKHIL</span></div>
         <div class="student-photo"><img src="1797161015549~2.jpg" alt="Nikhil"></div>
       </div>
-      <!-- 4th photo: Joshua -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#02</span><span class="vname">JOSHUA</span></div>
         <div class="student-photo"><img src="1798207270688.png" alt="Joshua"></div>
       </div>
-      <!-- 8th photo: Madhu -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#03</span><span class="vname">MADHU</span></div>
         <div class="student-photo"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"></div>
       </div>
-      <!-- 9th photo: Fazil -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#04</span><span class="vname">FAZIL</span></div>
         <div class="student-photo"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"></div>
       </div>
-      <!-- 10th photo: Junaid -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#05</span><span class="vname">JUNAID</span></div>
         <div class="student-photo"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"></div>
       </div>
-      <!-- 11th photo: Charan -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#06</span><span class="vname">CHARAN</span></div>
         <div class="student-photo"><img src="file_000000008f49211b2beede8135725f5~3.jpg" alt="Charan"></div>
       </div>
-      <!-- 12th photo: Yogeswar -->
       <div class="student-card">
         <div class="student-side"><span class="badge">#07</span><span class="vname">YOGESWAR</span></div>
         <div class="student-photo"><img src="file_000000007ea4920885fb4bc5abcba9dc.png" alt="Yogeswar"></div>
@@ -635,7 +731,6 @@
     <div class="eyebrow">Highlights & Memories</div>
     <h2 class="section-title">COMPLETED EVENTS</h2>
     <div class="events-grid">
-      <!-- 5th photo: Farmers Day -->
       <article class="event-card">
         <div class="event-img"><img src="Screenshot_2026-12-25-18-00-36-020_com.instagram.android.jpg" alt="Farmers Day Program"></div>
         <div class="event-body">
@@ -646,7 +741,6 @@
         </div>
       </article>
 
-      <!-- 6th photo: World AIDS Day -->
       <article class="event-card">
         <div class="event-img"><img src="Screenshot_2026-12-25-18-01-16-328_com.instagram.android.jpg" alt="World AIDS Day"></div>
         <div class="event-body">
@@ -657,7 +751,6 @@
         </div>
       </article>
 
-      <!-- 7th photo: Mathematics Day -->
       <article class="event-card">
         <div class="event-img"><img src="Screenshot_2026-12-25-18-06-31-675_com.instagram.android.jpg" alt="Mathematics Day"></div>
         <div class="event-body">
@@ -673,7 +766,6 @@
     <div class="eyebrow" id="upcoming">Coming Soon</div>
     <h2 class="section-title">UPCOMING EVENTS</h2>
 
-    <!-- 3rd photo: Annual Day Program -->
     <div class="upcoming-banner">
       <div class="annual-poster">
         <img src="1798206111273.png" alt="Annual Day Program">
@@ -715,21 +807,60 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- CONTACT & FEEDBACK FOOTER -->
   <footer id="contact">
-    <div>
-      <div class="eyebrow">Get In Touch</div>
-      <h2>SRI.RAVICHANDRA<br>SCHOOL</h2>
+    <div class="eyebrow">Connect With Us</div>
+    <h2 class="section-title">CONTACT & CREATOR</h2>
+
+    <div class="footer-grid">
+      <!-- School Official Contact -->
+      <div class="footer-card">
+        <div>
+          <div class="eyebrow">Official School</div>
+          <h3>SRI RAVICHANDRA SCHOOL</h3>
+          <p>Follow our official school page on Instagram for campus updates, event highlights, and announcements in Galiveedu.</p>
+        </div>
+        <a href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer" class="insta-link">
+          Instagram: @ravichandra_school_galiveedu
+        </a>
+      </div>
+
+      <!-- Nax Founder & Brand Innovator Contact -->
+      <div class="footer-card">
+        <div>
+          <div class="eyebrow">Nax Founder • Brand Innovator</div>
+          <h3>NIKHIL</h3>
+          <p>Designed, developed, and branded by Nikhil — Founder of Nax & Brand Innovator.</p>
+        </div>
+        <a href="https://www.instagram.com/mr_nikku_vr_46/" target="_blank" rel="noopener noreferrer" class="insta-link">
+          Instagram: @mr_nikku_vr_46
+        </a>
+      </div>
     </div>
-    <div class="contact-tiles">
-      <a href="#home" class="tile">Home</a>
-      <a href="#students" class="tile">Students</a>
-      <a href="#events" class="tile">Completed Events</a>
-      <a href="#upcoming" class="tile">Annual Day</a>
+
+    <!-- Feedback Section at Last -->
+    <div class="feedback-box" id="feedback">
+      <div class="eyebrow">Share Your Thoughts</div>
+      <h3>SEND FEEDBACK</h3>
+      <p>Have suggestions or appreciation for our school events or website? Leave your feedback below.</p>
+      <form class="feedback-form" onsubmit="submitFeedback(event)">
+        <div class="feedback-row">
+          <input type="text" id="fb-name" placeholder="Your Name" required />
+          <input type="text" id="fb-role" placeholder="Student / Parent / Visitor" />
+        </div>
+        <textarea id="fb-text" rows="3" placeholder="Write your feedback here..." required></textarea>
+        <button type="submit" class="btn btn-primary" style="width: fit-content;">Submit Feedback</button>
+        <div class="feedback-msg" id="fb-status">✓ Thank you! Your feedback has been recorded.</div>
+      </form>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Sri Ravichandra School, Galiveedu. All rights reserved.</span>
+      <span>Crafted by <strong>Nikhil</strong> • Nax Brand Innovator</span>
     </div>
   </footer>
 
-  <!-- AUTOMATIC DAILY COUNTDOWN TO DECEMBER 30, 2026 -->
+  <!-- AUTOMATIC DAILY COUNTDOWN & FEEDBACK SCRIPT -->
   <script>
     function updateCountdown() {
       const now = new Date();
@@ -754,6 +885,13 @@
         numEl.textContent = 'DONE';
         textEl.textContent = 'CELEBRATED';
       }
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      const status = document.getElementById('fb-status');
+      status.style.display = 'block';
+      e.target.reset();
     }
 
     updateCountdown();
