@@ -20,6 +20,7 @@
       --crimson: #e11d1d;
       --crimson-dark: #9e1111;
       --cobalt: #2563eb;
+      --cobalt-bright: #60a5fa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,103 +35,283 @@
 
     /* ================= PRELOADER (0% -> 100% -> hello) ================= */
     #preloader {
-      position: fixed; inset: 0; z-index: 9999; background: #050507;
-      display: grid; place-items: center; transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050507;
+      display: grid;
+      place-items: center;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
     }
     #preloader.hide { transform: translateY(-100%); pointer-events: none; }
     .loader-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .loader-pct { font-family: 'Anton', sans-serif; font-size: clamp(2.8rem, 8vw, 5.2rem); color: var(--cream); }
     .loader-arc {
-      width: 78px; height: 78px; border-radius: 50%;
-      border: 6px solid rgba(239, 233, 220, 0.14); border-top-color: var(--cobalt); border-right-color: var(--gold);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 6px solid rgba(239, 233, 220, 0.14);
+      border-top-color: var(--cobalt);
+      border-right-color: var(--gold);
       animation: spin 0.8s linear infinite;
     }
-    .loader-hello { display: none; font-family: 'Caveat', cursive; font-size: clamp(4.2rem, 12vw, 8rem); color: var(--gold); }
+    .loader-hello {
+      display: none;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(4.2rem, 12vw, 8rem);
+      color: var(--gold);
+    }
 
+    /* ================= KEYFRAME ANIMATIONS ================= */
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes counterSpin { to { transform: rotate(-360deg); } }
-    @keyframes gentleFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
-    @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     @keyframes letterDance {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-9px) rotate(-3deg); }
-      75% { transform: translateY(4px) rotate(3deg); }
+      25% { transform: translateY(-10px) rotate(-3.5deg); }
+      75% { transform: translateY(4px) rotate(3.5deg); }
     }
-    @keyframes cardDance { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
-    @keyframes qDance { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.07); } }
-    @keyframes marqueeSlide { from { transform: translateX(0%); } to { transform: translateX(-50%); } }
+    @keyframes cardDance {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    @keyframes qDance {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.07); }
+    }
+    @keyframes marqueeSlide {
+      from { transform: translateX(0%); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes hiArcBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      40% { transform: translateY(-14px) rotate(4deg) scale(1.06); }
+      70% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+      50% { transform: scale(1.25); box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+    }
 
-    /* ================= HEADER WITH SCHOOL LOGO ================= */
+    /* ================= STICKY HEADER ================= */
     header {
-      position: sticky; top: 0; z-index: 300;
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      padding: 12px 5%; background: rgba(8, 8, 10, 0.92); backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 5%;
+      background: rgba(8, 8, 10, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
     .brand-logo {
-      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
-      border: 2px solid var(--gold); background: var(--cream); flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--cream);
+      flex-shrink: 0;
       animation: gentleFloat 4s ease-in-out infinite;
     }
     .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
     .brand-text strong { display: block; font-family: 'Anton', sans-serif; letter-spacing: 1px; font-size: 1.05rem; }
     .brand-text span { display: block; font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
     nav { display: flex; gap: 14px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.73rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; transition: color 0.2s, transform 0.2s; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.73rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: color 0.2s, transform 0.2s;
+    }
     nav a:hover { color: var(--gold); transform: translateY(-1px); }
 
     /* ================= PART 1: CREAM HERO ================= */
     .part1-hero {
-      background: var(--cream); color: var(--ink); min-height: 86vh;
-      padding: 34px 5% 28px; display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; overflow: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 86vh;
+      padding: 34px 5% 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
     .hero-top, .hero-bottom {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      font-size: 0.76rem; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.76rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      font-weight: 700;
     }
     .hero-bottom { border-top: 1px solid rgba(13, 13, 15, 0.22); padding-top: 14px; }
     .hero-center { text-align: center; margin: 16px 0; }
     .hero-title {
-      font-family: 'Anton', sans-serif; font-size: clamp(3.4rem, 13vw, 10.8rem); line-height: 0.85;
-      text-transform: uppercase; cursor: pointer; display: inline-flex; flex-wrap: wrap; justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3.4rem, 13vw, 10.8rem);
+      line-height: 0.85;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .hero-title span { display: inline-block; animation: letterDance 3.2s ease-in-out infinite; }
     .hero-title:hover, .hero-title.waving { filter: url(#liquid-wave); transform: scale(1.02); }
-    .hero-sub { font-family: 'Anton', sans-serif; font-size: clamp(1.5rem, 4.5vw, 3.2rem); letter-spacing: 6px; margin-top: 10px; text-transform: uppercase; }
-    .hero-pills { margin-top: 16px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+    .hero-sub {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.5rem, 4.5vw, 3.2rem);
+      letter-spacing: 6px;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+    .hero-pills {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
     .spin-seal {
-      width: 92px; height: 92px; border-radius: 50%; border: 1.5px solid var(--ink);
-      display: grid; place-items: center; font-size: 0.6rem; font-weight: 800; letter-spacing: 1.5px;
-      text-transform: uppercase; text-align: center; padding: 8px; animation: spinSlow 14s linear infinite;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px;
+      animation: spinSlow 14s linear infinite;
     }
 
-    /* ================= QUOTE ================= */
+    /* ================= SCHOOL QUOTE ================= */
     .quote-band {
-      padding: 74px 5%; border-bottom: 1px solid var(--line);
-      background: radial-gradient(circle at 50% 0%, rgba(226, 184, 87, 0.16), transparent 65%); text-align: center;
+      padding: 74px 5%;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 0%, rgba(226, 184, 87, 0.16), transparent 65%);
+      text-align: center;
     }
-    .quote-band .kicker { font-size: 0.76rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 700; }
-    .quote-band blockquote { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.22; max-width: 980px; margin: 0 auto 14px; }
-    .quote-band cite { font-style: normal; font-size: 0.84rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .quote-band .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .quote-band blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+      line-height: 1.22;
+      max-width: 980px;
+      margin: 0 auto 14px;
+    }
+    .quote-band cite {
+      font-style: normal;
+      font-size: 0.84rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
     section { padding: 76px 5%; }
-    .eyebrow { font-size: 0.74rem; letter-spacing: 3.2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .section-title { font-family: 'Anton', sans-serif; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 0.95; text-transform: uppercase; margin-bottom: 28px; }
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
 
-    /* ================= FOUNDER & 1-WORK-1-PERSON ================= */
-    .about-grid { display: grid; grid-template-columns: 330px 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
-    .founder-card { background: var(--panel); border: 1.5px solid var(--gold); border-radius: 16px; overflow: hidden; transition: transform 0.35s ease; }
+    /* ================= FOUNDER & 1-WORK-1-PERSON (6 CREATORS) ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+    .founder-card {
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
     .founder-card:hover { transform: translateY(-6px) rotate(-1deg); }
     .founder-card img { width: 100%; height: 375px; object-fit: cover; object-position: top center; display: block; }
-    .founder-meta { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
-    .student-chip { background: var(--cream); color: var(--ink); font-weight: 800; font-size: 0.74rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
-    .about-copy h3 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; text-transform: uppercase; margin-bottom: 12px; }
+    .founder-meta {
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
+    .student-chip {
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .about-copy h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
     .about-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 18px; max-width: 720px; }
     .stats-row { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 14px; }
-    .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
     .stat-box:hover { transform: translateY(-4px); border-color: var(--gold); }
     .stat-box strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.7rem; color: var(--gold); }
     .stat-box span { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
@@ -138,14 +319,30 @@
     .assignment-layout { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 26px; align-items: start; }
     .role-rows { display: grid; gap: 12px; }
     .role-row {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px;
-      display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; cursor: pointer; transition: 0.25s ease;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.25s ease;
     }
     .role-row:hover, .role-row.active { border-color: var(--gold); background: var(--panel-2); transform: translateX(8px); }
     .role-num { font-family: 'Anton', sans-serif; font-size: 1.45rem; color: var(--gold); }
     .role-row h3 { font-family: 'Anton', sans-serif; font-size: 1.35rem; }
     .role-row p { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-    .preview-stage { position: sticky; top: 84px; background: var(--panel); border: 1.5px solid var(--gold); border-radius: 18px; overflow: hidden; transition: transform 0.35s ease; }
+    .preview-stage {
+      position: sticky;
+      top: 84px;
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
     .preview-stage.bump { transform: scale(1.02) rotate(0.8deg); }
     .preview-stage img { width: 100%; height: 390px; object-fit: cover; object-position: top center; display: block; }
     .preview-caption { padding: 18px; }
@@ -154,21 +351,44 @@
 
     /* ================= TAP-TO-INSPECT DRAWER ================= */
     #feature-inspector {
-      display: none; margin: 24px 0; background: var(--panel); border: 1.5px solid var(--gold);
-      border-radius: 16px; padding: 24px; animation: popIn 0.3s ease forwards;
+      display: none;
+      margin: 24px 0;
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+      animation: popIn 0.3s ease forwards;
     }
 
     /* ================= PART 2: CRIMSON SHOWCASE ================= */
     .part2-section { border-top: 3px solid var(--crimson); background: #09090c; }
     .part2-banner {
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark)); color: #fff; border-radius: 24px;
-      padding: 38px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: center; margin-bottom: 28px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      border-radius: 24px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 28px;
     }
-    .part2-banner h2 { font-family: 'Anton', sans-serif; font-size: clamp(2.8rem, 6.8vw, 5.2rem); line-height: 0.92; text-transform: uppercase; margin: 10px 0 12px; }
+    .part2-banner h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 6.8vw, 5.2rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      margin: 10px 0 12px;
+    }
     .part2-tiles { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 14px; }
     .part2-tile {
-      background: rgba(10, 10, 12, 0.78); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 16px;
-      cursor: pointer; animation: cardDance 4.5s ease-in-out infinite; transition: transform 0.25s ease, border-color 0.25s ease;
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      animation: cardDance 4.5s ease-in-out infinite;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
     .part2-tile:nth-child(2) { animation-delay: 0.8s; }
     .part2-tile:nth-child(3) { animation-delay: 1.6s; }
@@ -178,16 +398,56 @@
     .part2-tile span { font-size: 0.78rem; color: #ffd6d6; }
 
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
-    .service-card { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--crimson); border-radius: 14px; padding: 20px; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .service-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
     .service-card:hover { transform: translateY(-5px); border-color: var(--gold); }
     .service-card h3 { font-family: 'Anton', sans-serif; font-size: 1.38rem; margin-bottom: 6px; }
     .service-card p { color: var(--muted); font-size: 0.88rem; }
 
-    .process-stage { background: var(--cream); color: var(--ink); border-radius: 24px; padding: 40px 24px; margin-bottom: 34px; text-align: center; overflow: hidden; }
-    .orbit-wheel { position: relative; width: min(340px, 82vw); height: min(340px, 82vw); margin: 22px auto 6px; display: grid; place-items: center; }
+    .process-stage {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 40px 24px;
+      margin-bottom: 34px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .orbit-wheel {
+      position: relative;
+      width: min(340px, 82vw);
+      height: min(340px, 82vw);
+      margin: 22px auto 6px;
+      display: grid;
+      place-items: center;
+    }
     .orbit-center { font-family: 'Anton', sans-serif; font-size: 2rem; line-height: 0.95; z-index: 2; }
-    .orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed rgba(13, 13, 15, 0.28); animation: spinSlow 18s linear infinite; }
-    .orbit-card { position: absolute; width: 96px; padding: 10px 8px; border-radius: 12px; font-family: 'Anton', sans-serif; font-size: 0.9rem; text-transform: uppercase; color: #fff; animation: counterSpin 18s linear infinite; cursor: pointer; }
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(13, 13, 15, 0.28);
+      animation: spinSlow 18s linear infinite;
+    }
+    .orbit-card {
+      position: absolute;
+      width: 96px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #fff;
+      animation: counterSpin 18s linear infinite;
+      cursor: pointer;
+    }
     .orbit-card.c1 { top: -16px; left: calc(50% - 48px); background: var(--crimson); }
     .orbit-card.c2 { right: -16px; top: calc(50% - 26px); background: var(--ink); }
     .orbit-card.c3 { bottom: -16px; left: calc(50% - 48px); background: var(--crimson-dark); }
@@ -196,8 +456,14 @@
     /* Annual Day Countdown (Days : Hours : Minutes : Seconds) */
     .annual-countdown-banner {
       background: linear-gradient(135deg, #172554, #090d1a);
-      border: 2px solid var(--gold); border-radius: 20px; padding: 26px;
-      display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; margin-bottom: 24px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
     }
     .dhms-grid { display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 10px; }
     .dhms-box { background: var(--cream); color: var(--ink); border-radius: 14px; padding: 14px 8px; text-align: center; }
@@ -205,66 +471,224 @@
     .dhms-box span { font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
 
     .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .work-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.28s ease, border-color 0.28s ease; }
+    .work-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
     .work-card:hover { transform: translateY(-6px); border-color: var(--gold); }
-    .work-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .work-card img { width: 100%; height: 205px; object-fit: cover; display: block; }
     .work-card-body { padding: 18px; }
-    .pill-done, .pill-up { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .pill-done, .pill-up {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
     .pill-done { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
     .pill-up { background: rgba(226, 184, 87, 0.2); color: var(--gold); }
     .work-card-body h3 { font-family: 'Anton', sans-serif; font-size: 1.38rem; margin-bottom: 6px; }
     .work-card-body p { color: var(--muted); font-size: 0.88rem; }
 
-    /* ================= PART 3: COBALT DOT + DOT-MATRIX FLOW ================= */
+    /* ================= PART 3: COBALT DOT + DOT-MATRIX + KINETIC STAGE ================= */
     .part3-section { border-top: 3px solid var(--cobalt); background: #070a12; }
-    .part3-stage { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(37, 99, 235, 0.45); background: #05070d; padding: 36px; }
-    #dot-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; }
+    .part3-stage {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid rgba(37, 99, 235, 0.55);
+      background: #05070d;
+      padding: 40px 32px;
+    }
+    #dot-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.62; pointer-events: none; }
     .part3-inner { position: relative; z-index: 2; }
-    .word-dance-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 10px; }
+    .hi-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hi-arc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      padding: 4px 20px;
+      border-radius: 999px;
+      animation: hiArcBounce 2.8s ease-in-out infinite;
+    }
+    .cobalt-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      margin-left: 6px;
+      vertical-align: middle;
+      animation: dotPulse 2.2s infinite;
+    }
+    .word-dance-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 26px; }
     .dance-word {
-      background: rgba(10, 14, 26, 0.9); border: 1.5px solid var(--cobalt); color: #fff;
-      font-family: 'Anton', sans-serif; font-size: clamp(1.8rem, 4.5vw, 3.2rem); letter-spacing: 1px;
-      padding: 10px 22px; border-radius: 999px; cursor: pointer; transition: 0.25s ease;
+      background: rgba(10, 14, 26, 0.92);
+      border: 1.5px solid var(--cobalt);
+      color: #fff;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      letter-spacing: 1px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.25s ease;
       animation: gentleFloat 3.4s ease-in-out infinite;
     }
     .dance-word:nth-child(2) { animation-delay: 0.5s; }
     .dance-word:nth-child(3) { animation-delay: 1s; }
     .dance-word:nth-child(4) { animation-delay: 1.5s; }
     .dance-word:hover, .dance-word.active { background: var(--cobalt); transform: translateY(-6px) rotate(-2deg); }
-    .cobalt-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--cobalt); margin-left: 6px; vertical-align: middle; }
+
+    .matrix-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .pillar-card {
+      background: rgba(11, 16, 30, 0.88);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .pillar-card:hover { transform: translateY(-5px); border-color: var(--cobalt-bright); }
+    .pillar-card small {
+      display: block;
+      color: var(--cobalt-bright);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pillar-card h3 { font-family: 'Anton', sans-serif; font-size: 1.45rem; margin-bottom: 6px; }
+    .pillar-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 
     /* ================= FUTURE ? ================= */
     .future-section { padding: 80px 5%; border-top: 1px solid var(--line); text-align: center; }
-    .future-box { max-width: 980px; margin: 0 auto; background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.18), var(--panel) 72%); border: 2px dashed rgba(239, 233, 220, 0.3); border-radius: 26px; padding: 52px 24px; cursor: pointer; }
-    .big-q { font-family: 'Anton', sans-serif; font-size: clamp(8.5rem, 26vw, 18rem); line-height: 0.85; color: var(--gold); display: inline-block; animation: qDance 3.2s ease-in-out infinite; }
+    .future-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.18), var(--panel) 72%);
+      border: 2px dashed rgba(239, 233, 220, 0.3);
+      border-radius: 26px;
+      padding: 52px 24px;
+      cursor: pointer;
+    }
+    .big-q {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(8.5rem, 26vw, 18rem);
+      line-height: 0.85;
+      color: var(--gold);
+      display: inline-block;
+      animation: qDance 3.2s ease-in-out infinite;
+    }
 
-    /* ================= FINAL: ALL 7 STUDENTS TIE-UP ================= */
+    /* ================= FINAL: ALL 6 STUDENTS TIE-UP ================= */
     .tieup-section { border-top: 2px solid var(--gold); background: #0a0c12; }
-    .tieup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 20px; }
-    .tieup-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: center; transition: 0.25s ease; }
+    .tieup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 16px; margin-top: 22px; }
+    .tieup-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      transition: 0.25s ease;
+    }
     .tieup-card:hover { transform: translateY(-6px) rotate(0.8deg); border-color: var(--cobalt); }
-    .tieup-card img { width: 100%; height: 215px; object-fit: cover; object-position: top center; display: block; }
+    .tieup-card img { width: 100%; height: 220px; object-fit: cover; object-position: top center; display: block; }
     .tieup-card .meta { padding: 12px 10px; }
     .tieup-card strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.15rem; letter-spacing: 0.5px; }
     .tieup-card span { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
 
     /* ================= MARQUEE + CONTACT & FEEDBACK ================= */
     .marquee-ribbon { background: var(--crimson); color: #fff; padding: 14px 0; overflow: hidden; white-space: nowrap; }
-    .marquee-track { display: inline-block; font-family: 'Anton', sans-serif; font-size: 1.7rem; letter-spacing: 3px; animation: marqueeSlide 16s linear infinite; }
+    .marquee-track {
+      display: inline-block;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 3px;
+      animation: marqueeSlide 16s linear infinite;
+    }
 
     .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; }
     .contact-panel, .feedback-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
     .contact-panel h3, .feedback-panel h3 { font-family: 'Anton', sans-serif; font-size: 1.9rem; text-transform: uppercase; margin-bottom: 10px; }
     .contact-cards { display: grid; gap: 12px; margin-top: 16px; }
-    .contact-link { display: block; text-decoration: none; color: var(--cream); background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 15px; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .contact-link {
+      display: block;
+      text-decoration: none;
+      color: var(--cream);
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
     .contact-link:hover { border-color: var(--gold); transform: translateX(4px); }
-    .contact-link small { display: block; color: var(--gold); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-link small {
+      display: block;
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
     .feedback-form { display: grid; gap: 12px; margin-top: 14px; }
-    .feedback-form input, .feedback-form textarea { width: 100%; padding: 13px 15px; border-radius: 10px; border: 1px solid var(--line); background: #09090c; color: var(--cream); font-family: inherit; }
-    .btn-cream { padding: 13px 24px; border-radius: 999px; border: none; background: var(--cream); color: var(--ink); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; width: fit-content; }
+    .feedback-form input, .feedback-form textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #09090c;
+      color: var(--cream);
+      font-family: inherit;
+    }
+    .btn-cream {
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: fit-content;
+    }
     .feedback-ok { display: none; color: #6ee7b7; font-size: 0.9rem; font-weight: 600; }
 
-    footer { border-top: 1px solid var(--line); padding: 24px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.84rem; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 5%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
 
     @media (max-width: 960px) {
       .about-grid, .assignment-layout, .part2-banner, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
@@ -300,6 +724,7 @@
       <a href="#part1">Part 1</a>
       <a href="#team">Team</a>
       <a href="#part2">Part 2</a>
+      <a href="#events">Events</a>
       <a href="#part3">Part 3</a>
       <a href="#future">Future ?</a>
       <a href="#tieup">Tie-Up</a>
@@ -307,7 +732,7 @@
     </nav>
   </header>
 
-  <!-- PART 1 -->
+  <!-- ================= PART 1 ================= -->
   <section class="part1-hero" id="part1">
     <div class="hero-top"><span>PART 1 • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL</span></div>
     <div class="hero-center">
@@ -315,7 +740,7 @@
         <span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span>
       </h1>
       <div class="hero-sub">EXCELLENCE</div>
-      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>7 MINDS</span></div>
+      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>6 MINDS</span></div>
     </div>
     <div class="hero-bottom">
       <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
@@ -330,10 +755,10 @@
     <cite>— Founded &amp; Directed by Nikhil • Nax Brand Innovator</cite>
   </div>
 
-  <!-- FOUNDER & 1-WORK-1-PERSON -->
+  <!-- FOUNDER & 1-WORK-1-PERSON (6 CREATORS) -->
   <section id="team">
     <div class="eyebrow">Part 1 • Founder &amp; Team Roles</div>
-    <h2 class="section-title">ABOUT NIKHIL &amp; THE 7 CREATORS</h2>
+    <h2 class="section-title">ABOUT NIKHIL &amp; THE CREATORS</h2>
     <div class="about-grid">
       <div class="founder-card">
         <img src="1797161015549~2.jpg" alt="Nikhil — Founder">
@@ -346,7 +771,7 @@
         <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
         <p>Every student owns one dedicated craft so the team ships as one unified studio.</p>
         <div class="stats-row">
-          <div class="stat-box"><strong>7</strong><span>Assigned Roles</span></div>
+          <div class="stat-box"><strong>6</strong><span>Assigned Roles</span></div>
           <div class="stat-box"><strong>3</strong><span>Combined Parts</span></div>
           <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
         </div>
@@ -360,14 +785,7 @@
         <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">03</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
         <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">04</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
         <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">05</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
-        <div class="role-row"
-             data-img="file_000000008f49211b2beede8135725f5~3.jpg"
-             data-fallbacks="file_000000008f49211b2beede8135725f5%7E3.jpg,charan.jpg,charan.png"
-             data-name="Charan"
-             data-role="Visual & Portrait Direction">
-          <div class="role-num">06</div><div><h3>Visual &amp; Photo Direction</h3><p>Portrait framing, studio tone, and campaign imagery.</p></div><span class="student-chip">Charan</span>
-        </div>
-        <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">07</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
+        <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">06</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
       </div>
 
       <aside class="preview-stage" id="preview-stage">
@@ -380,7 +798,7 @@
     </div>
   </section>
 
-  <!-- PART 2 -->
+  <!-- ================= PART 2 ================= -->
   <section class="part2-section" id="part2">
     <div class="eyebrow" style="color:var(--crimson);">Part 2 • UI/UX &amp; Motion Showcase</div>
     <div class="part2-banner">
@@ -429,10 +847,10 @@
       </div>
     </div>
 
-    <!-- School Upcoming Side: Annual Day (30 Dec 2026) with Day : Hour : Minute : Second -->
+    <!-- School Upcoming Side: Annual Day (30 Dec 2026) + Republic Day -->
     <div id="events">
       <div class="eyebrow">School Events • Upcoming Side</div>
-      <h2 class="section-title">ANNUAL DAY &amp; ARCHIVE</h2>
+      <h2 class="section-title">ANNUAL DAY &amp; UPCOMING EVENTS</h2>
 
       <div class="annual-countdown-banner">
         <div>
@@ -449,34 +867,91 @@
       </div>
 
       <div class="work-grid">
-        <article class="work-card" data-key="Annual Day Program"><img src="1798206111273.png" alt="Annual Day Program"><div class="work-card-body"><span class="pill-up">★ Upcoming • 30 Dec 2026</span><h3>Annual Day Program</h3><p>“A grand celebration of talent, unity, and shining achievements.”</p></div></article>
-        <article class="work-card" data-key="Republic Day 2027"><div class="work-card-body"><span class="pill-up">★ Upcoming • Jan 2027</span><h3>Republic Day</h3><p>Flag hoisting, march-past, and patriotic performances.</p></div></article>
-        <article class="work-card" data-key="Farmers Day"><img src="Screenshot_2026-12-25-18-00-36-020_com.instagram.android.jpg" alt="Farmers Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>Farmers Day</h3><p>“If you ate today, thank a farmer.”</p></div></article>
-        <article class="work-card" data-key="World AIDS Day"><img src="Screenshot_2026-12-25-18-01-16-328_com.instagram.android.jpg" alt="World AIDS Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>World AIDS Day</h3><p>“Awareness saves lives; compassion builds a stronger tomorrow.”</p></div></article>
-        <article class="work-card" data-key="Mathematics Day"><img src="Screenshot_2026-12-25-18-06-31-675_com.instagram.android.jpg" alt="Mathematics Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>Mathematics Day</h3><p>“Pure mathematics is, in its way, the poetry of logical ideas.”</p></div></article>
+        <article class="work-card" data-key="Annual Day Program">
+          <img src="1798206111273.png" alt="Annual Day Program">
+          <div class="work-card-body">
+            <span class="pill-up">★ Upcoming • 30 Dec 2026</span>
+            <h3>Annual Day Program</h3>
+            <p>“A grand celebration of talent, unity, and shining achievements.”</p>
+          </div>
+        </article>
+        <article class="work-card" data-key="Republic Day 2027">
+          <img id="republic-img" src="1000048460.jpg" alt="Happy Republic Day">
+          <div class="work-card-body">
+            <span class="pill-up">★ Upcoming • 26 Jan 2027</span>
+            <h3>Happy Republic Day</h3>
+            <p>“Celebrating the spirit of democracy with timeless elegance.[span_1](start_span)”[span_1](end_span)</p>
+          </div>
+        </article>
+        <article class="work-card" data-key="Farmers Day">
+          <img src="Screenshot_2026-12-25-18-00-36-020_com.instagram.android.jpg" alt="Farmers Day">
+          <div class="work-card-body">
+            <span class="pill-done">✓ Completed</span>
+            <h3>Farmers Day</h3>
+            <p>“If you ate today, thank a farmer.”</p>
+          </div>
+        </article>
+        <article class="work-card" data-key="World AIDS Day">
+          <img src="Screenshot_2026-12-25-18-01-16-328_com.instagram.android.jpg" alt="World AIDS Day">
+          <div class="work-card-body">
+            <span class="pill-done">✓ Completed</span>
+            <h3>World AIDS Day</h3>
+            <p>“Awareness saves lives; compassion builds a stronger tomorrow.”</p>
+          </div>
+        </article>
+        <article class="work-card" data-key="Mathematics Day">
+          <img src="Screenshot_2026-12-25-18-06-31-675_com.instagram.android.jpg" alt="Mathematics Day">
+          <div class="work-card-body">
+            <span class="pill-done">✓ Completed</span>
+            <h3>Mathematics Day</h3>
+            <p>“Pure mathematics is, in its way, the poetry of logical ideas.”</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- PART 3: COBALT DOT + DOT-MATRIX FLOW -->
+  <!-- ================= PART 3: COBALT DOT + DOT-MATRIX + KINETIC STAGE ================= -->
   <section class="part3-section" id="part3">
     <div class="part3-stage">
       <canvas id="dot-matrix-canvas"></canvas>
       <div class="part3-inner">
-        <div class="eyebrow" style="color:#60a5fa;">Part 3 • Cobalt System &amp; Dot Matrix</div>
+        <div class="hi-badge-row">
+          <span class="hi-arc-pill">Hi <span class="cobalt-dot"></span></span>
+          <div class="eyebrow" style="color:#60a5fa;margin-bottom:0;">Part 3 • Cobalt System &amp; Dot Matrix</div>
+        </div>
         <h2 class="section-title" style="margin-bottom:8px;">I DESIGN EVERYTHING<span class="cobalt-dot"></span></h2>
-        <p style="color:var(--muted);max-width:680px;line-height:1.6;">Tap any dancing word below to inspect the thought and idea behind it.</p>
+        <p style="color:var(--muted);max-width:680px;line-height:1.6;">Tap any dancing word or matrix card below to inspect the thought and idea behind it.</p>
+
         <div class="word-dance-row">
           <button type="button" class="dance-word active" data-key="Prompt">Prompt</button>
           <button type="button" class="dance-word" data-key="System">System</button>
           <button type="button" class="dance-word" data-key="Flow">Flow</button>
           <button type="button" class="dance-word" data-key="Craft">Craft</button>
         </div>
+
+        <div class="matrix-pillars">
+          <div class="pillar-card" data-key="01 Origin • One Spark">
+            <small>01 Origin</small>
+            <h3>One Spark</h3>
+            <p>AI-assisted prompting &amp; rapid concept validation from a single seed idea.</p>
+          </div>
+          <div class="pillar-card" data-key="02 Journeys • UX Flows">
+            <small>02 Journeys</small>
+            <h3>UX Flows</h3>
+            <p>Connected nodes guiding students, parents, and guests smoothly.</p>
+          </div>
+          <div class="pillar-card" data-key="03 Scale • Design Systems">
+            <small>03 Scale</small>
+            <h3>Design Systems</h3>
+            <p>Tokens, architecture, and surface polish built to last.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FUTURE ? -->
+  <!-- ================= FUTURE ? ================= -->
   <section class="future-section" id="future">
     <div class="future-box" id="future-box">
       <div class="eyebrow">Future Chapter</div>
@@ -485,12 +960,12 @@
     </div>
   </section>
 
-  <!-- FINAL: ALL 7 STUDENTS PHOTOS — TIE-UP WITH US & SCHOOL FOR THE FUTURE -->
+  <!-- ================= FINAL: ALL STUDENTS TIE-UP ================= -->
   <section class="tieup-section" id="tieup">
     <div class="eyebrow">Official Tie-Up • Future Alliance</div>
     <h2 class="section-title">NAX STUDIO × SRI RAVICHANDRA SCHOOL</h2>
     <p style="color:var(--muted);max-width:760px;line-height:1.65;">
-      All 7 students standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
+      Our creators standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
     </p>
     <div class="tieup-grid">
       <div class="tieup-card"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>UI/UX &amp; Founder</span></div></div>
@@ -498,7 +973,6 @@
       <div class="tieup-card"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
       <div class="tieup-card"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
       <div class="tieup-card"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
-      <div class="tieup-card"><img id="tieup-charan" src="file_000000008f49211b2beede8135725f5~3.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Visuals</span></div></div>
       <div class="tieup-card"><img src="file_000000007ea4920885fb4bc5abcba9dc.png" alt="Yogeswar"><div class="meta"><strong>Yogeswar</strong><span>Copy</span></div></div>
     </div>
   </section>
@@ -507,7 +981,7 @@
     <div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO •</div>
   </div>
 
-  <!-- CONTACT & FEEDBACK -->
+  <!-- ================= CONTACT & FEEDBACK ================= -->
   <section id="contact">
     <div class="eyebrow">Let’s Talk</div>
     <h2 class="section-title">CONTACT &amp; FEEDBACK</h2>
@@ -548,10 +1022,18 @@
     const loaderTimer = setInterval(() => {
       pct += Math.floor(Math.random() * 12) + 6;
       if (pct >= 100) {
-        pct = 100; pctEl.textContent = '100%'; clearInterval(loaderTimer);
-        setTimeout(() => { pctEl.style.display = 'none'; arcEl.style.display = 'none'; helloEl.style.display = 'block'; }, 240);
+        pct = 100;
+        pctEl.textContent = '100%';
+        clearInterval(loaderTimer);
+        setTimeout(() => {
+          pctEl.style.display = 'none';
+          arcEl.style.display = 'none';
+          helloEl.style.display = 'block';
+        }, 240);
         setTimeout(() => preloader.classList.add('hide'), 880);
-      } else { pctEl.textContent = pct + '%'; }
+      } else {
+        pctEl.textContent = pct + '%';
+      }
     }, 50);
 
     // Staggered dance delay on RAVICHANDRA letters
@@ -580,18 +1062,12 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
-    // Multi-fallback loader for Charan
-    function loadWithFallbacks(imgEl, primarySrc, fallbacksCsv) {
-      const list = [primarySrc, ...(fallbacksCsv ? fallbacksCsv.split(',') : [])].filter(Boolean);
-      let i = 0;
-      imgEl.onerror = () => { i += 1; if (i < list.length) imgEl.src = list[i]; else imgEl.onerror = null; };
-      imgEl.src = list[0];
-    }
-    loadWithFallbacks(
-      document.getElementById('tieup-charan'),
-      'file_000000008f49211b2beede8135725f5~3.jpg',
-      'file_000000008f49211b2beede8135725f5%7E3.jpg,charan.jpg,charan.png'
-    );
+    // Republic Day fallback if uploaded under republic.jpg or 1000048460.jpg
+    const repImg = document.getElementById('republic-img');
+    repImg.onerror = () => {
+      repImg.onerror = null;
+      repImg.src = 'republic.jpg';
+    };
 
     // 1-person-1-work preview
     const previewStage = document.getElementById('preview-stage');
@@ -608,7 +1084,7 @@
         previewImg.alt = row.dataset.name;
         previewName.textContent = row.dataset.name;
         previewRole.textContent = row.dataset.role;
-        loadWithFallbacks(previewImg, row.dataset.img, row.dataset.fallbacks || '');
+        previewImg.src = row.dataset.img;
       };
       row.addEventListener('mouseenter', pick);
       row.addEventListener('click', pick);
@@ -619,7 +1095,7 @@
       'UI Research': { owner: 'Yogeswar & Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
       'Design Systems': { owner: 'Nikhil (Founder)', desc: 'Reusable tokens across cream, crimson, and cobalt modes.', items: ['Display + serif pairing', 'Unified badges'] },
       'Prototyping': { owner: 'Madhu & Joshua', desc: 'Kinetic motion, orbiting rings, and tap-state feedback.', items: ['Smooth scroll', 'Touch-ready cards'] },
-      'Mobile Apps': { owner: 'Joshua & Junaid', desc: 'Responsive builds with safe portrait framing.', items: ['Top-crop portraits', 'Asset fallbacks'] },
+      'Mobile Apps': { owner: 'Joshua & Junaid', desc: 'Responsive builds with safe portrait framing.', items: ['Top-crop portraits', 'Asset resilience'] },
       '01. UX Research': { owner: 'Yogeswar', desc: 'Structuring campus milestones and quotes.', items: ['Event archive flow', 'Readable copy'] },
       '02. UI Design': { owner: 'Nikhil', desc: 'Editorial balance between school pride and studio flex.', items: ['Crest framing', 'High contrast'] },
       '03. Design Systems': { owner: 'Fazil & Nikhil', desc: 'Modular CSS rules for repeatable releases.', items: ['Zero bloat', 'Scalable grids'] },
@@ -632,8 +1108,11 @@
       'System': { owner: 'Part 3 • Architecture', desc: 'Connected layers keep motion and layout coherent.', items: ['Tokens + rules', 'Predictable UI'] },
       'Flow': { owner: 'Part 3 • Journey', desc: 'Guides visitors naturally from hero to tie-up.', items: ['Zero friction', 'Clear next step'] },
       'Craft': { owner: 'Part 3 • Finish', desc: 'Every dot, rotation, and portrait crop is intentional.', items: ['Polish matters', 'Team pride'] },
+      '01 Origin • One Spark': { owner: 'Part 3 • Matrix Pillar 01', desc: 'Every project begins with a focused prompt and clear student role.', items: ['Idea framing', 'Rapid prototyping'] },
+      '02 Journeys • UX Flows': { owner: 'Part 3 • Matrix Pillar 02', desc: 'Connecting events, countdowns, and team showcases seamlessly.', items: ['Zero dead ends', 'Mobile-first tap flow'] },
+      '03 Scale • Design Systems': { owner: 'Part 3 • Matrix Pillar 03', desc: 'Building a lasting digital identity for Sri Ravichandra School.', items: ['Reusable components', 'Future-ready tie-up'] },
       'Annual Day Program': { owner: 'Upcoming • 30 Dec 2026', desc: 'Flagship Sri Ravichandra celebration with live D:H:M:S timer.', items: ['Cultural stage', 'Awards & unity'] },
-      'Republic Day 2027': { owner: 'Upcoming • Jan 2027', desc: 'Patriotic parade and student tributes.', items: ['Flag hoisting', 'March-past'] },
+      'Republic Day 2027': { owner: 'Upcoming • 26 Jan 2027', desc: 'Celebrating the spirit of democracy with timeless elegance[span_2](start_span)[span_2](end_span).', items: ['Flag hoisting & parade', 'Patriotic student showcase'] },
       'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
       'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
       'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
@@ -668,7 +1147,8 @@
     let t = 0;
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width; canvas.height = rect.height;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
     }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
@@ -681,7 +1161,9 @@
           const wave = Math.sin(x * 0.015 + t) * Math.cos(y * 0.015 - t);
           const r = Math.max(1.2, 2.8 + wave * 2.1);
           ctx.fillStyle = wave > 0.35 ? 'rgba(37, 99, 235, 0.85)' : 'rgba(239, 233, 220, 0.35)';
-          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
       requestAnimationFrame(drawMatrix);
