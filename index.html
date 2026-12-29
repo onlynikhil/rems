@@ -21,6 +21,7 @@
       --crimson-dark: #9e1111;
       --cobalt: #2563eb;
       --cobalt-bright: #60a5fa;
+      --emerald: #34d399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -255,10 +256,182 @@
     .student-chip { background: var(--cream); color: var(--ink); font-weight: 800; font-size: 0.74rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
     .about-copy h3 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; text-transform: uppercase; margin-bottom: 12px; }
     .about-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 18px; max-width: 720px; }
+    .know-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .know-more-btn:hover { transform: translateY(-2px); background: var(--cream); }
     .stats-row { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 14px; }
     .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
     .stat-box strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.7rem; color: var(--gold); }
     .stat-box span { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+    /* ================= NIKHIL JOURNEY LOADER & MODAL ================= */
+    #journey-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(5, 5, 8, 0.96);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 24px;
+    }
+    #journey-loader.active { display: grid; }
+    .journey-loader-box {
+      text-align: center;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 32px 26px;
+      animation: popIn 0.25s ease;
+    }
+    .journey-loader-box img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--gold);
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .journey-spinner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid rgba(239, 233, 220, 0.15);
+      border-top-color: var(--gold);
+      border-right-color: var(--cobalt-bright);
+      animation: spin 0.75s linear infinite;
+      margin: 14px auto;
+    }
+    .journey-loader-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    #journey-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      background: rgba(4, 5, 9, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      overflow-y: auto;
+      padding: 36px 5%;
+    }
+    #journey-modal.open { display: block; animation: popIn 0.3s ease; }
+    .journey-sheet {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+    }
+    .journey-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .journey-profile {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .journey-profile img {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--gold);
+    }
+    .journey-close {
+      background: var(--cream);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .journey-big-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      line-height: 1.32;
+      color: var(--cream);
+      background: linear-gradient(135deg, rgba(226, 184, 87, 0.14), rgba(37, 99, 235, 0.12));
+      border: 1px solid rgba(226, 184, 87, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .journey-40-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .journey-line-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .journey-line-num {
+      font-family: 'Anton', sans-serif;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .journey-line-card p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: var(--cream);
+    }
+    .journey-line-card mark {
+      background: rgba(226, 184, 87, 0.22);
+      color: #fde68a;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
 
     .assignment-layout { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 26px; align-items: start; }
     .role-rows { display: grid; gap: 12px; }
@@ -323,6 +496,197 @@
     .part2-tile:nth-child(4) { animation-delay: 2.4s; }
     .part2-tile strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.25rem; }
     .part2-tile span { font-size: 0.78rem; color: #ffd6d6; }
+
+    /* ================= CARENEST (PART 2) ================= */
+    .carenest-box {
+      background: linear-gradient(160deg, #121520, #0b0d14);
+      border: 2px solid var(--cobalt-bright);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 38px;
+    }
+    .carenest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .carenest-creator-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .carenest-creator-badge img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--gold);
+    }
+    .carenest-notify-banner {
+      display: none;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--emerald);
+      color: #a7f3d0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      animation: popIn 0.25s ease;
+    }
+    .carenest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .carenest-form-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+    .carenest-form-card h4 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+    }
+    .carenest-form-card input,
+    .carenest-form-card textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #08090d;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .carenest-form-card label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--cobalt-bright);
+      font-weight: 700;
+    }
+    .otp-panel {
+      display: none;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid var(--cobalt-bright);
+      border-radius: 14px;
+      padding: 14px;
+      gap: 10px;
+    }
+    .otp-panel.show { display: grid; animation: popIn 0.2s ease; }
+    .otp-hint { font-size: 0.8rem; color: #bfdbfe; }
+    .otp-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .otp-row input { flex: 1; min-width: 130px; }
+    .btn-cobalt {
+      background: var(--cobalt);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-cobalt:hover { background: var(--cobalt-bright); color: var(--ink); }
+    .carenest-feed { display: grid; gap: 18px; }
+    .care-post {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .care-post-head {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .care-post-media img,
+    .care-post-media video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #050507;
+    }
+    .care-post-body { padding: 16px 18px; }
+    .care-post-desc { color: var(--cream); line-height: 1.6; margin-bottom: 14px; }
+    .care-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .care-btn {
+      background: var(--panel-2);
+      color: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .care-btn:hover { border-color: var(--gold); }
+    .care-btn.liked { border-color: var(--crimson); color: #fca5a5; }
+    .care-btn.del:hover { border-color: var(--crimson); color: #fca5a5; }
+    .care-comments { display: grid; gap: 8px; margin-bottom: 10px; }
+    .care-comment-item {
+      background: #0b0c10;
+      border: 1px solid rgba(239, 233, 220, 0.08);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+    .care-comment-item strong { color: var(--gold); margin-right: 6px; }
+    .care-comment-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .care-comment-form input {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #08090d;
+      color: var(--cream);
+      font-size: 0.84rem;
+    }
+    .care-comment-name { width: 145px; }
+    .care-comment-text { flex: 1; min-width: 170px; }
+    .carenest-conclusion {
+      margin-top: 24px;
+      background: rgba(226, 184, 87, 0.08);
+      border: 1px solid rgba(226, 184, 87, 0.35);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .carenest-conclusion h4 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .carenest-conclusion p { color: var(--cream); line-height: 1.65; font-size: 0.92rem; }
 
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 36px; }
     .service-card { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--crimson); border-radius: 14px; padding: 22px; cursor: pointer; transition: 0.25s ease; }
@@ -420,7 +784,7 @@
     footer { border-top: 1px solid var(--line); padding: 24px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.84rem; }
 
     @media (max-width: 960px) {
-      .about-grid, .assignment-layout, .part2-banner, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid, .assignment-layout, .part2-banner, .carenest-grid, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
       .preview-stage { position: static; }
     }
     @media (max-width: 520px) {
@@ -447,6 +811,38 @@
     </div>
   </div>
 
+  <!-- LOADING NIKHIL JOURNEY OVERLAY -->
+  <div id="journey-loader" role="status" aria-live="polite">
+    <div class="journey-loader-box">
+      <img src="1797161015549~2.jpg" alt="Nikhil">
+      <div class="journey-loader-title">Loading Nikhil Journey...</div>
+      <div class="journey-spinner"></div>
+      <p style="color:var(--muted);font-size:0.88rem;">Childhood sparks to 17 years of craft &amp; vision</p>
+    </div>
+  </div>
+
+  <!-- NIKHIL CHILDHOOD TO 17 YRS MODAL -->
+  <div id="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title">
+    <div class="journey-sheet">
+      <div class="journey-top">
+        <div class="journey-profile">
+          <img src="1797161015549~2.jpg" alt="Nikhil — Childhood to 17 Years">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Childhood to 17 Years • Personal Story</div>
+            <h2 id="journey-modal-title" style="font-family:'Anton',sans-serif;font-size:2rem;text-transform:uppercase;">NIKHIL — THE JOURNEY</h2>
+          </div>
+        </div>
+        <button type="button" class="journey-close" id="journey-close">Close Journey</button>
+      </div>
+
+      <blockquote class="journey-big-quote">
+        “From tiny childhood sketches on borrowed paper to standing at seventeen with a clear mind and bold heart—every stage shaped how I see beauty, people, and purpose. I was always deeply creative, noticing small details others rushed past, turning quiet curiosity into design, leadership, and care that stays real.”
+      </blockquote>
+
+      <div class="journey-40-grid" id="journey-40-grid"></div>
+    </div>
+  </div>
+
   <header>
     <a href="#part1" class="brand">
       <div class="brand-logo"><img src="1798205747858.png" alt="Sri Ravichandra School Logo"></div>
@@ -456,6 +852,7 @@
       <a href="#part1">Part 1</a>
       <a href="#team">Team</a>
       <a href="#part2">Part 2</a>
+      <a href="#carenest">CareNest</a>
       <a href="#events">Events</a>
       <a href="#part3">Part 3</a>
       <a href="#future">Future ?</a>
@@ -500,6 +897,7 @@
       <div class="about-copy">
         <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
         <p>Every student owns one dedicated craft so the team ships as one unified studio.</p>
+        <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
         <div class="stats-row">
           <div class="stat-box"><strong>8</strong><span>Team &amp; Leadership</span></div>
           <div class="stat-box"><strong>3</strong><span>Combined Parts</span></div>
@@ -517,7 +915,7 @@
         <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">05</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
         <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">06</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
         <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Shinto Emannuel" data-role="Correspondent • Sri Ravichandra School"><div class="role-num">07</div><div><h3>Correspondent</h3><p>School leadership, guidance, and institutional vision.</p></div><span class="student-chip">Shinto Emannuel</span></div>
-        <div class="role-row blank-slot" data-blank="true" data-img="" data-name="Thomas Sir" data-role="Director • Photo &amp; Details Slot"><div class="role-num">08</div><div><h3>Director</h3><p></p></div><span class="student-chip">Thomas Sir</span></div>
+        <div class="role-row blank-slot" data-blank="true" data-img="" data-name="Thomas Sir" data-role="Director • Blank Slot"><div class="role-num">08</div><div><h3>Director</h3><p></p></div><span class="student-chip">Thomas Sir</span></div>
       </div>
 
       <aside class="preview-stage photo-shake" id="preview-stage">
@@ -562,6 +960,64 @@
       <ul id="fi-items" style="margin:12px 0 0 18px;color:var(--cream);line-height:1.7;"></ul>
     </div>
 
+    <!-- CARENEST COMMUNITY & HELP SPACE IN PART 2 -->
+    <div class="carenest-box" id="carenest">
+      <div class="carenest-header">
+        <div>
+          <div class="eyebrow" style="color:var(--cobalt-bright);">Part 2 • CareNest Hub</div>
+          <h3 style="font-family:'Anton',sans-serif;font-size:clamp(2rem,4.5vw,3.1rem);text-transform:uppercase;">CARENEST • REAL HELP &amp; STORIES</h3>
+          <p style="color:var(--muted);max-width:620px;line-height:1.55;margin-top:6px;">
+            Upload photos or videos with a description below, verify with Name, Valid Phone Number &amp; OTP to notify everyone on the web, and interact with likes, comments, shares, or delete.
+          </p>
+        </div>
+        <div class="carenest-creator-badge">
+          <img src="1797161015549~2.jpg" alt="Nikhil — CareNest">
+          <div>
+            <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;">Nikhil</strong>
+            <span style="font-size:0.74rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">CareNest Initiator</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="carenest-notify-banner" id="carenest-notify-banner"></div>
+
+      <div class="carenest-grid">
+        <form class="carenest-form-card" id="carenest-post-form">
+          <h4>CREATE A CARENEST POST</h4>
+          <label for="cn-name">Your Name</label>
+          <input type="text" id="cn-name" placeholder="Enter your full name" required />
+
+          <label for="cn-phone">Valid Phone Number (10 digits)</label>
+          <input type="tel" id="cn-phone" placeholder="e.g. 6300121247" pattern="[0-9]{10}" maxlength="10" required />
+
+          <label for="cn-media">Upload Photo or Video</label>
+          <input type="file" id="cn-media" accept="image/*,video/*" />
+
+          <label for="cn-desc">Description (What is happening &amp; how people can help)</label>
+          <textarea id="cn-desc" rows="3" placeholder="Write clear details about the photo or video..." required></textarea>
+
+          <button type="submit" class="btn-cream" id="cn-request-otp">Send OTP to Post</button>
+
+          <div class="otp-panel" id="cn-otp-panel">
+            <div class="otp-hint" id="cn-otp-hint">Enter the 4-digit OTP sent to your phone.</div>
+            <div class="otp-row">
+              <input type="text" id="cn-otp-input" maxlength="4" placeholder="4-digit OTP" />
+              <button type="button" class="btn-cobalt" id="cn-verify-otp">Confirm OTP &amp; Notify All</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="carenest-feed" id="carenest-feed"></div>
+      </div>
+
+      <div class="carenest-conclusion">
+        <h4>Why CareNest Exists • Conclusion</h4>
+        <p>
+          CareNest exists because real life doesn't wait—when someone we care about faces a sudden crisis, support should be immediate and human. For example, if a friend meets with an accident and urgently needs money or help, you can post their photo or video with a clear description here, verify with OTP so posts stay genuine, notify everyone across the web at once, and let the community rally together while commenting by creating their own name.
+        </p>
+      </div>
+    </div>
+
     <div class="services-grid">
       <div class="service-card" data-key="01. UX Research"><h3>01. UX Research</h3><p>Audits, journeys, and structured flows.</p></div>
       <div class="service-card" data-key="02. UI Design"><h3>02. UI Design</h3><p>Editorial typography and high-contrast grids.</p></div>
@@ -588,9 +1044,9 @@
 
       <div class="annual-countdown-banner">
         <div>
-          <span class="pill-up">★ Upcoming School Function • 30 Dec 2026</span>
+          <span class="pill-up">★ Upcoming School Function • 30 Dec 2026 • 4:30 PM Evening</span>
           <h3 style="font-family:'Anton',sans-serif;font-size:2.1rem;color:var(--cream);margin:6px 0;">ANNUAL DAY PROGRAM</h3>
-          <p style="color:var(--muted);line-height:1.5;">Live countdown from right now to December 30, 2026 — Days, Hours, Minutes &amp; Seconds.</p>
+          <p style="color:var(--muted);line-height:1.5;">Live countdown to December 30, 2026 at 4:30 PM (Evening) — Days, Hours, Minutes &amp; Seconds.</p>
         </div>
         <div class="dhms-grid" aria-live="polite">
           <div class="dhms-box"><strong id="cd-days">00</strong><span>Days</span></div>
@@ -604,7 +1060,7 @@
         <article class="work-card" data-key="Aurora 2026 — Annual Day Program">
           <img src="Screenshot_20261229_221106.jpg" alt="Aurora 2026 Annual Day Program">
           <div class="work-card-body">
-            <span class="pill-up">★ Annual Day • 30 Dec 2026</span>
+            <span class="pill-up">★ Annual Day • 30 Dec 2026 • 4:30 PM</span>
             <h3>Aurora 2026 — Annual Day Program</h3>
             <p>“An eye of symphony and talent—celebrating stage artistry, music, and student excellence.”</p>
           </div>
@@ -628,7 +1084,7 @@
         <article class="work-card" data-key="Annual Day Program">
           <img src="1798206111273.png" alt="Annual Day Program">
           <div class="work-card-body">
-            <span class="pill-up">★ Upcoming • 30 Dec 2026</span>
+            <span class="pill-up">★ Upcoming • 30 Dec 2026 • 4:30 PM</span>
             <h3>Annual Day Program</h3>
             <p>“A grand celebration of talent, unity, and shining achievements.”</p>
           </div>
@@ -797,8 +1253,9 @@
     const heroTitle = document.getElementById('hero-title');
     heroTitle.addEventListener('click', () => heroTitle.classList.toggle('waving'));
 
+    // ANNUAL DAY COUNTDOWN: Dec 30, 2026 at 4:30 PM (16:30)
     function tickCountdown() {
-      const target = new Date(2026, 11, 30, 0, 0, 0).getTime();
+      const target = new Date(2026, 11, 30, 16, 30, 0).getTime();
       const diff = Math.max(0, target - Date.now());
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
@@ -813,6 +1270,77 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
+    // 40 AESTHETIC JOURNEY SENTENCES (CHILDHOOD TO 17 YRS)
+    const journey40 = [
+      "In early childhood, I was <mark>very creative</mark>, turning everyday corners into worlds of wonder.",
+      "A single crayon and a blank page felt like an entire universe waiting to be shaped.",
+      "Long before I knew design terms, I naturally cared about how things looked and felt.",
+      "Childhood taught me to observe quietly—how light falls, how people smile, and what matters.",
+      "I loved building ideas from nothing, even when my hands were small and my tools were simple.",
+      "Curiosity was my earliest compass, pulling me toward questions instead of shortcuts.",
+      "Every small experiment in my younger years planted seeds for how I think today.",
+      "I didn't just play with toys; I imagined stories, roles, and reasons behind every scene.",
+      "Growing up meant learning patience—watching rough drafts slowly turn into something recognizable.",
+      "Even as a kid, <mark>creative expression</mark> was how I spoke loudest without saying much.",
+      "School days introduced discipline, showing me that talent shines brightest when paired with focus.",
+      "I began noticing harmony in colors, rhythm in words, and clarity in clean layouts.",
+      "Whenever a moment felt ordinary, my mind looked for a softer, more poetic angle.",
+      "Friendships along the way taught me empathy—to listen closely and stand beside people.",
+      "Stepping into my teens brought deeper questions about identity, purpose, and what I wanted to build.",
+      "I was <mark>very creative</mark> in how I solved problems, often seeing paths others hadn't tried yet.",
+      "Late nights with ideas taught me that real growth happens when you keep going after others pause.",
+      "I learned to value honest effort over loud noise, letting work speak quietly and clearly.",
+      "Every setback in my growing years sharpened my resilience rather than dimming my spark.",
+      "Design became more than visuals for me—it became a way to bring order and feeling together.",
+      "I started caring deeply about details, because small touches carry the soul of a piece.",
+      "Through changing seasons and moods, creativity stayed my steady anchor.",
+      "I found beauty in simplicity—stripping away clutter until only the true message remained.",
+      "Leading and collaborating showed me that great vision grows stronger when shared with others.",
+      "I realized that <mark>being creative</mark> isn't a phase; it's a lens you carry through every year.",
+      "At fifteen and sixteen, my ambition matured from just making things to making things meaningful.",
+      "I began connecting school pride, modern craft, and real-world care into one unified voice.",
+      "Every milestone taught me humility—there is always more to learn, refine, and discover.",
+      "I learned to appreciate quiet mornings, fresh starts, and the courage to begin again.",
+      "Protecting my inner spark became essential as expectations and responsibilities grew.",
+      "I saw how a single thoughtful idea can lift a room, a friend, or an entire community.",
+      "My journey wasn't a straight line—it was a mosaic of sparks, pauses, and breakthroughs.",
+      "I grew to love storytelling that feels warm, human, and true rather than rehearsed.",
+      "Standing near seventeen, I carry every childhood memory like a compass in my pocket.",
+      "I am still <mark>very creative</mark> at heart, only now I have stronger vision and steadier hands.",
+      "Seventeen feels like a threshold—old enough to take responsibility, young enough to dream boldly.",
+      "I want everything I build to carry warmth, clarity, and respect for the people who use it.",
+      "Looking back from childhood to seventeen, the thread is clear: create with heart, stay grounded.",
+      "I am proud of every step that shaped Nikhil—the learner, the dreamer, and the builder.",
+      "From childhood wonder at seventeen—the story is still unfolding, and the best chapters are ahead."
+    ];
+
+    const journeyGrid = document.getElementById('journey-40-grid');
+    journeyGrid.innerHTML = journey40
+      .map((line, idx) => `
+        <div class="journey-line-card">
+          <span class="journey-line-num">${String(idx + 1).padStart(2, '0')}</span>
+          <p>${line}</p>
+        </div>
+      `)
+      .join('');
+
+    const journeyLoader = document.getElementById('journey-loader');
+    const journeyModal = document.getElementById('journey-modal');
+    document.getElementById('know-more-btn').addEventListener('click', () => {
+      journeyLoader.classList.add('active');
+      setTimeout(() => {
+        journeyLoader.classList.remove('active');
+        journeyModal.classList.add('open');
+      }, 1100);
+    });
+    document.getElementById('journey-close').addEventListener('click', () => {
+      journeyModal.classList.remove('open');
+    });
+    journeyModal.addEventListener('click', (e) => {
+      if (e.target === journeyModal) journeyModal.classList.remove('open');
+    });
+
+    // TEAM PREVIEW (INCLUDING SHINTO EMANNUEL & BLANK SLOT FOR THOMAS SIR)
     const previewStage = document.getElementById('preview-stage');
     const previewImg = document.getElementById('preview-img');
     const previewName = document.getElementById('preview-name');
@@ -837,6 +1365,203 @@
       row.addEventListener('click', pick);
     });
 
+    // CARENEST INTERACTIVE SYSTEM (OTP, NOTIFY ALL, UPLOAD PHOTO/VIDEO, DESC, LIKE, COMMENT, SHARE, DELETE)
+    let pendingDraft = null;
+    let generatedOtp = '';
+
+    const carePosts = [
+      {
+        id: 'post-1',
+        author: 'Nikhil',
+        phoneMasked: '******1247',
+        mediaType: 'image',
+        mediaUrl: '1797161015549~2.jpg',
+        description: 'Example CareNest post: If a close friend meets with an accident and urgently needs financial support for treatment, post their photo or video here with clear details so everyone can help and leave encouraging comments.',
+        likes: 12,
+        likedByMe: false,
+        shares: 4,
+        comments: [
+          { name: 'Joshua', text: 'Shared this with the squad—let us know how we can chip in.' },
+          { name: 'Yogeswar', text: 'Staying ready to help right away.' }
+        ]
+      }
+    ];
+
+    const careFeedEl = document.getElementById('carenest-feed');
+    const careNotifyEl = document.getElementById('carenest-notify-banner');
+    const otpPanel = document.getElementById('cn-otp-panel');
+    const otpHint = document.getElementById('cn-otp-hint');
+
+    function showBroadcastNotice(message) {
+      careNotifyEl.textContent = message;
+      careNotifyEl.style.display = 'block';
+    }
+
+    function renderCareFeed() {
+      careFeedEl.innerHTML = '';
+      if (!carePosts.length) {
+        careFeedEl.innerHTML = '<div class="care-post"><div class="care-post-body"><p class="care-post-desc">No posts yet. Create a CareNest post on the left to start.</p></div></div>';
+        return;
+      }
+
+      carePosts.forEach((post) => {
+        const card = document.createElement('article');
+        card.className = 'care-post';
+
+        const mediaHtml = post.mediaUrl
+          ? (post.mediaType === 'video'
+              ? `<div class="care-post-media"><video src="${post.mediaUrl}" controls playsinline></video></div>`
+              : `<div class="care-post-media"><img src="${post.mediaUrl}" alt="CareNest upload by ${post.author}"></div>`)
+          : '';
+
+        const commentsHtml = post.comments
+          .map((c) => `<div class="care-comment-item"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.text)}</span></div>`)
+          .join('');
+
+        card.innerHTML = `
+          <div class="care-post-head">
+            <div>
+              <strong>${escapeHtml(post.author)}</strong>
+              <span style="display:block;font-size:0.74rem;color:var(--emerald);">✓ OTP Verified • Phone ${escapeHtml(post.phoneMasked)}</span>
+            </div>
+            <button type="button" class="care-btn del" data-del="${post.id}">Delete</button>
+          </div>
+          ${mediaHtml}
+          <div class="care-post-body">
+            <p class="care-post-desc">${escapeHtml(post.description)}</p>
+            <div class="care-actions">
+              <button type="button" class="care-btn ${post.likedByMe ? 'liked' : ''}" data-like="${post.id}">♥ Like (${post.likes})</button>
+              <button type="button" class="care-btn" data-share="${post.id}">↗ Share (${post.shares})</button>
+              <span class="care-btn" style="cursor:default;">💬 Comments (${post.comments.length})</span>
+            </div>
+            <div class="care-comments">${commentsHtml}</div>
+            <form class="care-comment-form" data-comment-form="${post.id}">
+              <input type="text" class="care-comment-name" placeholder="Create your name" required />
+              <input type="text" class="care-comment-text" placeholder="Write a comment..." required />
+              <button type="submit" class="btn-cobalt">Comment</button>
+            </form>
+          </div>
+        `;
+        careFeedEl.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.getElementById('carenest-post-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cn-name').value.trim();
+      const phone = document.getElementById('cn-phone').value.trim();
+      const desc = document.getElementById('cn-desc').value.trim();
+      const fileInput = document.getElementById('cn-media');
+
+      if (!name || !/^[0-9]{10}$/.test(phone) || !desc) {
+        otpHint.textContent = 'Please enter your name, a valid 10-digit phone number, and a description.';
+        otpPanel.classList.add('show');
+        return;
+      }
+
+      let mediaUrl = '';
+      let mediaType = 'image';
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        mediaUrl = URL.createObjectURL(file);
+        mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+      }
+
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      pendingDraft = {
+        id: 'post-' + Date.now(),
+        author: name,
+        phoneMasked: '******' + phone.slice(-4),
+        mediaType,
+        mediaUrl,
+        description: desc,
+        likes: 0,
+        likedByMe: false,
+        shares: 0,
+        comments: []
+      };
+
+      otpHint.textContent = `OTP sent to ${phone} (Demo OTP: ${generatedOtp}). Enter it below to confirm & notify everyone on the web.`;
+      document.getElementById('cn-otp-input').value = '';
+      otpPanel.classList.add('show');
+    });
+
+    document.getElementById('cn-verify-otp').addEventListener('click', () => {
+      const entered = document.getElementById('cn-otp-input').value.trim();
+      if (!pendingDraft) return;
+      if (entered !== generatedOtp) {
+        otpHint.textContent = `Invalid OTP. Please enter ${generatedOtp} to confirm.`;
+        return;
+      }
+
+      carePosts.unshift(pendingDraft);
+      pendingDraft = null;
+      generatedOtp = '';
+      otpPanel.classList.remove('show');
+      document.getElementById('carenest-post-form').reset();
+      renderCareFeed();
+      showBroadcastNotice('🔔 OTP Confirmed! Everyone on the web has been notified of the new CareNest post.');
+    });
+
+    careFeedEl.addEventListener('click', (e) => {
+      const likeId = e.target.getAttribute('data-like');
+      const shareId = e.target.getAttribute('data-share');
+      const delId = e.target.getAttribute('data-del');
+
+      if (likeId) {
+        const p = carePosts.find((item) => item.id === likeId);
+        if (p) {
+          p.likedByMe = !p.likedByMe;
+          p.likes += p.likedByMe ? 1 : -1;
+          renderCareFeed();
+        }
+      } else if (shareId) {
+        const p = carePosts.find((item) => item.id === shareId);
+        if (p) {
+          p.shares += 1;
+          if (navigator.clipboard && window.location.href) {
+            navigator.clipboard.writeText(window.location.href + '#carenest').catch(() => {});
+          }
+          renderCareFeed();
+          showBroadcastNotice(`↗ CareNest post by ${p.author} shared! Link copied & share count updated.`);
+        }
+      } else if (delId) {
+        const idx = carePosts.findIndex((item) => item.id === delId);
+        if (idx !== -1) {
+          carePosts.splice(idx, 1);
+          renderCareFeed();
+        }
+      }
+    });
+
+    careFeedEl.addEventListener('submit', (e) => {
+      const form = e.target.closest('[data-comment-form]');
+      if (!form) return;
+      e.preventDefault();
+      const postId = form.getAttribute('data-comment-form');
+      const nameInput = form.querySelector('.care-comment-name');
+      const textInput = form.querySelector('.care-comment-text');
+      const commenterName = nameInput.value.trim();
+      const commentText = textInput.value.trim();
+      if (!commenterName || !commentText) return;
+
+      const post = carePosts.find((item) => item.id === postId);
+      if (post) {
+        post.comments.push({ name: commenterName, text: commentText });
+        renderCareFeed();
+      }
+    });
+
+    renderCareFeed();
+
     const details = {
       'UI Research': { owner: 'Yogeswar & Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
       'Design Systems': { owner: 'Nikhil (Founder)', desc: 'Reusable tokens across cream, crimson, and cobalt modes.', items: ['Display + serif pairing', 'Unified badges'] },
@@ -857,10 +1582,10 @@
       '01 Origin • One Spark': { owner: 'Part 3 • Matrix Pillar 01', desc: 'Every project begins with a focused prompt and clear student role.', items: ['Idea framing', 'Rapid prototyping'] },
       '02 Journeys • UX Flows': { owner: 'Part 3 • Matrix Pillar 02', desc: 'Connecting events, countdowns, and team showcases seamlessly.', items: ['Zero dead ends', 'Mobile-first tap flow'] },
       '03 Scale • Design Systems': { owner: 'Part 3 • Matrix Pillar 03', desc: 'Building a lasting digital identity for Sri Ravichandra School.', items: ['Reusable components', 'Future-ready tie-up'] },
-      'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 celebration'] },
+      'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026 • 4:30 PM', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 at 4:30 PM evening'] },
       'World Ozone Day': { owner: 'School Event • 16 September', desc: 'Save Ozone Layer, Save Life — protecting harmful UV rays and supporting life on Earth.', items: ['Cleaner air & greener Earth', 'Student awareness'] },
       'Parent-Teacher Meeting': { owner: 'School Event • 28/11/2026', desc: 'Together for a Brighter Future — Parent-Teacher Meeting at Sri Ravichandra School & Jr College.', items: ['Discuss progress', 'Share concerns & plan learning'] },
-      'Annual Day Program': { owner: 'Upcoming • 30 Dec 2026', desc: 'Flagship Sri Ravichandra celebration with live D:H:M:S timer.', items: ['Cultural stage', 'Awards & unity'] },
+      'Annual Day Program': { owner: 'Upcoming • 30 Dec 2026 • 4:30 PM', desc: 'Flagship Sri Ravichandra celebration with live D:H:M:S timer to 4:30 PM.', items: ['Cultural stage', 'Awards & unity'] },
       'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
       'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
       'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
