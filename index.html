@@ -1,1831 +1,1034 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ravichandra Excellence × Nax Studio — Parts 1, 2 & 3</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --cream: #efe9dc;
-      --ink: #0d0d0f;
-      --bg: #08080a;
-      --panel: #111115;
-      --panel-2: #18181f;
-      --line: rgba(239, 233, 220, 0.14);
-      --muted: #a9a7a2;
-      --gold: #e2b857;
-      --crimson: #e11d1d;
-      --crimson-dark: #9e1111;
-      --cobalt: #2563eb;
-      --cobalt-bright: #60a5fa;
-      --emerald: #34d399;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ravichandra Excellence × Nax Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe9dc;--ink:#0d0d0f;--bg:#08080a;--panel:#111115;--panel-2:#18181f;--line:rgba(239,233,220,.14);--muted:#a9a7a2;--gold:#e2b857;--crimson:#e11d1d;--crimson-dark:#9e1111;--cobalt:#2563eb;--cobalt-bright:#60a5fa;--emerald:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--cream);
-      overflow-x: hidden;
-    }
-    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* PRELOADER */
+#preloader{position:fixed;inset:0;z-index:9999;background:#050507;display:grid;place-items:center;transition:transform .8s cubic-bezier(.77,0,.175,1)}
+#preloader.hide{transform:translateY(-100%);pointer-events:none}
+.loader-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.loader-pct{font-family:'Anton',sans-serif;font-size:clamp(2.8rem,8vw,5.2rem);color:var(--cream)}
+.loader-arc{width:78px;height:78px;border-radius:50%;border:6px solid rgba(239,233,220,.14);border-top-color:var(--cobalt);border-right-color:var(--gold);animation:spin .8s linear infinite}
+.loader-hello{display:none;font-family:'Caveat',cursive;font-size:clamp(4.2rem,12vw,8rem);color:var(--gold)}
 
-    /* ================= PRELOADER ================= */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #050507;
-      display: grid;
-      place-items: center;
-      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
-    }
-    #preloader.hide { transform: translateY(-100%); pointer-events: none; }
-    .loader-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .loader-pct { font-family: 'Anton', sans-serif; font-size: clamp(2.8rem, 8vw, 5.2rem); color: var(--cream); }
-    .loader-arc {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 6px solid rgba(239, 233, 220, 0.14);
-      border-top-color: var(--cobalt);
-      border-right-color: var(--gold);
-      animation: spin 0.8s linear infinite;
-    }
-    .loader-hello {
-      display: none;
-      font-family: 'Caveat', cursive;
-      font-size: clamp(4.2rem, 12vw, 8rem);
-      color: var(--gold);
-    }
+/* KEYFRAMES */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes counterSpin{to{transform:rotate(-360deg)}}
+@keyframes gentleFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes letterDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-11px) rotate(-4deg)}75%{transform:translateY(5px) rotate(4deg)}}
+@keyframes photoShake{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-2px,1px) rotate(-.8deg)}40%{transform:translate(2px,-1px) rotate(.8deg)}60%{transform:translate(-1.5px,-1px) rotate(-.5deg)}80%{transform:translate(1.5px,1px) rotate(.5deg)}}
+@keyframes cardDance{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes qDance{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.07)}}
+@keyframes marqueeSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes hiArcBounce{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}40%{transform:translateY(-14px) rotate(4deg) scale(1.06)}70%{transform:translateY(-4px) rotate(-2deg) scale(1.02)}}
+@keyframes dotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,99,235,.7)}50%{transform:scale(1.25);box-shadow:0 0 0 12px rgba(37,99,235,0)}}
+.photo-shake img{animation:photoShake 2.6s ease-in-out infinite}
+.photo-shake:hover img{animation-duration:.45s}
 
-    /* ================= KEYFRAMES ================= */
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-    @keyframes counterSpin { to { transform: rotate(-360deg); } }
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes letterDance {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-11px) rotate(-4deg); }
-      75% { transform: translateY(5px) rotate(4deg); }
-    }
-    @keyframes photoShake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      20% { transform: translate(-2px, 1px) rotate(-0.8deg); }
-      40% { transform: translate(2px, -1px) rotate(0.8deg); }
-      60% { transform: translate(-1.5px, -1px) rotate(-0.5deg); }
-      80% { transform: translate(1.5px, 1px) rotate(0.5deg); }
-    }
-    @keyframes cardDance {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-8px) rotate(3deg); }
-    }
-    @keyframes qDance {
-      0%, 100% { transform: rotate(-6deg) scale(1); }
-      50% { transform: rotate(6deg) scale(1.07); }
-    }
-    @keyframes marqueeSlide {
-      from { transform: translateX(0%); }
-      to { transform: translateX(-50%); }
-    }
-    @keyframes hiArcBounce {
-      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
-      40% { transform: translateY(-14px) rotate(4deg) scale(1.06); }
-      70% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
-    }
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
-      50% { transform: scale(1.25); box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
-    }
+/* HEADER */
+header{position:sticky;top:0;z-index:300;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 5%;background:rgba(8,8,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+.brand-logo{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);background:var(--cream);flex-shrink:0;animation:gentleFloat 4s ease-in-out infinite}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.brand-text strong{display:block;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:1.05rem}
+.brand-text span{display:block;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.73rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:color .2s,transform .2s}
+nav a:hover{color:var(--gold);transform:translateY(-1px)}
 
-    .photo-shake img { animation: photoShake 2.6s ease-in-out infinite; }
-    .photo-shake:hover img { animation-duration: 0.45s; }
+/* HERO */
+.part1-hero{background:var(--cream);color:var(--ink);min-height:88vh;padding:36px 5% 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero-top,.hero-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.76rem;letter-spacing:2.2px;text-transform:uppercase;font-weight:700}
+.hero-bottom{border-top:1px solid rgba(13,13,15,.22);padding-top:14px}
+.hero-center{text-align:center;margin:16px 0}
+.hero-title{font-family:'Anton',sans-serif;font-size:clamp(3.4rem,13vw,10.8rem);line-height:.85;text-transform:uppercase;cursor:pointer;display:inline-flex;flex-wrap:wrap;justify-content:center}
+.hero-title span{display:inline-block;animation:letterDance 3s ease-in-out infinite}
+.hero-title:hover,.hero-title.waving{filter:url(#liquid-wave);transform:scale(1.02)}
+.hero-sub{font-family:'Anton',sans-serif;font-size:clamp(1.5rem,4.5vw,3.2rem);letter-spacing:6px;margin-top:10px;text-transform:uppercase}
+.hero-pills{margin-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.spin-seal{width:92px;height:92px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:.6rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-align:center;padding:8px;animation:spinSlow 14s linear infinite}
+.quote-band{padding:78px 5%;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(226,184,87,.16),transparent 65%);text-align:center}
+.quote-band .kicker{font-size:.76rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:700}
+.quote-band blockquote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.22;max-width:980px;margin:0 auto 14px}
+.quote-band cite{font-style:normal;font-size:.84rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+section{padding:84px 5%}
+.eyebrow{font-size:.74rem;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.section-title{font-family:'Anton',sans-serif;font-size:clamp(2.4rem,6vw,4.5rem);line-height:.95;text-transform:uppercase;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:2px}
+.section-title .word{display:inline-flex;gap:2px}
+.section-title .ch{display:inline-block;animation:letterDance 4.2s ease-in-out infinite}
+.section-title .space{width:.32em}
 
-    /* ================= HEADER ================= */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 300;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 5%;
-      background: rgba(8, 8, 10, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      background: var(--cream);
-      flex-shrink: 0;
-      animation: gentleFloat 4s ease-in-out infinite;
-    }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-text strong { display: block; font-family: 'Anton', sans-serif; letter-spacing: 1px; font-size: 1.05rem; }
-    .brand-text span { display: block; font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
-    nav { display: flex; gap: 14px; flex-wrap: wrap; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.73rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      transition: color 0.2s, transform 0.2s;
-    }
-    nav a:hover { color: var(--gold); transform: translateY(-1px); }
+/* FOUNDER */
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start;margin-bottom:36px}
+.founder-card{background:var(--panel);border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;width:100%;max-width:340px;justify-self:center}
+.founder-card img{width:100%;height:345px;object-fit:cover;object-position:top center;display:block}
+.founder-meta{padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.student-chip{background:var(--cream);color:var(--ink);font-weight:800;font-size:.72rem;letter-spacing:1.3px;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.about-copy h3{font-family:'Anton',sans-serif;font-size:clamp(2rem,4vw,3rem);line-height:1;text-transform:uppercase;margin-bottom:12px}
+.about-copy p{color:var(--muted);line-height:1.7;margin-bottom:18px;max-width:720px}
+.know-more-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border:none;border-radius:999px;padding:12px 22px;font-weight:800;font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer;margin-bottom:18px;transition:transform .2s,background .2s}
+.know-more-btn:hover{transform:translateY(-2px);background:var(--cream)}
+.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat-box strong{display:block;font-family:'Anton',sans-serif;font-size:1.7rem;color:var(--gold)}
+.stat-box span{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 
-    /* ================= PART 1 ================= */
-    .part1-hero {
-      background: var(--cream);
-      color: var(--ink);
-      min-height: 88vh;
-      padding: 36px 5% 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-top, .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.76rem;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .hero-bottom { border-top: 1px solid rgba(13, 13, 15, 0.22); padding-top: 14px; }
-    .hero-center { text-align: center; margin: 16px 0; }
-    .hero-title {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(3.4rem, 13vw, 10.8rem);
-      line-height: 0.85;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .hero-title span { display: inline-block; animation: letterDance 3s ease-in-out infinite; }
-    .hero-title:hover, .hero-title.waving { filter: url(#liquid-wave); transform: scale(1.02); }
-    .hero-sub {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(1.5rem, 4.5vw, 3.2rem);
-      letter-spacing: 6px;
-      margin-top: 10px;
-      text-transform: uppercase;
-    }
-    .hero-pills {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .spin-seal {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ink);
-      display: grid;
-      place-items: center;
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 8px;
-      animation: spinSlow 14s linear infinite;
-    }
+/* JOURNEY */
+#journey-loader{position:fixed;inset:0;z-index:9500;background:rgba(5,5,8,.96);backdrop-filter:blur(10px);display:none;place-items:center;padding:24px}
+#journey-loader.active{display:grid}
+.journey-loader-box{text-align:center;max-width:440px;background:var(--panel);border:1.5px solid var(--gold);border-radius:22px;padding:32px 26px;animation:popIn .25s ease}
+.journey-loader-box img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold);margin:0 auto 14px;display:block}
+.journey-spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(239,233,220,.15);border-top-color:var(--gold);border-right-color:var(--cobalt-bright);animation:spin .75s linear infinite;margin:14px auto}
+.journey-loader-title{font-family:'Anton',sans-serif;font-size:1.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+#journey-modal{position:fixed;inset:0;z-index:9400;background:rgba(4,5,9,.95);display:none;overflow-y:auto;padding:36px 5%}
+#journey-modal.open{display:block}
+.journey-sheet{max-width:1040px;margin:0 auto;background:var(--panel);border:1.5px solid var(--gold);border-radius:24px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.75)}
+.journey-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.journey-profile{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.journey-profile img{width:84px;height:84px;border-radius:18px;object-fit:cover;object-position:top center;border:2px solid var(--gold)}
+.journey-close{background:var(--cream);color:var(--ink);border:none;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.78rem;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
+#journey-modal-title{font-family:'Anton',sans-serif;font-size:2rem;text-transform:uppercase;color:var(--gold)}
+#journey-modal-title span{display:inline-block;animation:letterDance 2.8s ease-in-out infinite}
+.journey-big-quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(1.4rem,3.2vw,2.2rem);line-height:1.35;background:linear-gradient(135deg,rgba(226,184,87,.18),rgba(37,99,235,.16));border:1px solid rgba(226,184,87,.45);border-radius:18px;padding:24px;margin-bottom:28px}
+.chapter-head{display:flex;align-items:center;gap:12px;margin:34px 0 16px;font-family:'Anton',sans-serif;font-size:1.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
+.chapter-head i{font-style:normal;font-size:2rem;display:inline-block;animation:qDance 2s ease-in-out infinite}
+.chapter-head::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--c),transparent)}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.journey-line-card{position:relative;background:linear-gradient(150deg,var(--panel-2),#0c0c11);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:16px;padding:18px 16px 16px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.journey-line-card.show{opacity:1;transform:none}
+.journey-line-card:hover,.journey-line-card:active{animation:photoShake .45s linear infinite;box-shadow:0 0 22px rgba(226,184,87,.28)}
+.journey-line-num{display:flex;justify-content:space-between;font-family:'Anton',sans-serif;color:var(--c);margin-bottom:8px}
+.journey-line-num b{font-size:1.3rem;font-weight:400;display:inline-block;animation:gentleFloat 2.4s ease-in-out infinite}
+.journey-line-card p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.22rem;line-height:1.55}
+.journey-line-card mark{background:linear-gradient(transparent 58%,rgba(226,184,87,.38) 58%);color:#fde68a;font-weight:700;padding:0 3px}
+.journey-line-card mark span{display:inline-block;animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,70%,100%{transform:none}76%{transform:translateY(-6px) rotate(-10deg)}82%{transform:translateY(2px) rotate(9deg)}88%{transform:translateY(-3px) rotate(-5deg)}}
 
-    .quote-band {
-      padding: 78px 5%;
-      border-bottom: 1px solid var(--line);
-      background: radial-gradient(circle at 50% 0%, rgba(226, 184, 87, 0.16), transparent 65%);
-      text-align: center;
-    }
-    .quote-band .kicker { font-size: 0.76rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 700; }
-    .quote-band blockquote { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.22; max-width: 980px; margin: 0 auto 14px; }
-    .quote-band cite { font-style: normal; font-size: 0.84rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+/* TEAM */
+.assignment-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:26px;align-items:start}
+.role-rows{display:grid;gap:12px}
+.role-row{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:center;cursor:pointer;transition:.25s ease}
+.role-row:hover,.role-row.active{border-color:var(--gold);background:var(--panel-2);transform:translateX(8px)}
+.role-num{font-family:'Anton',sans-serif;font-size:1.45rem;color:var(--gold)}
+.role-row h3{font-family:'Anton',sans-serif;font-size:1.35rem}
+.role-row p{color:var(--muted);font-size:.86rem;margin-top:2px}
+.preview-stage{position:sticky;top:84px;background:var(--panel);border:1.5px solid var(--gold);border-radius:18px;overflow:hidden}
+.preview-stage img{width:100%;height:390px;object-fit:cover;object-position:top center;display:block}
+.preview-caption{padding:18px}
+.preview-caption strong{display:block;font-family:'Anton',sans-serif;font-size:1.55rem}
+.preview-caption span{color:var(--gold);font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
+#feature-inspector{display:none;margin:24px 0;background:var(--panel);border:1.5px solid var(--gold);border-radius:16px;padding:24px;animation:popIn .3s ease forwards}
 
-    section { padding: 84px 5%; }
-    .eyebrow { font-size: 0.74rem; letter-spacing: 3.2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .section-title {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 4.5rem);
-      line-height: 0.95;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px;
-    }
-    .section-title .ch { display: inline-block; animation: letterDance 4.2s ease-in-out infinite; }
-    .section-title .space { width: 0.32em; }
+/* SHOWCASE */
+.part2-section{border-top:3px solid var(--crimson);background:#09090c}
+.part2-banner{background:linear-gradient(135deg,var(--crimson),var(--crimson-dark));color:#fff;border-radius:24px;padding:42px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;margin-bottom:28px}
+.part2-banner h2{font-family:'Anton',sans-serif;font-size:clamp(2.8rem,6.8vw,5.2rem);line-height:.92;text-transform:uppercase;margin:10px 0 12px}
+.part2-tiles{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:14px}
+.part2-tile{background:rgba(10,10,12,.78);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px;cursor:pointer;animation:cardDance 4.5s ease-in-out infinite}
+.part2-tile:nth-child(2){animation-delay:.8s}.part2-tile:nth-child(3){animation-delay:1.6s}.part2-tile:nth-child(4){animation-delay:2.4s}
+.part2-tile strong{display:block;font-family:'Anton',sans-serif;font-size:1.25rem}
+.part2-tile span{font-size:.78rem;color:#ffd6d6}
 
-    /* ================= FOUNDER & CO-FOUNDER (NIKHIL + CHARAN BESIDE) ================= */
-    .about-grid { display: grid; grid-template-columns: 540px 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
-    .founders-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .founder-card { background: var(--panel); border: 1.5px solid var(--gold); border-radius: 16px; overflow: hidden; }
-    .founder-card.cofounder { border-color: var(--cobalt-bright); }
-    .founder-card img { width: 100%; height: 345px; object-fit: cover; object-position: top center; display: block; }
-    .founder-meta { padding: 14px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
-    .student-chip { background: var(--cream); color: var(--ink); font-weight: 800; font-size: 0.72rem; letter-spacing: 1.3px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-    .about-copy h3 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; text-transform: uppercase; margin-bottom: 12px; }
-    .about-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 18px; max-width: 720px; }
-    .know-more-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--gold);
-      color: var(--ink);
-      border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      cursor: pointer;
-      margin-bottom: 18px;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .know-more-btn:hover { transform: translateY(-2px); background: var(--cream); }
-    .stats-row { display: grid; grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 14px; }
-    .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-    .stat-box strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.7rem; color: var(--gold); }
-    .stat-box span { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+/* CARENEST */
+.carenest-box{background:linear-gradient(160deg,#121520,#0b0d14);border:2px solid var(--cobalt-bright);border-radius:24px;padding:32px;margin-bottom:38px}
+.carenest-header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.carenest-logo-pill{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:18px;padding:10px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.carenest-logo-pill img{width:68px;height:54px;object-fit:contain;display:block}
+.carenest-creator-badge{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:10px 14px}
+.carenest-creator-badge img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold)}
+.carenest-notify-banner{display:none;background:rgba(52,211,153,.14);border:1px solid var(--emerald);color:#a7f3d0;border-radius:14px;padding:14px 18px;margin-bottom:20px;font-weight:600;animation:popIn .25s ease}
+.carenest-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:start}
+.carenest-form-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
+.carenest-form-card h4{font-family:'Anton',sans-serif;font-size:1.5rem;letter-spacing:.5px;color:var(--gold)}
+.carenest-form-card input,.carenest-form-card textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#08090d;color:var(--cream);font-family:inherit;font-size:.9rem}
+.carenest-form-card label{font-size:.72rem;text-transform:uppercase;letter-spacing:1.6px;color:var(--cobalt-bright);font-weight:700}
+.otp-panel{display:none;background:rgba(37,99,235,.14);border:1px solid var(--cobalt-bright);border-radius:14px;padding:14px;gap:10px}
+.otp-panel.show{display:grid;animation:popIn .2s ease}
+.otp-hint{font-size:.8rem;color:#bfdbfe}
+.otp-row{display:flex;gap:10px;flex-wrap:wrap}
+.otp-row input{flex:1;min-width:130px}
+.btn-cobalt{background:var(--cobalt);color:#fff;border:none;border-radius:999px;padding:11px 20px;font-weight:800;font-size:.75rem;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
+.btn-cobalt:hover{background:var(--cobalt-bright);color:var(--ink)}
+.carenest-feed{display:grid;gap:18px}
+.care-post{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.care-post-head{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.care-post-media img,.care-post-media video{width:100%;max-height:360px;object-fit:cover;display:block;background:#050507}
+.care-post-body{padding:16px 18px}
+.care-post-desc{color:var(--cream);line-height:1.6;margin-bottom:14px}
+.care-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);margin-bottom:14px}
+.care-btn{background:var(--panel-2);color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.76rem;font-weight:700;cursor:pointer}
+.care-btn:hover{border-color:var(--gold)}
+.care-btn.liked,.care-btn.del:hover{border-color:var(--crimson);color:#fca5a5}
+.care-comments{display:grid;gap:8px;margin-bottom:10px}
+.care-comment-item{background:#0b0c10;border:1px solid rgba(239,233,220,.08);border-radius:10px;padding:8px 12px;font-size:.84rem}
+.care-comment-item strong{color:var(--gold);margin-right:6px}
+.care-comment-form{display:flex;gap:8px;flex-wrap:wrap}
+.care-comment-form input{padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:#08090d;color:var(--cream);font-size:.84rem}
+.care-comment-name{width:145px}
+.care-comment-text{flex:1;min-width:170px}
+.carenest-conclusion{margin-top:24px;background:rgba(226,184,87,.08);border:1px solid rgba(226,184,87,.35);border-radius:16px;padding:20px 22px}
+.carenest-conclusion h4{font-family:'Anton',sans-serif;font-size:1.35rem;color:var(--gold);margin-bottom:8px;text-transform:uppercase}
+.carenest-conclusion p{color:var(--cream);line-height:1.65;font-size:.92rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:36px}
+.service-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--crimson);border-radius:14px;padding:22px;cursor:pointer;transition:.25s ease}
+.service-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.service-card h3{font-family:'Anton',sans-serif;font-size:1.38rem;margin-bottom:6px}
+.service-card p{color:var(--muted);font-size:.88rem}
+.process-stage{background:var(--cream);color:var(--ink);border-radius:24px;padding:44px 24px;margin-bottom:38px;text-align:center;overflow:hidden}
+.orbit-wheel{position:relative;width:min(350px,82vw);height:min(350px,82vw);margin:22px auto 6px;display:grid;place-items:center}
+.orbit-center{font-family:'Anton',sans-serif;font-size:2rem;line-height:.95;z-index:2}
+.orbit-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(13,13,15,.28);animation:spinSlow 18s linear infinite}
+.orbit-card{position:absolute;width:98px;padding:10px 8px;border-radius:12px;font-family:'Anton',sans-serif;font-size:.9rem;text-transform:uppercase;color:#fff;animation:counterSpin 18s linear infinite;cursor:pointer}
+.orbit-card.c1{top:-16px;left:calc(50% - 49px);background:var(--crimson)}
+.orbit-card.c2{right:-16px;top:calc(50% - 26px);background:var(--ink)}
+.orbit-card.c3{bottom:-16px;left:calc(50% - 49px);background:var(--crimson-dark)}
+.orbit-card.c4{left:-16px;top:calc(50% - 26px);background:#27272f}
 
-    /* ================= NIKHIL JOURNEY LOADER & MODAL ================= */
-    #journey-loader {
-      position: fixed;
-      inset: 0;
-      z-index: 9500;
-      background: rgba(5, 5, 8, 0.96);
-      backdrop-filter: blur(10px);
-      display: none;
-      place-items: center;
-      padding: 24px;
-    }
-    #journey-loader.active { display: grid; }
-    .journey-loader-box {
-      text-align: center;
-      max-width: 440px;
-      background: var(--panel);
-      border: 1.5px solid var(--gold);
-      border-radius: 22px;
-      padding: 32px 26px;
-      animation: popIn 0.25s ease;
-    }
-    .journey-loader-box img {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      border: 2px solid var(--gold);
-      margin: 0 auto 14px;
-      display: block;
-    }
-    .journey-spinner {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 4px solid rgba(239, 233, 220, 0.15);
-      border-top-color: var(--gold);
-      border-right-color: var(--cobalt-bright);
-      animation: spin 0.75s linear infinite;
-      margin: 14px auto;
-    }
-    .journey-loader-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.65rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
+/* LEADERSHIP */
+.school-name{grid-column:1/-1;text-align:center;font-family:'Anton',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-top:1px solid rgba(226,184,87,.45);border-bottom:1px solid rgba(226,184,87,.45);padding:10px}
+.leadership-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:28px}
+.leader-card{background:linear-gradient(165deg,#151722,#0d0f16);border:1.5px solid var(--gold);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.leader-photo-wrap{position:relative;height:360px;background:#10121a;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.leader-insta-behind{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:1;font-family:'Anton',sans-serif;font-size:clamp(1.35rem,2.6vw,2.05rem);letter-spacing:1.5px;color:rgba(226,184,87,.42);background:rgba(8,8,12,.55);border:1px solid rgba(226,184,87,.45);border-radius:999px;padding:6px 18px;text-decoration:none;white-space:nowrap;transition:.25s ease}
+.leader-photo-wrap:hover .leader-insta-behind,.leader-insta-behind:hover{color:#fff;background:rgba(225,29,29,.85);border-color:var(--gold);transform:translateX(-50%) scale(1.04);z-index:3}
+.leader-photo-wrap img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none}
+.leader-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.leader-role-pill{display:inline-block;width:fit-content;background:rgba(226,184,87,.16);border:1px solid rgba(226,184,87,.45);color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.leader-body h3{font-family:'Anton',sans-serif;font-size:1.85rem;letter-spacing:.5px;text-transform:uppercase}
+.leader-insta-btn{display:inline-flex;align-items:center;gap:8px;width:fit-content;background:var(--panel-2);border:1px solid var(--cobalt-bright);color:#bfdbfe;text-decoration:none;font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:999px;transition:.2s ease}
+.leader-insta-btn:hover{background:var(--cobalt);color:#fff}
+.leader-quotes{margin-top:6px;display:grid;gap:9px}
+.leader-quote-item{background:rgba(239,233,220,.04);border-left:3px solid var(--gold);border-radius:10px;padding:10px 13px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.38}
+.annual-countdown-banner{background:linear-gradient(135deg,#172554,#090d1a);border:2px solid var(--gold);border-radius:20px;padding:26px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:24px;overflow-x:clip}
+.dhms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dhms-box{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 8px;text-align:center}
+.dhms-box strong{display:block;font-family:'Anton',sans-serif;font-size:clamp(1.7rem,4vw,2.8rem);line-height:1}
+.dhms-box span{font-size:.7rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.work-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.28s ease}
+.work-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.work-card img{width:100%;height:205px;object-fit:cover;display:block}
+.work-card-body{padding:18px}
+.pill-done,.pill-up{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.pill-done{background:rgba(52,211,153,.16);color:#6ee7b7}
+.pill-up{background:rgba(226,184,87,.2);color:var(--gold)}
+.work-card-body h3{font-family:'Anton',sans-serif;font-size:1.38rem;margin-bottom:6px}
+.work-card-body p{color:var(--muted);font-size:.88rem}
 
-    #journey-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 9400;
-      background: rgba(4, 5, 9, 0.92);
-      backdrop-filter: blur(12px);
-      display: none;
-      overflow-y: auto;
-      padding: 36px 5%;
-    }
-    #journey-modal.open { display: block; animation: popIn 0.3s ease; }
-    .journey-sheet {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--panel);
-      border: 1.5px solid var(--gold);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
-    }
-    .journey-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
-    }
-    .journey-profile {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .journey-profile img {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
-      object-fit: cover;
-      object-position: top center;
-      border: 2px solid var(--gold);
-    }
-    .journey-close {
-      background: var(--cream);
-      color: var(--ink);
-      border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .journey-big-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
-      line-height: 1.32;
-      color: var(--cream);
-      background: linear-gradient(135deg, rgba(226, 184, 87, 0.14), rgba(37, 99, 235, 0.12));
-      border: 1px solid rgba(226, 184, 87, 0.35);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-    .journey-40-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .journey-line-card {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 13px 15px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .journey-line-num {
-      font-family: 'Anton', sans-serif;
-      color: var(--gold);
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-    .journey-line-card p {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.18rem;
-      line-height: 1.35;
-      color: var(--cream);
-    }
-    .journey-line-card mark {
-      background: rgba(226, 184, 87, 0.22);
-      color: #fde68a;
-      padding: 0 5px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-
-    .assignment-layout { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 26px; align-items: start; }
-    .role-rows { display: grid; gap: 12px; }
-    .role-row {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px;
-      display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; cursor: pointer; transition: 0.25s ease;
-    }
-    .role-row:hover, .role-row.active { border-color: var(--gold); background: var(--panel-2); transform: translateX(8px); }
-    .role-num { font-family: 'Anton', sans-serif; font-size: 1.45rem; color: var(--gold); }
-    .role-row h3 { font-family: 'Anton', sans-serif; font-size: 1.35rem; }
-    .role-row p { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-    .preview-stage { position: sticky; top: 84px; background: var(--panel); border: 1.5px solid var(--gold); border-radius: 18px; overflow: hidden; }
-    .preview-stage img { width: 100%; height: 390px; object-fit: cover; object-position: top center; display: block; }
-    .preview-caption { padding: 18px; }
-    .preview-caption strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.55rem; }
-    .preview-caption span { color: var(--gold); font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; }
-
-    /* ================= DRAWER ================= */
-    #feature-inspector {
-      display: none; margin: 24px 0; background: var(--panel); border: 1.5px solid var(--gold);
-      border-radius: 16px; padding: 24px; animation: popIn 0.3s ease forwards;
-    }
-
-    /* ================= PART 2 ================= */
-    .part2-section { border-top: 3px solid var(--crimson); background: #09090c; }
-    .part2-banner {
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark)); color: #fff; border-radius: 24px;
-      padding: 42px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: center; margin-bottom: 28px;
-    }
-    .part2-banner h2 { font-family: 'Anton', sans-serif; font-size: clamp(2.8rem, 6.8vw, 5.2rem); line-height: 0.92; text-transform: uppercase; margin: 10px 0 12px; }
-    .part2-tiles { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 14px; }
-    .part2-tile {
-      background: rgba(10, 10, 12, 0.78); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 16px;
-      cursor: pointer; animation: cardDance 4.5s ease-in-out infinite;
-    }
-    .part2-tile:nth-child(2) { animation-delay: 0.8s; }
-    .part2-tile:nth-child(3) { animation-delay: 1.6s; }
-    .part2-tile:nth-child(4) { animation-delay: 2.4s; }
-    .part2-tile strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.25rem; }
-    .part2-tile span { font-size: 0.78rem; color: #ffd6d6; }
-
-    /* ================= CARENEST (PART 2) ================= */
-    .carenest-box {
-      background: linear-gradient(160deg, #121520, #0b0d14);
-      border: 2px solid var(--cobalt-bright);
-      border-radius: 24px;
-      padding: 32px;
-      margin-bottom: 38px;
-    }
-    .carenest-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
-    }
-    .carenest-logo-pill {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #ffffff;
-      color: var(--ink);
-      border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 10px 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-    .carenest-logo-pill img {
-      width: 68px;
-      height: 54px;
-      object-fit: contain;
-      display: block;
-    }
-    .carenest-creator-badge {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--panel);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 10px 14px;
-    }
-    .carenest-creator-badge img {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      border: 2px solid var(--gold);
-    }
-    .carenest-notify-banner {
-      display: none;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid var(--emerald);
-      color: #a7f3d0;
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      font-weight: 600;
-      animation: popIn 0.25s ease;
-    }
-    .carenest-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .carenest-form-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
-      display: grid;
-      gap: 12px;
-    }
-    .carenest-form-card h4 {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-    }
-    .carenest-form-card input,
-    .carenest-form-card textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #08090d;
-      color: var(--cream);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .carenest-form-card label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      color: var(--cobalt-bright);
-      font-weight: 700;
-    }
-    .otp-panel {
-      display: none;
-      background: rgba(37, 99, 235, 0.14);
-      border: 1px solid var(--cobalt-bright);
-      border-radius: 14px;
-      padding: 14px;
-      gap: 10px;
-    }
-    .otp-panel.show { display: grid; animation: popIn 0.2s ease; }
-    .otp-hint { font-size: 0.8rem; color: #bfdbfe; }
-    .otp-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .otp-row input { flex: 1; min-width: 130px; }
-    .btn-cobalt {
-      background: var(--cobalt);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 20px;
-      font-weight: 800;
-      font-size: 0.75rem;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .btn-cobalt:hover { background: var(--cobalt-bright); color: var(--ink); }
-    .carenest-feed { display: grid; gap: 18px; }
-    .care-post {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .care-post-head {
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .care-post-media img,
-    .care-post-media video {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-      background: #050507;
-    }
-    .care-post-body { padding: 16px 18px; }
-    .care-post-desc { color: var(--cream); line-height: 1.6; margin-bottom: 14px; }
-    .care-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      margin-bottom: 14px;
-    }
-    .care-btn {
-      background: var(--panel-2);
-      color: var(--cream);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .care-btn:hover { border-color: var(--gold); }
-    .care-btn.liked { border-color: var(--crimson); color: #fca5a5; }
-    .care-btn.del:hover { border-color: var(--crimson); color: #fca5a5; }
-    .care-comments { display: grid; gap: 8px; margin-bottom: 10px; }
-    .care-comment-item {
-      background: #0b0c10;
-      border: 1px solid rgba(239, 233, 220, 0.08);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-    }
-    .care-comment-item strong { color: var(--gold); margin-right: 6px; }
-    .care-comment-form { display: flex; gap: 8px; flex-wrap: wrap; }
-    .care-comment-form input {
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: #08090d;
-      color: var(--cream);
-      font-size: 0.84rem;
-    }
-    .care-comment-name { width: 145px; }
-    .care-comment-text { flex: 1; min-width: 170px; }
-    .carenest-conclusion {
-      margin-top: 24px;
-      background: rgba(226, 184, 87, 0.08);
-      border: 1px solid rgba(226, 184, 87, 0.35);
-      border-radius: 16px;
-      padding: 20px 22px;
-    }
-    .carenest-conclusion h4 {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.35rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-    .carenest-conclusion p { color: var(--cream); line-height: 1.65; font-size: 0.92rem; }
-
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 36px; }
-    .service-card { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--crimson); border-radius: 14px; padding: 22px; cursor: pointer; transition: 0.25s ease; }
-    .service-card:hover { transform: translateY(-5px); border-color: var(--gold); }
-    .service-card h3 { font-family: 'Anton', sans-serif; font-size: 1.38rem; margin-bottom: 6px; }
-    .service-card p { color: var(--muted); font-size: 0.88rem; }
-
-    .process-stage { background: var(--cream); color: var(--ink); border-radius: 24px; padding: 44px 24px; margin-bottom: 38px; text-align: center; overflow: hidden; }
-    .orbit-wheel { position: relative; width: min(350px, 82vw); height: min(350px, 82vw); margin: 22px auto 6px; display: grid; place-items: center; }
-    .orbit-center { font-family: 'Anton', sans-serif; font-size: 2rem; line-height: 0.95; z-index: 2; }
-    .orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed rgba(13, 13, 15, 0.28); animation: spinSlow 18s linear infinite; }
-    .orbit-card { position: absolute; width: 98px; padding: 10px 8px; border-radius: 12px; font-family: 'Anton', sans-serif; font-size: 0.9rem; text-transform: uppercase; color: #fff; animation: counterSpin 18s linear infinite; cursor: pointer; }
-    .orbit-card.c1 { top: -16px; left: calc(50% - 49px); background: var(--crimson); }
-    .orbit-card.c2 { right: -16px; top: calc(50% - 26px); background: var(--ink); }
-    .orbit-card.c3 { bottom: -16px; left: calc(50% - 49px); background: var(--crimson-dark); }
-    .orbit-card.c4 { left: -16px; top: calc(50% - 26px); background: #27272f; }
-
-    /* ================= SCHOOL LEADERSHIP ADVOCATORS (SHINTO SIR LEFT • SAIJU THOMAS SIR RIGHT) ================= */
-    .leadership-duo {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-    .leader-card {
-      background: linear-gradient(165deg, #151722, #0d0f16);
-      border: 1.5px solid var(--gold);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-    }
-    .leader-photo-wrap {
-      position: relative;
-      height: 360px;
-      background: #10121a;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .leader-insta-behind {
-      position: absolute;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1;
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(1.35rem, 2.6vw, 2.05rem);
-      letter-spacing: 1.5px;
-      color: rgba(226, 184, 87, 0.42);
-      background: rgba(8, 8, 12, 0.55);
-      border: 1px solid rgba(226, 184, 87, 0.45);
-      border-radius: 999px;
-      padding: 6px 18px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: 0.25s ease;
-    }
-    .leader-photo-wrap:hover .leader-insta-behind,
-    .leader-insta-behind:hover {
-      color: #ffffff;
-      background: rgba(225, 29, 29, 0.85);
-      border-color: var(--gold);
-      transform: translateX(-50%) scale(1.04);
-      z-index: 3;
-    }
-    .leader-photo-wrap img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      pointer-events: none;
-    }
-    .leader-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-    .leader-role-pill {
-      display: inline-block;
-      width: fit-content;
-      background: rgba(226, 184, 87, 0.16);
-      border: 1px solid rgba(226, 184, 87, 0.45);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .leader-body h3 {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.85rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--cream);
-    }
-    .leader-insta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      background: var(--panel-2);
-      border: 1px solid var(--cobalt-bright);
-      color: #bfdbfe;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      transition: 0.2s ease;
-    }
-    .leader-insta-btn:hover {
-      background: var(--cobalt);
-      color: #fff;
-    }
-    .leader-quotes {
-      margin-top: 6px;
-      display: grid;
-      gap: 9px;
-    }
-    .leader-quote-item {
-      background: rgba(239, 233, 220, 0.04);
-      border-left: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      line-height: 1.38;
-      color: var(--cream);
-    }
-
-    .annual-countdown-banner {
-      background: linear-gradient(135deg, #172554, #090d1a);
-      border: 2px solid var(--gold); border-radius: 20px; padding: 26px;
-      display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; margin-bottom: 24px; overflow-x: clip;
-    }
-    .dhms-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .dhms-box { background: var(--cream); color: var(--ink); border-radius: 14px; padding: 14px 8px; text-align: center; }
-    .dhms-box strong { display: block; font-family: 'Anton', sans-serif; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1; }
-    .dhms-box span { font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
-
-    .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .work-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.28s ease; }
-    .work-card:hover { transform: translateY(-6px); border-color: var(--gold); }
-    .work-card img { width: 100%; height: 205px; object-fit: cover; display: block; }
-    .work-card-body { padding: 18px; }
-    .pill-done, .pill-up { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .pill-done { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
-    .pill-up { background: rgba(226, 184, 87, 0.2); color: var(--gold); }
-    .work-card-body h3 { font-family: 'Anton', sans-serif; font-size: 1.38rem; margin-bottom: 6px; }
-    .work-card-body p { color: var(--muted); font-size: 0.88rem; }
-
-    /* ================= PART 3 ================= */
-    .part3-section { border-top: 3px solid var(--cobalt); background: #070a12; }
-    .part3-stage { position: relative; border-radius: 24px; overflow: hidden; border: 1.5px solid rgba(37, 99, 235, 0.55); background: #05070d; padding: 48px 34px; }
-    #dot-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.62; pointer-events: none; }
-    .part3-inner { position: relative; z-index: 2; }
-    .hi-badge-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-    .hi-arc-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--cream); color: var(--ink); font-family: 'Caveat', cursive; font-size: 2.2rem; font-weight: 700; padding: 4px 20px; border-radius: 999px; animation: hiArcBounce 2.8s ease-in-out infinite; }
-    .cobalt-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--cobalt); margin-left: 6px; vertical-align: middle; animation: dotPulse 2.2s infinite; }
-    .word-dance-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0 28px; }
-    .dance-word {
-      background: rgba(10, 14, 26, 0.92); border: 1.5px solid var(--cobalt); color: #fff;
-      font-family: 'Anton', sans-serif; font-size: clamp(1.8rem, 4.5vw, 3.2rem); letter-spacing: 1px;
-      padding: 10px 24px; border-radius: 999px; cursor: pointer; transition: 0.25s ease; animation: gentleFloat 3.4s ease-in-out infinite;
-    }
-    .dance-word:nth-child(2) { animation-delay: 0.5s; }
-    .dance-word:nth-child(3) { animation-delay: 1s; }
-    .dance-word:nth-child(4) { animation-delay: 1.5s; }
-    .dance-word:hover, .dance-word.active { background: var(--cobalt); transform: translateY(-6px) rotate(-2deg); }
-
-    .matrix-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .pillar-card { background: rgba(11, 16, 30, 0.9); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 16px; padding: 22px; cursor: pointer; transition: 0.25s ease; }
-    .pillar-card:hover { transform: translateY(-5px); border-color: var(--cobalt-bright); }
-    .pillar-card small { display: block; color: var(--cobalt-bright); font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
-    .pillar-card h3 { font-family: 'Anton', sans-serif; font-size: 1.45rem; margin-bottom: 6px; }
-    .pillar-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
-
-    /* ================= FUTURE ? ================= */
-    .future-section { padding: 84px 5%; border-top: 1px solid var(--line); text-align: center; }
-    .future-box { max-width: 980px; margin: 0 auto; background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.18), var(--panel) 72%); border: 2px dashed rgba(239, 233, 220, 0.3); border-radius: 26px; padding: 54px 24px; cursor: pointer; }
-    .big-q { font-family: 'Anton', sans-serif; font-size: clamp(8.5rem, 26vw, 18rem); line-height: 0.85; color: var(--gold); display: inline-block; animation: qDance 3.2s ease-in-out infinite; }
-
-    /* ================= TIE-UP ================= */
-    .tieup-section { border-top: 2px solid var(--gold); background: #0a0c12; }
-    .tieup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 16px; margin-top: 22px; }
-    .tieup-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: center; transition: 0.25s ease; }
-    .tieup-card:hover { transform: translateY(-6px); border-color: var(--cobalt); }
-    .tieup-card img { width: 100%; height: 220px; object-fit: cover; object-position: top center; display: block; }
-    .tieup-card .meta { padding: 12px 10px; }
-    .tieup-card strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.15rem; }
-    .tieup-card span { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
-
-    .marquee-ribbon { background: var(--crimson); color: #fff; padding: 14px 0; overflow: hidden; white-space: nowrap; }
-    .marquee-track { display: inline-block; font-family: 'Anton', sans-serif; font-size: 1.7rem; letter-spacing: 3px; animation: marqueeSlide 16s linear infinite; }
-
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; }
-    .contact-panel, .feedback-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-    .contact-panel h3, .feedback-panel h3 { font-family: 'Anton', sans-serif; font-size: 1.9rem; text-transform: uppercase; margin-bottom: 10px; }
-    .contact-cards { display: grid; gap: 12px; margin-top: 16px; }
-    .contact-link { display: block; text-decoration: none; color: var(--cream); background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 15px; }
-    .contact-link:hover { border-color: var(--gold); }
-    .contact-link small { display: block; color: var(--gold); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
-    .feedback-form { display: grid; gap: 12px; margin-top: 14px; }
-    .feedback-form input, .feedback-form textarea { width: 100%; padding: 13px 15px; border-radius: 10px; border: 1px solid var(--line); background: #09090c; color: var(--cream); font-family: inherit; }
-    .btn-cream { padding: 13px 24px; border-radius: 999px; border: none; background: var(--cream); color: var(--ink); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; width: fit-content; }
-    .feedback-ok { display: none; color: #6ee7b7; font-size: 0.9rem; font-weight: 600; }
-
-    footer { border-top: 1px solid var(--line); padding: 24px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.84rem; }
-
-    @media (max-width: 960px) {
-      .about-grid, .assignment-layout, .part2-banner, .carenest-grid, .leadership-duo, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
-      .preview-stage { position: static; }
-    }
-    @media (max-width: 560px) {
-      .founders-pair { grid-template-columns: 1fr; }
-      .dhms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  </style>
+/* VISION */
+.part3-section{border-top:3px solid var(--cobalt);background:#070a12}
+.part3-stage{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid rgba(37,99,235,.55);background:#05070d;padding:48px 34px}
+#dot-matrix-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none}
+.part3-inner{position:relative;z-index:2}
+.hi-badge-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hi-arc-pill{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);font-family:'Caveat',cursive;font-size:2.2rem;font-weight:700;padding:4px 20px;border-radius:999px;animation:hiArcBounce 2.8s ease-in-out infinite}
+.cobalt-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--cobalt);margin-left:6px;vertical-align:middle;animation:dotPulse 2.2s infinite}
+.word-dance-row{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 28px}
+.dance-word{background:rgba(10,14,26,.92);border:1.5px solid var(--cobalt);color:#fff;font-family:'Anton',sans-serif;font-size:clamp(1.8rem,4.5vw,3.2rem);letter-spacing:1px;padding:10px 24px;border-radius:999px;cursor:pointer;transition:.25s ease;animation:gentleFloat 3.4s ease-in-out infinite}
+.dance-word:nth-child(2){animation-delay:.5s}.dance-word:nth-child(3){animation-delay:1s}.dance-word:nth-child(4){animation-delay:1.5s}
+.dance-word:hover,.dance-word.active{background:var(--cobalt);transform:translateY(-6px) rotate(-2deg)}
+.matrix-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pillar-card{background:rgba(11,16,30,.9);border:1px solid rgba(96,165,250,.35);border-radius:16px;padding:22px;cursor:pointer;transition:.25s ease}
+.pillar-card:hover{transform:translateY(-5px);border-color:var(--cobalt-bright)}
+.pillar-card small{display:block;color:var(--cobalt-bright);font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.pillar-card h3{font-family:'Anton',sans-serif;font-size:1.45rem;margin-bottom:6px}
+.pillar-card p{color:var(--muted);font-size:.86rem;line-height:1.5}
+.future-section{padding:84px 5%;border-top:1px solid var(--line);text-align:center}
+.future-box{max-width:980px;margin:0 auto;background:radial-gradient(circle at 50% 35%,rgba(37,99,235,.18),var(--panel) 72%);border:2px dashed rgba(239,233,220,.3);border-radius:26px;padding:54px 24px;cursor:pointer}
+.big-q{font-family:'Anton',sans-serif;font-size:clamp(8.5rem,26vw,18rem);line-height:.85;color:var(--gold);display:inline-block;animation:qDance 3.2s ease-in-out infinite}
+.tieup-section{border-top:2px solid var(--gold);background:#0a0c12}
+.tieup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin-top:22px}
+.tieup-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;transition:.25s ease}
+.tieup-card:hover{transform:translateY(-6px);border-color:var(--cobalt)}
+.tieup-card img{width:100%;height:220px;object-fit:cover;object-position:top center;display:block}
+.tieup-card .meta{padding:12px 10px}
+.tieup-card strong{display:block;font-family:'Anton',sans-serif;font-size:1.15rem}
+.tieup-card span{font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.marquee-ribbon{background:var(--crimson);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;font-family:'Anton',sans-serif;font-size:1.7rem;letter-spacing:3px;animation:marqueeSlide 16s linear infinite}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px}
+.contact-panel,.feedback-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.contact-panel h3,.feedback-panel h3{font-family:'Anton',sans-serif;font-size:1.9rem;text-transform:uppercase;margin-bottom:10px}
+.contact-cards{display:grid;gap:12px;margin-top:16px}
+.contact-link{display:block;text-decoration:none;color:var(--cream);background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:15px}
+.contact-link:hover{border-color:var(--gold)}
+.contact-link small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.feedback-form{display:grid;gap:12px;margin-top:14px}
+.feedback-form input,.feedback-form textarea{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:#09090c;color:var(--cream);font-family:inherit}
+.btn-cream{padding:13px 24px;border-radius:999px;border:none;background:var(--cream);color:var(--ink);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;width:fit-content}
+.feedback-ok{display:none;color:#6ee7b7;font-size:.9rem;font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.84rem}
+@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.annual-countdown-banner,.contact-grid{grid-template-columns:1fr}.preview-stage{position:static}}
+@media (max-width:560px){.dhms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-sheet{padding:18px}}
+</style>
 </head>
 <body>
+<svg class="svg-defs" aria-hidden="true">
+  <filter id="liquid-wave">
+    <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="2" result="turb">
+      <animate attributeName="baseFrequency" dur="3.5s" values="0.012 0.03;0.022 0.06;0.012 0.03" repeatCount="indefinite" />
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="turb" scale="16" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
 
-  <svg class="svg-defs" aria-hidden="true">
-    <filter id="liquid-wave">
-      <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="2" result="turb">
-        <animate attributeName="baseFrequency" dur="3.5s" values="0.012 0.03;0.022 0.06;0.012 0.03" repeatCount="indefinite" />
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="turb" scale="16" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
+<div id="preloader">
+  <div class="loader-wrap">
+    <div class="loader-pct" id="loader-pct">0%</div>
+    <div class="loader-arc" id="loader-arc"></div>
+    <div class="loader-hello" id="loader-hello">hello</div>
+  </div>
+</div>
 
-  <div id="preloader">
-    <div class="loader-wrap">
-      <div class="loader-pct" id="loader-pct">0%</div>
-      <div class="loader-arc" id="loader-arc"></div>
-      <div class="loader-hello" id="loader-hello">hello</div>
+<div id="journey-loader" role="status" aria-live="polite">
+  <div class="journey-loader-box">
+    <img src="1797161015549~2.jpg" alt="Nikhil">
+    <div class="journey-loader-title">Loading Nikhil Journey...</div>
+    <div class="journey-spinner"></div>
+    <p style="color:var(--muted);font-size:.88rem;">Childhood sparks to 17 years of craft &amp; vision</p>
+  </div>
+</div>
+
+<div id="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title">
+  <div class="journey-sheet">
+    <div class="journey-top">
+      <div class="journey-profile">
+        <img src="1797161015549~2.jpg" alt="Nikhil — Childhood to 17 Years">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">✦ Childhood to 17 Years • Personal Story ✦</div>
+          <h2 id="journey-modal-title">NIKHIL — THE JOURNEY</h2>
+        </div>
+      </div>
+      <button type="button" class="journey-close" id="journey-close">✕ Close Journey</button>
+    </div>
+    <blockquote class="journey-big-quote">✨ “From tiny childhood sketches on borrowed paper to standing at seventeen with a clear mind and bold heart—every stage shaped how I see beauty, people, and purpose. I was always deeply creative, noticing small details others rushed past, turning quiet curiosity into design, leadership, and care that stays real.” ✨</blockquote>
+    <div id="journey-40-grid"></div>
+  </div>
+</div>
+
+<header>
+  <a href="#origin" class="brand">
+    <div class="brand-logo"><img src="1798205747858.png" alt="Sri Ravichandra School Logo"></div>
+    <div class="brand-text"><strong>RAVICHANDRA EXCELLENCE</strong><span>Origin • Showcase • Vision</span></div>
+  </a>
+  <nav>
+    <a href="#origin">The Origin</a>
+    <a href="#team">Team</a>
+    <a href="#showcase">The Showcase</a>
+    <a href="#carenest">CareNest</a>
+    <a href="#events">Events</a>
+    <a href="#vision">The Vision</a>
+    <a href="#future">Future ?</a>
+    <a href="#tieup">Tie-Up</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="part1-hero" id="origin">
+  <div class="hero-top"><span>THE ORIGIN • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL • CO-FOUNDER: CHARAN</span></div>
+  <div class="hero-center">
+    <h1 class="hero-title" id="hero-title"><span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span></h1>
+    <div class="hero-sub">EXCELLENCE</div>
+    <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>8 MINDS</span></div>
+  </div>
+  <div class="hero-bottom">
+    <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
+    <div class="spin-seal">NAX STUDIO • 2026 •</div>
+    <span>@mr_nikku_vr_46 • WA 6300121247</span>
+  </div>
+</section>
+
+<div class="quote-band">
+  <div class="kicker">School Philosophy</div>
+  <blockquote>“Sri Ravichandra represents the most brilliant minds—where discipline sharpens intellect, curiosity builds leaders, and every student’s craft lights the future.”</blockquote>
+  <cite>— Founded by Nikhil • Co-Founded by Charan • Nax Brand Innovators</cite>
+</div>
+
+<section id="team">
+  <div class="eyebrow">The Origin • Founder, Co-Founder &amp; Team Roles</div>
+  <h2 class="section-title" data-letters="ABOUT NIKHIL &amp; THE CREATORS"></h2>
+  <div class="about-grid">
+    <div class="founder-card photo-shake">
+      <img src="1797161015549~2.jpg" alt="Nikhil — Founder">
+      <div class="founder-meta">
+        <div><strong>NIKHIL</strong><div style="color:var(--gold);font-size:.74rem;letter-spacing:1.4px;text-transform:uppercase;">Founder • UI/UX &amp; Brand</div></div>
+        <span class="student-chip">#01</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
+      <p>Founded by Nikhil with Co-Founder Charan—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
+      <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
+      <div class="stats-row">
+        <div class="stat-box"><strong>8</strong><span>Team &amp; Leadership</span></div>
+        <div class="stat-box"><strong>3</strong><span>Chapters</span></div>
+        <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
+      </div>
     </div>
   </div>
 
-  <!-- LOADING NIKHIL JOURNEY OVERLAY -->
-  <div id="journey-loader" role="status" aria-live="polite">
-    <div class="journey-loader-box">
-      <img src="1797161015549~2.jpg" alt="Nikhil">
-      <div class="journey-loader-title">Loading Nikhil Journey...</div>
-      <div class="journey-spinner"></div>
-      <p style="color:var(--muted);font-size:0.88rem;">Childhood sparks to 17 years of craft &amp; vision</p>
+  <div class="assignment-layout">
+    <div class="role-rows">
+      <div class="role-row active" data-img="1797161015549~2.jpg" data-name="Nikhil" data-role="Founder • UI/UX Design & Brand Identity"><div class="role-num">01</div><div><h3>UI/UX Design &amp; Brand Direction</h3><p>Visual hierarchy, layout systems, and brand storytelling.</p></div><span class="student-chip">Nikhil</span></div>
+      <div class="role-row" data-img="Screenshot_20261229_230743.jpg" data-name="Charan" data-role="Co-Founder • Strategy & Team Operations"><div class="role-num">02</div><div><h3>Co-Founder &amp; Strategy</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
+      <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Creative Front-End Development"><div class="role-num">03</div><div><h3>Creative Development</h3><p>Responsive structure, semantic code, and interactive pages.</p></div><span class="student-chip">Joshua</span></div>
+      <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
+      <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
+      <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
+      <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Correspondent & Advocate • Sri Ravichandra CBSE School"><div class="role-num">07</div><div><h3>Correspondent • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Shinto Sir</span></div>
+      <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">08</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Saiju Thomas Sir</span></div>
+    </div>
+    <aside class="preview-stage photo-shake" id="preview-stage">
+      <img id="preview-img" src="1797161015549~2.jpg" alt="Selected Team Member Preview">
+      <div class="preview-caption">
+        <strong id="preview-name">Nikhil</strong>
+        <span id="preview-role">Founder • UI/UX Design &amp; Brand Identity</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="part2-section" id="showcase">
+  <div class="eyebrow" style="color:var(--crimson);">The Showcase • UI/UX &amp; Motion</div>
+  <div class="part2-banner">
+    <div>
+      <span style="font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;">FIGMA × AI DESIGN SYSTEM</span>
+      <h2>SELECTED PROJECTS (06)</h2>
+      <p style="color:#ffe4e4;line-height:1.6;">Tap any tile, service, orbiting step, or event card to inspect related thoughts and ideas.</p>
+    </div>
+    <div class="part2-tiles">
+      <div class="part2-tile" data-key="UI Research"><strong>UI Research</strong><span>Flows &amp; audits</span></div>
+      <div class="part2-tile" data-key="Design Systems"><strong>Design Systems</strong><span>Tokens &amp; cards</span></div>
+      <div class="part2-tile" data-key="Prototyping"><strong>Prototyping</strong><span>Transitions</span></div>
+      <div class="part2-tile" data-key="Mobile Apps"><strong>Mobile Apps</strong><span>Responsive UI</span></div>
     </div>
   </div>
 
-  <!-- NIKHIL CHILDHOOD TO 17 YRS MODAL -->
-  <div id="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title">
-    <div class="journey-sheet">
-      <div class="journey-top">
-        <div class="journey-profile">
-          <img src="1797161015549~2.jpg" alt="Nikhil — Childhood to 17 Years">
-          <div>
-            <div class="eyebrow" style="margin-bottom:4px;">Childhood to 17 Years • Personal Story</div>
-            <h2 id="journey-modal-title" style="font-family:'Anton',sans-serif;font-size:2rem;text-transform:uppercase;">NIKHIL — THE JOURNEY</h2>
-          </div>
-        </div>
-        <button type="button" class="journey-close" id="journey-close">Close Journey</button>
-      </div>
-
-      <blockquote class="journey-big-quote">
-        “From tiny childhood sketches on borrowed paper to standing at seventeen with a clear mind and bold heart—every stage shaped how I see beauty, people, and purpose. I was always deeply creative, noticing small details others rushed past, turning quiet curiosity into design, leadership, and care that stays real.”
-      </blockquote>
-
-      <div class="journey-40-grid" id="journey-40-grid"></div>
-    </div>
-  </div>
-
-  <header>
-    <a href="#part1" class="brand">
-      <div class="brand-logo"><img src="1798205747858.png" alt="Sri Ravichandra School Logo"></div>
-      <div class="brand-text"><strong>RAVICHANDRA EXCELLENCE</strong><span>Parts 1 • 2 • 3</span></div>
-    </a>
-    <nav>
-      <a href="#part1">Part 1</a>
-      <a href="#team">Team</a>
-      <a href="#part2">Part 2</a>
-      <a href="#carenest">CareNest</a>
-      <a href="#events">Events</a>
-      <a href="#part3">Part 3</a>
-      <a href="#future">Future ?</a>
-      <a href="#tieup">Tie-Up</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <section class="part1-hero" id="part1">
-    <div class="hero-top"><span>PART 1 • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL • CO-FOUNDER: CHARAN</span></div>
-    <div class="hero-center">
-      <h1 class="hero-title" id="hero-title">
-        <span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span>
-      </h1>
-      <div class="hero-sub">EXCELLENCE</div>
-      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>9 MINDS</span></div>
-    </div>
-    <div class="hero-bottom">
-      <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
-      <div class="spin-seal">NAX STUDIO • 2026 •</div>
-      <span>@mr_nikku_vr_46 • WA 6300121247</span>
-    </div>
-  </section>
-
-  <div class="quote-band">
-    <div class="kicker">School Philosophy</div>
-    <blockquote>“Sri Ravichandra represents the most brilliant minds—where discipline sharpens intellect, curiosity builds leaders, and every student’s craft lights the future.”</blockquote>
-    <cite>— Founded by Nikhil • Co-Founded by Charan • Nax Brand Innovators</cite>
-  </div>
-
-  <section id="team">
-    <div class="eyebrow">Part 1 • Founder, Co-Founder &amp; Team Roles</div>
-    <h2 class="section-title" data-letters="ABOUT NIKHIL, CHARAN &amp; THE CREATORS"></h2>
-    <div class="about-grid">
-      <!-- NIKHIL (FOUNDER) & CHARAN (CO-FOUNDER) SIDE BY SIDE -->
-      <div class="founders-pair">
-        <div class="founder-card photo-shake">
-          <img src="1797161015549~2.jpg" alt="Nikhil — Founder">
-          <div class="founder-meta">
-            <div><strong>NIKHIL</strong><div style="color:var(--gold);font-size:0.74rem;letter-spacing:1.4px;text-transform:uppercase;">Founder • UI/UX &amp; Brand</div></div>
-            <span class="student-chip">#01</span>
-          </div>
-        </div>
-        <div class="founder-card cofounder photo-shake">
-          <img src="Screenshot_20261229_230743.jpg" alt="Charan — Co-Founder">
-          <div class="founder-meta">
-            <div><strong>CHARAN</strong><div style="color:var(--cobalt-bright);font-size:0.74rem;letter-spacing:1.4px;text-transform:uppercase;">Co-Founder • Strategy &amp; Ops</div></div>
-            <span class="student-chip">#02</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-copy">
-        <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
-        <p>Founded by Nikhil with Co-Founder Charan beside him—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
-        <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
-        <div class="stats-row">
-          <div class="stat-box"><strong>9</strong><span>Team &amp; Leadership</span></div>
-          <div class="stat-box"><strong>3</strong><span>Combined Parts</span></div>
-          <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="assignment-layout">
-      <div class="role-rows">
-        <div class="role-row active" data-img="1797161015549~2.jpg" data-name="Nikhil" data-role="Founder • UI/UX Design & Brand Identity"><div class="role-num">01</div><div><h3>UI/UX Design &amp; Brand Direction</h3><p>Visual hierarchy, layout systems, and brand storytelling.</p></div><span class="student-chip">Nikhil</span></div>
-        <div class="role-row" data-img="Screenshot_20261229_230743.jpg" data-name="Charan" data-role="Co-Founder • Strategy & Team Operations"><div class="role-num">02</div><div><h3>Co-Founder &amp; Strategy</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
-        <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Creative Front-End Development"><div class="role-num">03</div><div><h3>Creative Development</h3><p>Responsive structure, semantic code, and interactive pages.</p></div><span class="student-chip">Joshua</span></div>
-        <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
-        <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
-        <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
-        <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">07</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
-        <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Correspondent & Advocate • Sri Ravichandra School"><div class="role-num">08</div><div><h3>Correspondent • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Shinto Sir</span></div>
-        <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra School"><div class="role-num">09</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Saiju Thomas Sir</span></div>
-      </div>
-
-      <aside class="preview-stage photo-shake" id="preview-stage">
-        <img id="preview-img" src="1797161015549~2.jpg" alt="Selected Team Member Preview">
-        <div class="preview-caption">
-          <strong id="preview-name">Nikhil</strong>
-          <span id="preview-role">Founder • UI/UX Design &amp; Brand Identity</span>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="part2-section" id="part2">
-    <div class="eyebrow" style="color:var(--crimson);">Part 2 • UI/UX &amp; Motion Showcase</div>
-    <div class="part2-banner">
+  <div id="feature-inspector">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
       <div>
-        <span style="font-size:0.78rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;">FIGMA × AI DESIGN SYSTEM</span>
-        <h2>SELECTED PROJECTS (06)</h2>
-        <p style="color:#ffe4e4;line-height:1.6;">Tap any tile, service, orbiting step, or event card to inspect related thoughts and ideas.</p>
+        <div id="fi-owner" style="color:var(--gold);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;"></div>
+        <h3 id="fi-title" style="font-family:'Anton',sans-serif;font-size:1.8rem;margin-top:4px;"></h3>
       </div>
-      <div class="part2-tiles">
-        <div class="part2-tile" data-key="UI Research"><strong>UI Research</strong><span>Flows &amp; audits</span></div>
-        <div class="part2-tile" data-key="Design Systems"><strong>Design Systems</strong><span>Tokens &amp; cards</span></div>
-        <div class="part2-tile" data-key="Prototyping"><strong>Prototyping</strong><span>Transitions</span></div>
-        <div class="part2-tile" data-key="Mobile Apps"><strong>Mobile Apps</strong><span>Responsive UI</span></div>
-      </div>
+      <button type="button" id="fi-close" style="background:var(--cream);color:var(--ink);border:none;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;">Close</button>
     </div>
-
-    <div id="feature-inspector">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div>
-          <div id="fi-owner" style="color:var(--gold);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;"></div>
-          <h3 id="fi-title" style="font-family:'Anton',sans-serif;font-size:1.8rem;margin-top:4px;"></h3>
-        </div>
-        <button type="button" id="fi-close" style="background:var(--cream);color:var(--ink);border:none;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;">Close</button>
-      </div>
-      <p id="fi-desc" style="color:var(--muted);margin-top:10px;line-height:1.6;"></p>
-      <ul id="fi-items" style="margin:12px 0 0 18px;color:var(--cream);line-height:1.7;"></ul>
-    </div>
-
-    <!-- CARENEST COMMUNITY & HELP SPACE IN PART 2 -->
-    <div class="carenest-box" id="carenest">
-      <div class="carenest-header">
-        <div>
-          <div class="eyebrow" style="color:var(--cobalt-bright);">Part 2 • CareNest Hub</div>
-          <h3 style="font-family:'Anton',sans-serif;font-size:clamp(2rem,4.5vw,3.1rem);text-transform:uppercase;">CARENEST • REAL HELP &amp; STORIES</h3>
-          <p style="color:var(--muted);max-width:620px;line-height:1.55;margin-top:6px;">
-            Upload photos or videos with a description below, verify with Name, Valid Phone Number &amp; OTP to notify everyone on the web, and interact with likes, comments, shares, or delete.
-          </p>
-        </div>
-
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-          <div class="carenest-logo-pill">
-            <img src="Screenshot_20261229_231138.jpg" alt="CareNest — Together We Care">
-            <div>
-              <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;color:var(--ink);">CARENEST</strong>
-              <span style="font-size:0.72rem;color:#2563eb;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Together We Care...</span>
-            </div>
-          </div>
-
-          <div class="carenest-creator-badge">
-            <img src="1797161015549~2.jpg" alt="Nikhil — CareNest">
-            <div>
-              <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;">Nikhil</strong>
-              <span style="font-size:0.74rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">CareNest Initiator</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="carenest-notify-banner" id="carenest-notify-banner"></div>
-
-      <div class="carenest-grid">
-        <form class="carenest-form-card" id="carenest-post-form">
-          <h4>CREATE A CARENEST POST</h4>
-          <label for="cn-name">Your Name</label>
-          <input type="text" id="cn-name" placeholder="Enter your full name" required />
-
-          <label for="cn-phone">Valid Phone Number (10 digits)</label>
-          <input type="tel" id="cn-phone" placeholder="e.g. 6300121247" pattern="[0-9]{10}" maxlength="10" required />
-
-          <label for="cn-media">Upload Photo or Video</label>
-          <input type="file" id="cn-media" accept="image/*,video/*" />
-
-          <label for="cn-desc">Description (What is happening &amp; how people can help)</label>
-          <textarea id="cn-desc" rows="3" placeholder="Write clear details about the photo or video..." required></textarea>
-
-          <button type="submit" class="btn-cream" id="cn-request-otp">Send OTP to Post</button>
-
-          <div class="otp-panel" id="cn-otp-panel">
-            <div class="otp-hint" id="cn-otp-hint">Enter the 4-digit OTP sent to your phone.</div>
-            <div class="otp-row">
-              <input type="text" id="cn-otp-input" maxlength="4" placeholder="4-digit OTP" />
-              <button type="button" class="btn-cobalt" id="cn-verify-otp">Confirm OTP &amp; Notify All</button>
-            </div>
-          </div>
-        </form>
-
-        <div class="carenest-feed" id="carenest-feed"></div>
-      </div>
-
-      <div class="carenest-conclusion">
-        <h4>Why CareNest Exists • Conclusion</h4>
-        <p>
-          CareNest exists because real life doesn't wait—when someone we care about faces a sudden crisis, support should be immediate and human. For example, if a friend meets with an accident and urgently needs money or help, you can post their photo or video with a clear description here, verify with OTP so posts stay genuine, notify everyone across the web at once, and let the community rally together while commenting by creating their own name.
-        </p>
-      </div>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card" data-key="01. UX Research"><h3>01. UX Research</h3><p>Audits, journeys, and structured flows.</p></div>
-      <div class="service-card" data-key="02. UI Design"><h3>02. UI Design</h3><p>Editorial typography and high-contrast grids.</p></div>
-      <div class="service-card" data-key="03. Design Systems"><h3>03. Design Systems</h3><p>Reusable components and tokens.</p></div>
-      <div class="service-card" data-key="04. Prototyping"><h3>04. Prototyping</h3><p>Interactive motion and previews.</p></div>
-    </div>
-
-    <div class="process-stage">
-      <div class="eyebrow" style="color:var(--crimson);">Designer &amp; Problem Solver</div>
-      <div class="orbit-wheel">
-        <div class="orbit-center">MY<br>PROCESS</div>
-        <div class="orbit-ring">
-          <div class="orbit-card c1" data-key="01 Discover">01 Discover</div>
-          <div class="orbit-card c2" data-key="02 Wireframe">02 Wireframe</div>
-          <div class="orbit-card c3" data-key="03 Systemize">03 Systemize</div>
-          <div class="orbit-card c4" data-key="04 Launch">04 Launch</div>
-        </div>
-      </div>
-    </div>
-
-    <div id="events">
-      <div class="eyebrow">School Leadership &amp; Events • Highlights &amp; Archive</div>
-      <h2 class="section-title" data-letters="LEADERSHIP &amp; ANNUAL DAY"></h2>
-
-      <!-- LEFT SIDE: ADV. SHINTO EMMANUEL (CORRESPONDENT) | RIGHT SIDE: ADV. SAIJU THOMAS (DIRECTOR) -->
-      <div class="leadership-duo">
-        <!-- LEFT SIDE: SHINTO SIR -->
-        <article class="leader-card">
-          <div class="leader-photo-wrap">
-            <a class="leader-insta-behind" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Shinto Emmanuel Instagram">@adv_shinto_emmanuel</a>
-            <img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel — Correspondent & Advocate">
-          </div>
-          <div class="leader-body">
-            <span class="leader-role-pill">Correspondent • Advocate • Sri Ravichandra School</span>
-            <h3>Adv. Shinto Emmanuel</h3>
-            <a class="leader-insta-btn" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer">Instagram: @adv_shinto_emmanuel ↗</a>
-            <div class="leader-quotes">
-              <div class="leader-quote-item">“True education stands on justice, discipline, and character—when a school nurtures both sharp minds and principled hearts, every child rises with dignity.”</div>
-              <div class="leader-quote-item">“As an advocate and educator, I believe knowledge is the strongest voice a young person can ever carry into the world.”</div>
-              <div class="leader-quote-item">“Every classroom at Sri Ravichandra is a promise to parents that their children will grow fearless, fair-minded, and future-ready.”</div>
-              <div class="leader-quote-item">“Leadership is not authority over others; it is standing firmly for truth and creating opportunities where every student can shine.”</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- RIGHT SIDE: SAIJU THOMAS SIR -->
-        <article class="leader-card">
-          <div class="leader-photo-wrap">
-            <a class="leader-insta-behind" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Saiju Thomas Instagram">@saijuthomas9</a>
-            <img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas — Director & Advocate">
-          </div>
-          <div class="leader-body">
-            <span class="leader-role-pill">Director • Advocate • Sri Ravichandra School</span>
-            <h3>Adv. Saiju Thomas</h3>
-            <a class="leader-insta-btn" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer">Instagram: @saijuthomas9 ↗</a>
-            <div class="leader-quotes">
-              <div class="leader-quote-item">“Discipline and compassion walk hand in hand—when students respect truth and work with integrity, excellence becomes a lifelong habit.”</div>
-              <div class="leader-quote-item">“Guided by the spirit of advocacy and service, we shape learners who think clearly, speak courageously, and uplift their community.”</div>
-              <div class="leader-quote-item">“Great schools do more than prepare students for exams; they prepare young citizens to stand tall with wisdom and humility.”</div>
-              <div class="leader-quote-item">“Every Annual Day celebrates the hard work behind closed doors—the curiosity of students, the dedication of teachers, and the trust of families.”</div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="annual-countdown-banner">
-        <div>
-          <span class="pill-up">★ Upcoming School Function • 30 Dec 2026 • 4:30 PM Evening</span>
-          <h3 style="font-family:'Anton',sans-serif;font-size:2.1rem;color:var(--cream);margin:6px 0;">ANNUAL DAY PROGRAM</h3>
-          <p style="color:var(--muted);line-height:1.5;">Live countdown to December 30, 2026 at 4:30 PM (Evening) — Days, Hours, Minutes &amp; Seconds.</p>
-        </div>
-        <div class="dhms-grid" aria-live="polite">
-          <div class="dhms-box"><strong id="cd-days">00</strong><span>Days</span></div>
-          <div class="dhms-box"><strong id="cd-hours">00</strong><span>Hours</span></div>
-          <div class="dhms-box"><strong id="cd-mins">00</strong><span>Mins</span></div>
-          <div class="dhms-box"><strong id="cd-secs">00</strong><span>Secs</span></div>
-        </div>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card" data-key="Aurora 2026 — Annual Day Program">
-          <img src="Screenshot_20261229_221106.jpg" alt="Aurora 2026 Annual Day Program">
-          <div class="work-card-body">
-            <span class="pill-up">★ Annual Day • 30 Dec 2026 • 4:30 PM</span>
-            <h3>Aurora 2026 — Annual Day Program</h3>
-            <p>“An eye of symphony and talent—celebrating stage artistry, music, and student excellence.”</p>
-          </div>
-        </article>
-        <article class="work-card" data-key="World Ozone Day">
-          <img src="Screenshot_20261229_221205.jpg" alt="World Ozone Day">
-          <div class="work-card-body">
-            <span class="pill-done">✓ 16 September</span>
-            <h3>World Ozone Day</h3>
-            <p>“Save Ozone Layer, Save Life — a healthier ozone layer means a safer planet.”</p>
-          </div>
-        </article>
-        <article class="work-card" data-key="Parent-Teacher Meeting">
-          <img src="Screenshot_20261229_221328.jpg" alt="Parent-Teacher Meeting">
-          <div class="work-card-body">
-            <span class="pill-done">✓ 28/11/2026</span>
-            <h3>Parent-Teacher Meeting</h3>
-            <p>“Together for a brighter future — discussing progress, sharing concerns, and planning learning.”</p>
-          </div>
-        </article>
-        <article class="work-card" data-key="Annual Day Program">
-          <img src="1798206111273.png" alt="Annual Day Program">
-          <div class="work-card-body">
-            <span class="pill-up">★ Upcoming • 30 Dec 2026 • 4:30 PM</span>
-            <h3>Annual Day Program</h3>
-            <p>“A grand celebration of talent, unity, and shining achievements.”</p>
-          </div>
-        </article>
-        <article class="work-card" data-key="Farmers Day">
-          <img src="Screenshot_2026-12-25-18-00-36-020_com.instagram.android.jpg" alt="Farmers Day">
-          <div class="work-card-body">
-            <span class="pill-done">✓ Completed</span>
-            <h3>Farmers Day</h3>
-            <p>“If you ate today, thank a farmer.”</p>
-          </div>
-        </article>
-        <article class="work-card" data-key="World AIDS Day">
-          <img src="Screenshot_2026-12-25-18-01-16-328_com.instagram.android.jpg" alt="World AIDS Day">
-          <div class="work-card-body">
-            <span class="pill-done">✓ Completed</span>
-            <h3>World AIDS Day</h3>
-            <p>“Awareness saves lives; compassion builds a stronger tomorrow.”</p>
-          </div>
-        </article>
-        <article class="work-card" data-key="Mathematics Day">
-          <img src="Screenshot_2026-12-25-18-06-31-675_com.instagram.android.jpg" alt="Mathematics Day">
-          <div class="work-card-body">
-            <span class="pill-done">✓ Completed</span>
-            <h3>Mathematics Day</h3>
-            <p>“Pure mathematics is, in its way, the poetry of logical ideas.”</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="part3-section" id="part3">
-    <div class="part3-stage">
-      <canvas id="dot-matrix-canvas"></canvas>
-      <div class="part3-inner">
-        <div class="hi-badge-row">
-          <span class="hi-arc-pill">Hi <span class="cobalt-dot"></span></span>
-          <div class="eyebrow" style="color:#60a5fa;margin-bottom:0;">Part 3 • Cobalt System &amp; Dot Matrix</div>
-        </div>
-        <h2 class="section-title" data-letters="I DESIGN EVERYTHING" style="margin-bottom:8px;"></h2>
-        <p style="color:var(--muted);max-width:680px;line-height:1.6;">Tap any dancing word or matrix card below to inspect the thought and idea behind it.</p>
-
-        <div class="word-dance-row">
-          <button type="button" class="dance-word active" data-key="Prompt">Prompt</button>
-          <button type="button" class="dance-word" data-key="System">System</button>
-          <button type="button" class="dance-word" data-key="Flow">Flow</button>
-          <button type="button" class="dance-word" data-key="Craft">Craft</button>
-        </div>
-
-        <div class="matrix-pillars">
-          <div class="pillar-card" data-key="01 Origin • One Spark">
-            <small>01 Origin</small>
-            <h3>One Spark</h3>
-            <p>AI-assisted prompting &amp; rapid concept validation from a single seed idea.</p>
-          </div>
-          <div class="pillar-card" data-key="02 Journeys • UX Flows">
-            <small>02 Journeys</small>
-            <h3>UX Flows</h3>
-            <p>Connected nodes guiding students, parents, and guests smoothly.</p>
-          </div>
-          <div class="pillar-card" data-key="03 Scale • Design Systems">
-            <small>03 Scale</small>
-            <h3>Design Systems</h3>
-            <p>Tokens, architecture, and surface polish built to last.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="future-section" id="future">
-    <div class="future-box" id="future-box">
-      <div class="eyebrow">Future Chapter</div>
-      <span class="big-q" aria-label="Future Unknown">?</span>
-      <p>Tap to reveal teaser • Next release locked with Ravichandra Excellence &amp; Nax Studio.</p>
-    </div>
-  </section>
-
-  <section class="tieup-section" id="tieup">
-    <div class="eyebrow">Official Tie-Up • Future Alliance</div>
-    <h2 class="section-title" data-letters="NAX STUDIO × SRI RAVICHANDRA SCHOOL"></h2>
-    <p style="color:var(--muted);max-width:760px;line-height:1.65;">
-      Our creators and leadership standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
-    </p>
-    <div class="tieup-grid">
-      <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_230743.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Co-Founder</span></div></div>
-      <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Dev</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
-      <div class="tieup-card photo-shake"><img src="file_000000007ea4920885fb4bc5abcba9dc.png" alt="Yogeswar"><div class="meta"><strong>Yogeswar</strong><span>Copy</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"><div class="meta"><strong>Adv. Shinto Emmanuel</strong><span>Correspondent</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas"><div class="meta"><strong>Adv. Saiju Thomas</strong><span>Director</span></div></div>
-    </div>
-  </section>
-
-  <div class="marquee-ribbon" aria-hidden="true">
-    <div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO •</div>
+    <p id="fi-desc" style="color:var(--muted);margin-top:10px;line-height:1.6;"></p>
+    <ul id="fi-items" style="margin:12px 0 0 18px;color:var(--cream);line-height:1.7;"></ul>
   </div>
 
-  <section id="contact">
-    <div class="eyebrow">Let’s Talk</div>
-    <h2 class="section-title" data-letters="CONTACT &amp; FEEDBACK"></h2>
-    <div class="contact-grid">
-      <div class="contact-panel">
-        <h3>DIRECT CONTACTS</h3>
-        <div class="contact-cards">
-          <a class="contact-link" href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer"><small>School Instagram</small>@ravichandra_school_galiveedu</a>
-          <a class="contact-link" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer"><small>Correspondent &amp; Advocate Instagram</small>@adv_shinto_emmanuel</a>
-          <a class="contact-link" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer"><small>Director &amp; Advocate Instagram</small>@saijuthomas9</a>
-          <a class="contact-link" href="https://www.instagram.com/mr_nikku_vr_46/" target="_blank" rel="noopener noreferrer"><small>Nikhil • Founder Instagram</small>@mr_nikku_vr_46</a>
-          <a class="contact-link" href="https://wa.me/916300121247" target="_blank" rel="noopener noreferrer"><small>Nikhil • WhatsApp</small>+91 63001 21247</a>
-        </div>
+  <div class="carenest-box" id="carenest">
+    <div class="carenest-header">
+      <div>
+        <div class="eyebrow" style="color:var(--cobalt-bright);">The Showcase • CareNest Hub</div>
+        <h3 style="font-family:'Anton',sans-serif;font-size:clamp(2rem,4.5vw,3.1rem);text-transform:uppercase;">CARENEST • REAL HELP &amp; STORIES</h3>
+        <p style="color:var(--muted);max-width:620px;line-height:1.55;margin-top:6px;">Upload photos or videos with a description below, verify with Name, Valid Phone Number &amp; OTP to notify everyone on the web, and interact with likes, comments, shares, or delete.</p>
       </div>
-      <div class="feedback-panel">
-        <h3>FEEDBACK</h3>
-        <form class="feedback-form" id="feedback-form">
-          <input type="text" id="fb-name" placeholder="Your Name" required />
-          <input type="text" id="fb-contact" placeholder="Instagram / Email (optional)" />
-          <textarea id="fb-message" rows="4" placeholder="Write your feedback..." required></textarea>
-          <button type="submit" class="btn-cream">Send Feedback</button>
-          <div class="feedback-ok" id="feedback-ok">✓ Feedback recorded! Thank you.</div>
-        </form>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <div class="carenest-logo-pill">
+          <img src="Screenshot_20261229_231138.jpg" alt="CareNest — Together We Care">
+          <div>
+            <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;color:var(--ink);">CARENEST</strong>
+            <span style="font-size:.72rem;color:#2563eb;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Together We Care...</span>
+          </div>
+        </div>
+        <div class="carenest-creator-badge">
+          <img src="1797161015549~2.jpg" alt="Nikhil — CareNest">
+          <div>
+            <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;">Nikhil</strong>
+            <span style="font-size:.74rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">CareNest Initiator</span>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Ravichandra Excellence × Nax Studio • Galiveedu</span>
-    <span>Founder: Nikhil • Co-Founder: Charan • @mr_nikku_vr_46 • 6300121247</span>
-  </footer>
-
-  <script>
-    const pctEl = document.getElementById('loader-pct');
-    const arcEl = document.getElementById('loader-arc');
-    const helloEl = document.getElementById('loader-hello');
-    const preloader = document.getElementById('preloader');
-    let pct = 0;
-    const loaderTimer = setInterval(() => {
-      pct += Math.floor(Math.random() * 12) + 6;
-      if (pct >= 100) {
-        pct = 100; pctEl.textContent = '100%'; clearInterval(loaderTimer);
-        setTimeout(() => { pctEl.style.display = 'none'; arcEl.style.display = 'none'; helloEl.style.display = 'block'; }, 240);
-        setTimeout(() => preloader.classList.add('hide'), 880);
-      } else { pctEl.textContent = pct + '%'; }
-    }, 50);
-
-    document.querySelectorAll('#hero-title span').forEach((sp, idx) => {
-      sp.style.animationDelay = (idx * 0.12) + 's';
-    });
-
-    document.querySelectorAll('.section-title[data-letters]').forEach((h) => {
-      const text = h.getAttribute('data-letters') || '';
-      h.innerHTML = '';
-      [...text].forEach((ch, i) => {
-        const span = document.createElement('span');
-        if (ch === ' ') {
-          span.className = 'space';
-        } else {
-          span.className = 'ch';
-          span.textContent = ch;
-          span.style.animationDelay = (i * 0.06) + 's';
-        }
-        h.appendChild(span);
-      });
-    });
-
-    const heroTitle = document.getElementById('hero-title');
-    heroTitle.addEventListener('click', () => heroTitle.classList.toggle('waving'));
-
-    // ANNUAL DAY COUNTDOWN: Dec 30, 2026 at 4:30 PM (16:30)
-    function tickCountdown() {
-      const target = new Date(2026, 11, 30, 16, 30, 0).getTime();
-      const diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
-      document.getElementById('stat-days').textContent = d + 'D';
-    }
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
-
-    // 40 AESTHETIC JOURNEY SENTENCES (CHILDHOOD TO 17 YRS)
-    const journey40 = [
-      "In early childhood, I was <mark>very creative</mark>, turning everyday corners into worlds of wonder.",
-      "A single crayon and a blank page felt like an entire universe waiting to be shaped.",
-      "Long before I knew design terms, I naturally cared about how things looked and felt.",
-      "Childhood taught me to observe quietly—how light falls, how people smile, and what matters.",
-      "I loved building ideas from nothing, even when my hands were small and my tools were simple.",
-      "Curiosity was my earliest compass, pulling me toward questions instead of shortcuts.",
-      "Every small experiment in my younger years planted seeds for how I think today.",
-      "I didn't just play with toys; I imagined stories, roles, and reasons behind every scene.",
-      "Growing up meant learning patience—watching rough drafts slowly turn into something recognizable.",
-      "Even as a kid, <mark>creative expression</mark> was how I spoke loudest without saying much.",
-      "School days introduced discipline, showing me that talent shines brightest when paired with focus.",
-      "I began noticing harmony in colors, rhythm in words, and clarity in clean layouts.",
-      "Whenever a moment felt ordinary, my mind looked for a softer, more poetic angle.",
-      "Friendships along the way taught me empathy—to listen closely and stand beside people.",
-      "Stepping into my teens brought deeper questions about identity, purpose, and what I wanted to build.",
-      "I was <mark>very creative</mark> in how I solved problems, often seeing paths others hadn't tried yet.",
-      "Late nights with ideas taught me that real growth happens when you keep going after others pause.",
-      "I learned to value honest effort over loud noise, letting work speak quietly and clearly.",
-      "Every setback in my growing years sharpened my resilience rather than dimming my spark.",
-      "Design became more than visuals for me—it became a way to bring order and feeling together.",
-      "I started caring deeply about details, because small touches carry the soul of a piece.",
-      "Through changing seasons and moods, creativity stayed my steady anchor.",
-      "I found beauty in simplicity—stripping away clutter until only the true message remained.",
-      "Leading and collaborating showed me that great vision grows stronger when shared with others.",
-      "I realized that <mark>being creative</mark> isn't a phase; it's a lens you carry through every year.",
-      "At fifteen and sixteen, my ambition matured from just making things to making things meaningful.",
-      "I began connecting school pride, modern craft, and real-world care into one unified voice.",
-      "Every milestone taught me humility—there is always more to learn, refine, and discover.",
-      "I learned to appreciate quiet mornings, fresh starts, and the courage to begin again.",
-      "Protecting my inner spark became essential as expectations and responsibilities grew.",
-      "I saw how a single thoughtful idea can lift a room, a friend, or an entire community.",
-      "My journey wasn't a straight line—it was a mosaic of sparks, pauses, and breakthroughs.",
-      "I grew to love storytelling that feels warm, human, and true rather than rehearsed.",
-      "Standing near seventeen, I carry every childhood memory like a compass in my pocket.",
-      "I am still <mark>very creative</mark> at heart, only now I have stronger vision and steadier hands.",
-      "Seventeen feels like a threshold—old enough to take responsibility, young enough to dream boldly.",
-      "I want everything I build to carry warmth, clarity, and respect for the people who use it.",
-      "Looking back from childhood to seventeen, the thread is clear: create with heart, stay grounded.",
-      "I am proud of every step that shaped Nikhil—the learner, the dreamer, and the builder.",
-      "From childhood wonder at seventeen—the story is still unfolding, and the best chapters are ahead."
-    ];
-
-    const journeyGrid = document.getElementById('journey-40-grid');
-    journeyGrid.innerHTML = journey40
-      .map((line, idx) => `
-        <div class="journey-line-card">
-          <span class="journey-line-num">${String(idx + 1).padStart(2, '0')}</span>
-          <p>${line}</p>
+    <div class="carenest-notify-banner" id="carenest-notify-banner"></div>
+    <div class="carenest-grid">
+      <form class="carenest-form-card" id="carenest-post-form">
+        <h4>CREATE A CARENEST POST</h4>
+        <label for="cn-name">Your Name</label>
+        <input type="text" id="cn-name" placeholder="Enter your full name" required />
+        <label for="cn-phone">Valid Phone Number (10 digits)</label>
+        <input type="tel" id="cn-phone" placeholder="e.g. 6300121247" pattern="[0-9]{10}" maxlength="10" required />
+        <label for="cn-media">Upload Photo or Video</label>
+        <input type="file" id="cn-media" accept="image/*,video/*" />
+        <label for="cn-desc">Description (What is happening &amp; how people can help)</label>
+        <textarea id="cn-desc" rows="3" placeholder="Write clear details about the photo or video..." required></textarea>
+        <button type="submit" class="btn-cream" id="cn-request-otp">Send OTP to Post</button>
+        <div class="otp-panel" id="cn-otp-panel">
+          <div class="otp-hint" id="cn-otp-hint">Enter the 4-digit OTP sent to your phone.</div>
+          <div class="otp-row">
+            <input type="text" id="cn-otp-input" maxlength="4" placeholder="4-digit OTP" />
+            <button type="button" class="btn-cobalt" id="cn-verify-otp">Confirm OTP &amp; Notify All</button>
+          </div>
         </div>
-      `)
-      .join('');
+      </form>
+      <div class="carenest-feed" id="carenest-feed"></div>
+    </div>
+    <div class="carenest-conclusion">
+      <h4>Why CareNest Exists • Conclusion</h4>
+      <p>CareNest exists because real life doesn't wait—when someone we care about faces a sudden crisis, support should be immediate and human. For example, if a friend meets with an accident and urgently needs money or help, you can post their photo or video with a clear description here, verify with OTP so posts stay genuine, notify everyone across the web at once, and let the community rally together while commenting by creating their own name.</p>
+    </div>
+  </div>
 
-    const journeyLoader = document.getElementById('journey-loader');
-    const journeyModal = document.getElementById('journey-modal');
-    document.getElementById('know-more-btn').addEventListener('click', () => {
-      journeyLoader.classList.add('active');
-      setTimeout(() => {
-        journeyLoader.classList.remove('active');
-        journeyModal.classList.add('open');
-      }, 1100);
-    });
-    document.getElementById('journey-close').addEventListener('click', () => {
-      journeyModal.classList.remove('open');
-    });
-    journeyModal.addEventListener('click', (e) => {
-      if (e.target === journeyModal) journeyModal.classList.remove('open');
-    });
+  <div class="services-grid">
+    <div class="service-card" data-key="01. UX Research"><h3>01. UX Research</h3><p>Audits, journeys, and structured flows.</p></div>
+    <div class="service-card" data-key="02. UI Design"><h3>02. UI Design</h3><p>Editorial typography and high-contrast grids.</p></div>
+    <div class="service-card" data-key="03. Design Systems"><h3>03. Design Systems</h3><p>Reusable components and tokens.</p></div>
+    <div class="service-card" data-key="04. Prototyping"><h3>04. Prototyping</h3><p>Interactive motion and previews.</p></div>
+  </div>
 
-    // TEAM PREVIEW
-    const previewImg = document.getElementById('preview-img');
-    const previewName = document.getElementById('preview-name');
-    const previewRole = document.getElementById('preview-role');
-    document.querySelectorAll('.role-row').forEach((row) => {
-      const pick = () => {
-        document.querySelectorAll('.role-row').forEach((r) => r.classList.remove('active'));
-        row.classList.add('active');
-        previewName.textContent = row.dataset.name;
-        previewRole.textContent = row.dataset.role;
-        previewImg.alt = row.dataset.name;
-        previewImg.src = row.dataset.img;
-      };
-      row.addEventListener('mouseenter', pick);
-      row.addEventListener('click', pick);
-    });
+  <div class="process-stage">
+    <div class="eyebrow" style="color:var(--crimson);">Designer &amp; Problem Solver</div>
+    <div class="orbit-wheel">
+      <div class="orbit-center">MY<br>PROCESS</div>
+      <div class="orbit-ring">
+        <div class="orbit-card c1" data-key="01 Discover">01 Discover</div>
+        <div class="orbit-card c2" data-key="02 Wireframe">02 Wireframe</div>
+        <div class="orbit-card c3" data-key="03 Systemize">03 Systemize</div>
+        <div class="orbit-card c4" data-key="04 Launch">04 Launch</div>
+      </div>
+    </div>
+  </div>
 
-    // CARENEST INTERACTIVE SYSTEM
-    let pendingDraft = null;
-    let generatedOtp = '';
-
-    const carePosts = [
-      {
-        id: 'post-1',
-        author: 'Nikhil',
-        phoneMasked: '******1247',
-        mediaType: 'image',
-        mediaUrl: 'Screenshot_20261229_231138.jpg',
-        description: 'CareNest — Together We Care: If a close friend meets with an accident and urgently needs financial support for treatment, post their photo or video here with clear details so everyone can help and leave encouraging comments.',
-        likes: 12,
-        likedByMe: false,
-        shares: 4,
-        comments: [
-          { name: 'Charan', text: 'Standing together—everyone can verify and support right away.' },
-          { name: 'Joshua', text: 'Shared this with the squad—let us know how we can chip in.' }
-        ]
-      }
-    ];
-
-    const careFeedEl = document.getElementById('carenest-feed');
-    const careNotifyEl = document.getElementById('carenest-notify-banner');
-    const otpPanel = document.getElementById('cn-otp-panel');
-    const otpHint = document.getElementById('cn-otp-hint');
-
-    function showBroadcastNotice(message) {
-      careNotifyEl.textContent = message;
-      careNotifyEl.style.display = 'block';
-    }
-
-    function renderCareFeed() {
-      careFeedEl.innerHTML = '';
-      if (!carePosts.length) {
-        careFeedEl.innerHTML = '<div class="care-post"><div class="care-post-body"><p class="care-post-desc">No posts yet. Create a CareNest post on the left to start.</p></div></div>';
-        return;
-      }
-
-      carePosts.forEach((post) => {
-        const card = document.createElement('article');
-        card.className = 'care-post';
-
-        const mediaHtml = post.mediaUrl
-          ? (post.mediaType === 'video'
-              ? `<div class="care-post-media"><video src="${post.mediaUrl}" controls playsinline></video></div>`
-              : `<div class="care-post-media"><img src="${post.mediaUrl}" alt="CareNest upload by ${escapeHtml(post.author)}"></div>`)
-          : '';
-
-        const commentsHtml = post.comments
-          .map((c) => `<div class="care-comment-item"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.text)}</span></div>`)
-          .join('');
-
-        card.innerHTML = `
-          <div class="care-post-head">
-            <div>
-              <strong>${escapeHtml(post.author)}</strong>
-              <span style="display:block;font-size:0.74rem;color:var(--emerald);">✓ OTP Verified • Phone ${escapeHtml(post.phoneMasked)}</span>
-            </div>
-            <button type="button" class="care-btn del" data-del="${post.id}">Delete</button>
+  <div id="events">
+    <div class="eyebrow">School Leadership &amp; Events • Highlights &amp; Archive</div>
+    <h2 class="section-title" data-letters="LEADERSHIP &amp; ANNUAL DAY"></h2>
+    <div class="leadership-duo">
+      <h3 class="school-name">✦ Sri Ravichandra CBSE School ✦</h3>
+      <article class="leader-card">
+        <div class="leader-photo-wrap">
+          <a class="leader-insta-behind" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Shinto Emmanuel Instagram">@adv_shinto_emmanuel</a>
+          <img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel — Correspondent & Advocate">
+        </div>
+        <div class="leader-body">
+          <span class="leader-role-pill">Correspondent • Advocate • Sri Ravichandra CBSE School</span>
+          <h3>Adv. Shinto Emmanuel</h3>
+          <a class="leader-insta-btn" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer">Instagram: @adv_shinto_emmanuel ↗</a>
+          <div class="leader-quotes">
+            <div class="leader-quote-item">“True education stands on justice, discipline, and character—when a school nurtures both sharp minds and principled hearts, every child rises with dignity.”</div>
+            <div class="leader-quote-item">“As an advocate and educator, I believe knowledge is the strongest voice a young person can ever carry into the world.”</div>
+            <div class="leader-quote-item">“Every classroom at Sri Ravichandra is a promise to parents that their children will grow fearless, fair-minded, and future-ready.”</div>
+            <div class="leader-quote-item">“Leadership is not authority over others; it is standing firmly for truth and creating opportunities where every student can shine.”</div>
           </div>
-          ${mediaHtml}
-          <div class="care-post-body">
-            <p class="care-post-desc">${escapeHtml(post.description)}</p>
-            <div class="care-actions">
-              <button type="button" class="care-btn ${post.likedByMe ? 'liked' : ''}" data-like="${post.id}">♥ Like (${post.likes})</button>
-              <button type="button" class="care-btn" data-share="${post.id}">↗ Share (${post.shares})</button>
-              <span class="care-btn" style="cursor:default;">💬 Comments (${post.comments.length})</span>
-            </div>
-            <div class="care-comments">${commentsHtml}</div>
-            <form class="care-comment-form" data-comment-form="${post.id}">
-              <input type="text" class="care-comment-name" placeholder="Create your name" required />
-              <input type="text" class="care-comment-text" placeholder="Write a comment..." required />
-              <button type="submit" class="btn-cobalt">Comment</button>
-            </form>
+        </div>
+      </article>
+      <article class="leader-card">
+        <div class="leader-photo-wrap">
+          <a class="leader-insta-behind" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Saiju Thomas Instagram">@saijuthomas9</a>
+          <img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas — Director & Advocate">
+        </div>
+        <div class="leader-body">
+          <span class="leader-role-pill">Director • Advocate • Sri Ravichandra CBSE School</span>
+          <h3>Adv. Saiju Thomas</h3>
+          <a class="leader-insta-btn" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer">Instagram: @saijuthomas9 ↗</a>
+          <div class="leader-quotes">
+            <div class="leader-quote-item">“Discipline and compassion walk hand in hand—when students respect truth and work with integrity, excellence becomes a lifelong habit.”</div>
+            <div class="leader-quote-item">“Guided by the spirit of advocacy and service, we shape learners who think clearly, speak courageously, and uplift their community.”</div>
+            <div class="leader-quote-item">“Great schools do more than prepare students for exams; they prepare young citizens to stand tall with wisdom and humility.”</div>
+            <div class="leader-quote-item">“Every Annual Day celebrates the hard work behind closed doors—the curiosity of students, the dedication of teachers, and the trust of families.”</div>
           </div>
-        `;
-        careFeedEl.appendChild(card);
-      });
-    }
+        </div>
+      </article>
+    </div>
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+    <div class="annual-countdown-banner">
+      <div>
+        <span class="pill-up">★ Upcoming School Function • 30 Dec 2026 • 4:30 PM Evening</span>
+        <h3 style="font-family:'Anton',sans-serif;font-size:2.1rem;color:var(--cream);margin:6px 0;">ANNUAL DAY PROGRAM</h3>
+        <p style="color:var(--muted);line-height:1.5;">Live countdown to December 30, 2026 at 4:30 PM (Evening) — Days, Hours, Minutes &amp; Seconds.</p>
+      </div>
+      <div class="dhms-grid" aria-live="polite">
+        <div class="dhms-box"><strong id="cd-days">00</strong><span>Days</span></div>
+        <div class="dhms-box"><strong id="cd-hours">00</strong><span>Hours</span></div>
+        <div class="dhms-box"><strong id="cd-mins">00</strong><span>Mins</span></div>
+        <div class="dhms-box"><strong id="cd-secs">00</strong><span>Secs</span></div>
+      </div>
+    </div>
 
-    document.getElementById('carenest-post-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('cn-name').value.trim();
-      const phone = document.getElementById('cn-phone').value.trim();
-      const desc = document.getElementById('cn-desc').value.trim();
-      const fileInput = document.getElementById('cn-media');
+    <div class="work-grid">
+      <article class="work-card" data-key="Aurora 2026 — Annual Day Program"><img src="Screenshot_20261229_221106.jpg" alt="Aurora 2026 Annual Day Program"><div class="work-card-body"><span class="pill-up">★ Annual Day • 30 Dec 2026 • 4:30 PM</span><h3>Aurora 2026 — Annual Day Program</h3><p>“An eye of symphony and talent—celebrating stage artistry, music, and student excellence.”</p></div></article>
+      <article class="work-card" data-key="World Ozone Day"><img src="Screenshot_20261229_221205.jpg" alt="World Ozone Day"><div class="work-card-body"><span class="pill-done">✓ 16 September</span><h3>World Ozone Day</h3><p>“Save Ozone Layer, Save Life — a healthier ozone layer means a safer planet.”</p></div></article>
+      <article class="work-card" data-key="Parent-Teacher Meeting"><img src="Screenshot_20261229_221328.jpg" alt="Parent-Teacher Meeting"><div class="work-card-body"><span class="pill-done">✓ 28/11/2026</span><h3>Parent-Teacher Meeting</h3><p>“Together for a brighter future — discussing progress, sharing concerns, and planning learning.”</p></div></article>
+      <article class="work-card" data-key="Farmers Day"><img src="Screenshot_2026-12-25-18-00-36-020_com.instagram.android.jpg" alt="Farmers Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>Farmers Day</h3><p>“If you ate today, thank a farmer.”</p></div></article>
+      <article class="work-card" data-key="World AIDS Day"><img src="Screenshot_2026-12-25-18-01-16-328_com.instagram.android.jpg" alt="World AIDS Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>World AIDS Day</h3><p>“Awareness saves lives; compassion builds a stronger tomorrow.”</p></div></article>
+      <article class="work-card" data-key="Mathematics Day"><img src="Screenshot_2026-12-25-18-06-31-675_com.instagram.android.jpg" alt="Mathematics Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>Mathematics Day</h3><p>“Pure mathematics is, in its way, the poetry of logical ideas.”</p></div></article>
+    </div>
+  </div>
+</section>
 
-      if (!name || !/^[0-9]{10}$/.test(phone) || !desc) {
-        otpHint.textContent = 'Please enter your name, a valid 10-digit phone number, and a description.';
-        otpPanel.classList.add('show');
-        return;
-      }
+<section class="part3-section" id="vision">
+  <div class="part3-stage">
+    <canvas id="dot-matrix-canvas"></canvas>
+    <div class="part3-inner">
+      <div class="hi-badge-row">
+        <span class="hi-arc-pill">Hi <span class="cobalt-dot"></span></span>
+        <div class="eyebrow" style="color:#60a5fa;margin-bottom:0;">The Vision • Cobalt System &amp; Dot Matrix</div>
+      </div>
+      <h2 class="section-title" data-letters="I DESIGN EVERYTHING" style="margin-bottom:8px;"></h2>
+      <p style="color:var(--muted);max-width:680px;line-height:1.6;">Tap any dancing word or matrix card below to inspect the thought and idea behind it.</p>
+      <div class="word-dance-row">
+        <button type="button" class="dance-word active" data-key="Prompt">Prompt</button>
+        <button type="button" class="dance-word" data-key="System">System</button>
+        <button type="button" class="dance-word" data-key="Flow">Flow</button>
+        <button type="button" class="dance-word" data-key="Craft">Craft</button>
+      </div>
+      <div class="matrix-pillars">
+        <div class="pillar-card" data-key="01 Origin • One Spark"><small>01 Origin</small><h3>One Spark</h3><p>AI-assisted prompting &amp; rapid concept validation from a single seed idea.</p></div>
+        <div class="pillar-card" data-key="02 Journeys • UX Flows"><small>02 Journeys</small><h3>UX Flows</h3><p>Connected nodes guiding students, parents, and guests smoothly.</p></div>
+        <div class="pillar-card" data-key="03 Scale • Design Systems"><small>03 Scale</small><h3>Design Systems</h3><p>Tokens, architecture, and surface polish built to last.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      let mediaUrl = '';
-      let mediaType = 'image';
-      if (fileInput.files && fileInput.files[0]) {
-        const file = fileInput.files[0];
-        mediaUrl = URL.createObjectURL(file);
-        mediaType = file.type.startsWith('video/') ? 'video' : 'image';
-      }
+<section class="future-section" id="future">
+  <div class="future-box" id="future-box">
+    <div class="eyebrow">Future Chapter</div>
+    <span class="big-q" aria-label="Future Unknown">?</span>
+    <p>Tap to reveal teaser • Next release locked with Ravichandra Excellence &amp; Nax Studio.</p>
+  </div>
+</section>
 
-      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      pendingDraft = {
-        id: 'post-' + Date.now(),
-        author: name,
-        phoneMasked: '******' + phone.slice(-4),
-        mediaType,
-        mediaUrl,
-        description: desc,
-        likes: 0,
-        likedByMe: false,
-        shares: 0,
-        comments: []
-      };
+<section class="tieup-section" id="tieup">
+  <div class="eyebrow">Official Tie-Up • Future Alliance</div>
+  <h2 class="section-title" data-letters="NAX STUDIO × SRI RAVICHANDRA SCHOOL"></h2>
+  <p style="color:var(--muted);max-width:760px;line-height:1.65;">Our creators and leadership standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.</p>
+  <div class="tieup-grid">
+    <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
+    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_230743.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Co-Founder</span></div></div>
+    <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Dev</span></div></div>
+    <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
+    <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
+    <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
+    <h3 class="school-name">✦ Sri Ravichandra CBSE School ✦</h3>
+    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"><div class="meta"><strong>Adv. Shinto Emmanuel</strong><span>Correspondent</span></div></div>
+    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas"><div class="meta"><strong>Adv. Saiju Thomas</strong><span>Director</span></div></div>
+  </div>
+</section>
 
-      otpHint.textContent = `OTP sent to ${phone} (Demo OTP: ${generatedOtp}). Enter it below to confirm & notify everyone on the web.`;
-      document.getElementById('cn-otp-input').value = '';
-      otpPanel.classList.add('show');
+<div class="marquee-ribbon" aria-hidden="true"><div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO •</div></div>
+
+<section id="contact">
+  <div class="eyebrow">Let’s Talk</div>
+  <h2 class="section-title" data-letters="CONTACT &amp; FEEDBACK"></h2>
+  <div class="contact-grid">
+    <div class="contact-panel">
+      <h3>DIRECT CONTACTS</h3>
+      <div class="contact-cards">
+        <a class="contact-link" href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer"><small>School Instagram</small>@ravichandra_school_galiveedu</a>
+        <a class="contact-link" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer"><small>Correspondent &amp; Advocate Instagram</small>@adv_shinto_emmanuel</a>
+        <a class="contact-link" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer"><small>Director &amp; Advocate Instagram</small>@saijuthomas9</a>
+        <a class="contact-link" href="https://www.instagram.com/mr_nikku_vr_46/" target="_blank" rel="noopener noreferrer"><small>Nikhil • Founder Instagram</small>@mr_nikku_vr_46</a>
+        <a class="contact-link" href="https://wa.me/916300121247" target="_blank" rel="noopener noreferrer"><small>Nikhil • WhatsApp</small>+91 63001 21247</a>
+      </div>
+    </div>
+    <div class="feedback-panel">
+      <h3>FEEDBACK</h3>
+      <form class="feedback-form" id="feedback-form">
+        <input type="text" id="fb-name" placeholder="Your Name" required />
+        <input type="text" id="fb-contact" placeholder="Instagram / Email (optional)" />
+        <textarea id="fb-message" rows="4" placeholder="Write your feedback..." required></textarea>
+        <button type="submit" class="btn-cream">Send Feedback</button>
+        <div class="feedback-ok" id="feedback-ok">✓ Feedback recorded! Thank you.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ravichandra Excellence × Nax Studio • Galiveedu</span>
+  <span>Founder: Nikhil • Co-Founder: Charan • @mr_nikku_vr_46 • 6300121247</span>
+</footer>
+
+<script>
+// PRELOADER: exactly 3 seconds to 100%
+const pctEl = document.getElementById('loader-pct');
+const arcEl = document.getElementById('loader-arc');
+const helloEl = document.getElementById('loader-hello');
+const preloader = document.getElementById('preloader');
+const loadStart = Date.now();
+const loaderTimer = setInterval(() => {
+  const pct = Math.min(100, Math.floor((Date.now() - loadStart) / 30));
+  pctEl.textContent = pct + '%';
+  if (pct === 100) {
+    clearInterval(loaderTimer);
+    setTimeout(() => { pctEl.style.display = 'none'; arcEl.style.display = 'none'; helloEl.style.display = 'block'; }, 200);
+    setTimeout(() => preloader.classList.add('hide'), 900);
+  }
+}, 30);
+
+document.querySelectorAll('#hero-title span').forEach((sp, i) => sp.style.animationDelay = (i * 0.12) + 's');
+
+// DANCING TITLES (words no longer break in the middle)
+document.querySelectorAll('.section-title[data-letters]').forEach((h) => {
+  let i = 0;
+  h.innerHTML = '';
+  h.getAttribute('data-letters').split(' ').forEach((word, w) => {
+    if (w) { const gap = document.createElement('span'); gap.className = 'space'; h.appendChild(gap); i++; }
+    const box = document.createElement('span');
+    box.className = 'word';
+    [...word].forEach((ch) => {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = ch;
+      s.style.animationDelay = (i++ * 0.06) + 's';
+      box.appendChild(s);
     });
+    h.appendChild(box);
+  });
+});
 
-    document.getElementById('cn-verify-otp').addEventListener('click', () => {
-      const entered = document.getElementById('cn-otp-input').value.trim();
-      if (!pendingDraft) return;
-      if (entered !== generatedOtp) {
-        otpHint.textContent = `Invalid OTP. Please enter ${generatedOtp} to confirm.`;
-        return;
-      }
+const heroTitle = document.getElementById('hero-title');
+heroTitle.addEventListener('click', () => heroTitle.classList.toggle('waving'));
 
-      carePosts.unshift(pendingDraft);
-      pendingDraft = null;
-      generatedOtp = '';
-      otpPanel.classList.remove('show');
-      document.getElementById('carenest-post-form').reset();
+function tickCountdown() {
+  const target = new Date(2026, 11, 30, 16, 30, 0).getTime();
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  [['cd-days', d], ['cd-hours', h], ['cd-mins', m], ['cd-secs', s]].forEach(([id, v]) => document.getElementById(id).textContent = String(v).padStart(2, '0'));
+  document.getElementById('stat-days').textContent = d + 'D';
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+// JOURNEY: **words** are highlighted and shake letter by letter
+const journey40 = [
+  "In early childhood, I was **very creative**, turning everyday corners into worlds of **wonder**.",
+  "A single **crayon** and a blank page felt like an entire **universe** waiting to be shaped.",
+  "Long before I knew design terms, I naturally cared about how things **looked and felt**.",
+  "Childhood taught me to **observe** quietly—how light falls, how people smile, and what matters.",
+  "I loved building **ideas** from nothing, even when my hands were small and my tools were simple.",
+  "**Curiosity** was my earliest compass, pulling me toward questions instead of shortcuts.",
+  "Every small experiment in my younger years planted **seeds** for how I think today.",
+  "I didn't just play with toys; I imagined **stories**, roles, and reasons behind every scene.",
+  "Growing up meant learning **patience**—watching rough drafts slowly turn into something recognizable.",
+  "Even as a kid, **creative expression** was how I spoke loudest without saying much.",
+  "School days introduced **discipline**, showing me that talent shines brightest when paired with focus.",
+  "I began noticing **harmony** in colors, rhythm in words, and clarity in clean layouts.",
+  "Whenever a moment felt ordinary, my mind looked for a softer, more **poetic** angle.",
+  "Friendships along the way taught me **empathy**—to listen closely and stand beside people.",
+  "Stepping into my teens brought deeper questions about identity, **purpose**, and what I wanted to build.",
+  "I was **very creative** in how I solved problems, often seeing paths others hadn't tried yet.",
+  "Late nights with ideas taught me that real **growth** happens when you keep going after others pause.",
+  "I learned to value **honest effort** over loud noise, letting work speak quietly and clearly.",
+  "Every setback in my growing years sharpened my **resilience** rather than dimming my spark.",
+  "**Design** became more than visuals for me—it became a way to bring order and feeling together.",
+  "I started caring deeply about details, because small touches carry the **soul** of a piece.",
+  "Through changing seasons and moods, creativity stayed my steady **anchor**.",
+  "I found beauty in **simplicity**—stripping away clutter until only the true message remained.",
+  "Leading and collaborating showed me that great **vision** grows stronger when shared with others.",
+  "I realized that **being creative** isn't a phase; it's a lens you carry through every year.",
+  "At fifteen and sixteen, my **ambition** matured from just making things to making things meaningful.",
+  "I began connecting school pride, modern craft, and real-world care into one **unified voice**.",
+  "Every milestone taught me **humility**—there is always more to learn, refine, and discover.",
+  "I learned to appreciate quiet mornings, fresh starts, and the **courage** to begin again.",
+  "Protecting my inner **spark** became essential as expectations and responsibilities grew.",
+  "I saw how a single thoughtful idea can **lift** a room, a friend, or an entire community.",
+  "My journey wasn't a straight line—it was a **mosaic** of sparks, pauses, and breakthroughs.",
+  "I grew to love **storytelling** that feels warm, human, and true rather than rehearsed.",
+  "Standing near seventeen, I carry every childhood memory like a **compass** in my pocket.",
+  "I am still **very creative** at heart, only now I have stronger vision and steadier hands.",
+  "Seventeen feels like a **threshold**—old enough to take responsibility, young enough to dream boldly.",
+  "I want everything I build to carry **warmth**, clarity, and respect for the people who use it.",
+  "Looking back from childhood to seventeen, the thread is clear: create with **heart**, stay grounded.",
+  "I am **proud** of every step that shaped Nikhil—the learner, the dreamer, and the builder.",
+  "From childhood wonder to seventeen—the story is still unfolding, and the **best chapters** are ahead."
+];
+const chapters = [
+  ['✦', 'Little Sparks', '#e2b857'],
+  ['❀', 'Growing Curious', '#34d399'],
+  ['⚡', 'Finding My Craft', '#60a5fa'],
+  ['♛', 'Becoming Me', '#f472b6'],
+  ['★', 'Seventeen & Beyond', '#fb923c']
+];
+const shaky = (text) => text.replace(/\*\*(.+?)\*\*/g, (_, phrase) => {
+  let n = 0;
+  return '<mark>' + phrase.split(' ').map((word) =>
+    '<span style="animation:none;white-space:nowrap">' +
+    [...word].map((c) => `<span style="animation-delay:${(n++ * 0.05).toFixed(2)}s">${c}</span>`).join('') +
+    '</span>').join(' ') + '</mark>';
+});
+const journeyGrid = document.getElementById('journey-40-grid');
+journeyGrid.innerHTML = chapters.map(([icon, name, color], c) => `
+  <div style="--c:${color}">
+    <div class="chapter-head"><i>${icon}</i>${name}</div>
+    <div class="chapter-grid">
+      ${journey40.slice(c * 8, c * 8 + 8).map((line, i) => `
+        <div class="journey-line-card">
+          <span class="journey-line-num">${String(c * 8 + i + 1).padStart(2, '0')}<b>${icon}</b></span>
+          <p>${shaky(line)}</p>
+        </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+const jTitle = document.getElementById('journey-modal-title');
+jTitle.innerHTML = jTitle.textContent.split(' ').map((w, i) =>
+  `<span style="animation-delay:${i * 0.25}s">${w}</span>`).join(' ');
+
+const journeyLoader = document.getElementById('journey-loader');
+const journeyModal = document.getElementById('journey-modal');
+const reveal = new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('show'); });
+}, { root: journeyModal, threshold: 0.1 });
+document.querySelectorAll('.journey-line-card').forEach((card) => reveal.observe(card));
+
+document.getElementById('know-more-btn').addEventListener('click', () => {
+  journeyLoader.classList.add('active');
+  setTimeout(() => {
+    journeyLoader.classList.remove('active');
+    journeyModal.classList.add('open');
+  }, 1100);
+});
+document.getElementById('journey-close').addEventListener('click', () => journeyModal.classList.remove('open'));
+journeyModal.addEventListener('click', (e) => { if (e.target === journeyModal) journeyModal.classList.remove('open'); });
+
+// TEAM PREVIEW
+const previewImg = document.getElementById('preview-img');
+const previewName = document.getElementById('preview-name');
+const previewRole = document.getElementById('preview-role');
+document.querySelectorAll('.role-row').forEach((row) => {
+  const pick = () => {
+    document.querySelectorAll('.role-row').forEach((r) => r.classList.remove('active'));
+    row.classList.add('active');
+    previewName.textContent = row.dataset.name;
+    previewRole.textContent = row.dataset.role;
+    previewImg.alt = row.dataset.name;
+    previewImg.src = row.dataset.img;
+  };
+  row.addEventListener('mouseenter', pick);
+  row.addEventListener('click', pick);
+});
+
+// CARENEST
+let pendingDraft = null;
+let generatedOtp = '';
+const carePosts = [{
+  id: 'post-1', author: 'Nikhil', phoneMasked: '******1247', mediaType: 'image',
+  mediaUrl: 'Screenshot_20261229_231138.jpg',
+  description: 'CareNest — Together We Care: If a close friend meets with an accident and urgently needs financial support for treatment, post their photo or video here with clear details so everyone can help and leave encouraging comments.',
+  likes: 12, likedByMe: false, shares: 4,
+  comments: [
+    { name: 'Charan', text: 'Standing together—everyone can verify and support right away.' },
+    { name: 'Joshua', text: 'Shared this with the squad—let us know how we can chip in.' }
+  ]
+}];
+const careFeedEl = document.getElementById('carenest-feed');
+const careNotifyEl = document.getElementById('carenest-notify-banner');
+const otpPanel = document.getElementById('cn-otp-panel');
+const otpHint = document.getElementById('cn-otp-hint');
+
+function showBroadcastNotice(message) {
+  careNotifyEl.textContent = message;
+  careNotifyEl.style.display = 'block';
+}
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function renderCareFeed() {
+  careFeedEl.innerHTML = '';
+  if (!carePosts.length) {
+    careFeedEl.innerHTML = '<div class="care-post"><div class="care-post-body"><p class="care-post-desc">No posts yet. Create a CareNest post on the left to start.</p></div></div>';
+    return;
+  }
+  carePosts.forEach((post) => {
+    const card = document.createElement('article');
+    card.className = 'care-post';
+    const mediaHtml = post.mediaUrl
+      ? (post.mediaType === 'video'
+          ? `<div class="care-post-media"><video src="${post.mediaUrl}" controls playsinline></video></div>`
+          : `<div class="care-post-media"><img src="${post.mediaUrl}" alt="CareNest upload by ${escapeHtml(post.author)}"></div>`)
+      : '';
+    const commentsHtml = post.comments.map((c) => `<div class="care-comment-item"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.text)}</span></div>`).join('');
+    card.innerHTML = `
+      <div class="care-post-head">
+        <div><strong>${escapeHtml(post.author)}</strong><span style="display:block;font-size:.74rem;color:var(--emerald);">✓ OTP Verified • Phone ${escapeHtml(post.phoneMasked)}</span></div>
+        <button type="button" class="care-btn del" data-del="${post.id}">Delete</button>
+      </div>
+      ${mediaHtml}
+      <div class="care-post-body">
+        <p class="care-post-desc">${escapeHtml(post.description)}</p>
+        <div class="care-actions">
+          <button type="button" class="care-btn ${post.likedByMe ? 'liked' : ''}" data-like="${post.id}">♥ Like (${post.likes})</button>
+          <button type="button" class="care-btn" data-share="${post.id}">↗ Share (${post.shares})</button>
+          <span class="care-btn" style="cursor:default;">💬 Comments (${post.comments.length})</span>
+        </div>
+        <div class="care-comments">${commentsHtml}</div>
+        <form class="care-comment-form" data-comment-form="${post.id}">
+          <input type="text" class="care-comment-name" placeholder="Create your name" required />
+          <input type="text" class="care-comment-text" placeholder="Write a comment..." required />
+          <button type="submit" class="btn-cobalt">Comment</button>
+        </form>
+      </div>`;
+    careFeedEl.appendChild(card);
+  });
+}
+document.getElementById('carenest-post-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('cn-name').value.trim();
+  const phone = document.getElementById('cn-phone').value.trim();
+  const desc = document.getElementById('cn-desc').value.trim();
+  const fileInput = document.getElementById('cn-media');
+  if (!name || !/^[0-9]{10}$/.test(phone) || !desc) {
+    otpHint.textContent = 'Please enter your name, a valid 10-digit phone number, and a description.';
+    otpPanel.classList.add('show');
+    return;
+  }
+  let mediaUrl = '';
+  let mediaType = 'image';
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    mediaUrl = URL.createObjectURL(file);
+    mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+  }
+  generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+  pendingDraft = { id: 'post-' + Date.now(), author: name, phoneMasked: '******' + phone.slice(-4), mediaType, mediaUrl, description: desc, likes: 0, likedByMe: false, shares: 0, comments: [] };
+  otpHint.textContent = `OTP sent to ${phone} (Demo OTP: ${generatedOtp}). Enter it below to confirm & notify everyone on the web.`;
+  document.getElementById('cn-otp-input').value = '';
+  otpPanel.classList.add('show');
+});
+document.getElementById('cn-verify-otp').addEventListener('click', () => {
+  const entered = document.getElementById('cn-otp-input').value.trim();
+  if (!pendingDraft) return;
+  if (entered !== generatedOtp) {
+    otpHint.textContent = `Invalid OTP. Please enter ${generatedOtp} to confirm.`;
+    return;
+  }
+  carePosts.unshift(pendingDraft);
+  pendingDraft = null;
+  generatedOtp = '';
+  otpPanel.classList.remove('show');
+  document.getElementById('carenest-post-form').reset();
+  renderCareFeed();
+  showBroadcastNotice('🔔 OTP Confirmed! Everyone on the web has been notified of the new CareNest post.');
+});
+careFeedEl.addEventListener('click', (e) => {
+  const likeId = e.target.getAttribute('data-like');
+  const shareId = e.target.getAttribute('data-share');
+  const delId = e.target.getAttribute('data-del');
+  if (likeId) {
+    const p = carePosts.find((x) => x.id === likeId);
+    if (p) { p.likedByMe = !p.likedByMe; p.likes += p.likedByMe ? 1 : -1; renderCareFeed(); }
+  } else if (shareId) {
+    const p = carePosts.find((x) => x.id === shareId);
+    if (p) {
+      p.shares += 1;
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href.split('#')[0] + '#carenest').catch(() => {});
       renderCareFeed();
-      showBroadcastNotice('🔔 OTP Confirmed! Everyone on the web has been notified of the new CareNest post.');
-    });
-
-    careFeedEl.addEventListener('click', (e) => {
-      const likeId = e.target.getAttribute('data-like');
-      const shareId = e.target.getAttribute('data-share');
-      const delId = e.target.getAttribute('data-del');
-
-      if (likeId) {
-        const p = carePosts.find((item) => item.id === likeId);
-        if (p) {
-          p.likedByMe = !p.likedByMe;
-          p.likes += p.likedByMe ? 1 : -1;
-          renderCareFeed();
-        }
-      } else if (shareId) {
-        const p = carePosts.find((item) => item.id === shareId);
-        if (p) {
-          p.shares += 1;
-          if (navigator.clipboard && window.location.href) {
-            navigator.clipboard.writeText(window.location.href + '#carenest').catch(() => {});
-          }
-          renderCareFeed();
-          showBroadcastNotice(`↗ CareNest post by ${p.author} shared! Link copied & share count updated.`);
-        }
-      } else if (delId) {
-        const idx = carePosts.findIndex((item) => item.id === delId);
-        if (idx !== -1) {
-          carePosts.splice(idx, 1);
-          renderCareFeed();
-        }
-      }
-    });
-
-    careFeedEl.addEventListener('submit', (e) => {
-      const form = e.target.closest('[data-comment-form]');
-      if (!form) return;
-      e.preventDefault();
-      const postId = form.getAttribute('data-comment-form');
-      const nameInput = form.querySelector('.care-comment-name');
-      const textInput = form.querySelector('.care-comment-text');
-      const commenterName = nameInput.value.trim();
-      const commentText = textInput.value.trim();
-      if (!commenterName || !commentText) return;
-
-      const post = carePosts.find((item) => item.id === postId);
-      if (post) {
-        post.comments.push({ name: commenterName, text: commentText });
-        renderCareFeed();
-      }
-    });
-
-    renderCareFeed();
-
-    const details = {
-      'UI Research': { owner: 'Yogeswar & Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
-      'Design Systems': { owner: 'Nikhil (Founder)', desc: 'Reusable tokens across cream, crimson, and cobalt modes.', items: ['Display + serif pairing', 'Unified badges'] },
-      'Prototyping': { owner: 'Madhu & Joshua', desc: 'Kinetic motion, orbiting rings, and tap-state feedback.', items: ['Smooth scroll', 'Touch-ready cards'] },
-      'Mobile Apps': { owner: 'Joshua & Junaid', desc: 'Responsive builds with safe portrait framing.', items: ['Top-crop portraits', 'Asset resilience'] },
-      '01. UX Research': { owner: 'Yogeswar', desc: 'Structuring campus milestones and quotes.', items: ['Event archive flow', 'Readable copy'] },
-      '02. UI Design': { owner: 'Nikhil', desc: 'Editorial balance between school pride and studio flex.', items: ['Crest framing', 'High contrast'] },
-      '03. Design Systems': { owner: 'Fazil & Nikhil', desc: 'Modular CSS rules for repeatable releases.', items: ['Zero bloat', 'Scalable grids'] },
-      '04. Prototyping': { owner: 'Madhu', desc: 'Testing transitions and dance timing.', items: ['Preloader rhythm', 'Interactive drawers'] },
-      '01 Discover': { owner: 'Step 01 • Origin', desc: 'One spark starts every campus & brand idea.', items: ['Goal alignment', 'Reference capture'] },
-      '02 Wireframe': { owner: 'Step 02 • Structure', desc: 'Laying out sections so every role has breathing room.', items: ['Grid skeleton', 'Tap paths'] },
-      '03 Systemize': { owner: 'Step 03 • Scale', desc: 'Turning single screens into repeatable systems.', items: ['Tokens', 'Components'] },
-      '04 Launch': { owner: 'Step 04 • Ship', desc: 'Publishing live with monitoring and feedback.', items: ['GitHub Pages', 'Live countdown'] },
-      'Prompt': { owner: 'Part 3 • Origin', desc: 'Clear intent turns raw ideas into sharp direction.', items: ['Focused brief', 'Stronger outcomes'] },
-      'System': { owner: 'Part 3 • Architecture', desc: 'Connected layers keep motion and layout coherent.', items: ['Tokens + rules', 'Predictable UI'] },
-      'Flow': { owner: 'Part 3 • Journey', desc: 'Guides visitors naturally from hero to tie-up.', items: ['Zero friction', 'Clear next step'] },
-      'Craft': { owner: 'Part 3 • Finish', desc: 'Every dot, rotation, and portrait crop is intentional.', items: ['Polish matters', 'Team pride'] },
-      '01 Origin • One Spark': { owner: 'Part 3 • Matrix Pillar 01', desc: 'Every project begins with a focused prompt and clear student role.', items: ['Idea framing', 'Rapid prototyping'] },
-      '02 Journeys • UX Flows': { owner: 'Part 3 • Matrix Pillar 02', desc: 'Connecting events, countdowns, and team showcases seamlessly.', items: ['Zero dead ends', 'Mobile-first tap flow'] },
-      '03 Scale • Design Systems': { owner: 'Part 3 • Matrix Pillar 03', desc: 'Building a lasting digital identity for Sri Ravichandra School.', items: ['Reusable components', 'Future-ready tie-up'] },
-      'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026 • 4:30 PM', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 at 4:30 PM evening'] },
-      'World Ozone Day': { owner: 'School Event • 16 September', desc: 'Save Ozone Layer, Save Life — protecting harmful UV rays and supporting life on Earth.', items: ['Cleaner air & greener Earth', 'Student awareness'] },
-      'Parent-Teacher Meeting': { owner: 'School Event • 28/11/2026', desc: 'Together for a Brighter Future — Parent-Teacher Meeting at Sri Ravichandra School & Jr College.', items: ['Discuss progress', 'Share concerns & plan learning'] },
-      'Annual Day Program': { owner: 'Upcoming • 30 Dec 2026 • 4:30 PM', desc: 'Flagship Sri Ravichandra celebration with live D:H:M:S timer to 4:30 PM.', items: ['Cultural stage', 'Awards & unity'] },
-      'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
-      'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
-      'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
-      'Future ?': { owner: 'Next Chapter', desc: 'Official Nax × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
-    };
-
-    const inspector = document.getElementById('feature-inspector');
-    function openInspector(key) {
-      const d = details[key];
-      if (!d) return;
-      document.getElementById('fi-owner').textContent = d.owner;
-      document.getElementById('fi-title').textContent = key;
-      document.getElementById('fi-desc').textContent = d.desc;
-      document.getElementById('fi-items').innerHTML = d.items.map((x) => `<li>${x}</li>`).join('');
-      inspector.style.display = 'block';
-      inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showBroadcastNotice(`↗ CareNest post by ${p.author} shared! Link copied & share count updated.`);
     }
-    document.querySelectorAll('[data-key]').forEach((el) => el.addEventListener('click', () => openInspector(el.dataset.key)));
-    document.getElementById('future-box').addEventListener('click', () => openInspector('Future ?'));
-    document.getElementById('fi-close').addEventListener('click', () => { inspector.style.display = 'none'; });
+  } else if (delId) {
+    const idx = carePosts.findIndex((x) => x.id === delId);
+    if (idx !== -1) { carePosts.splice(idx, 1); renderCareFeed(); }
+  }
+});
+careFeedEl.addEventListener('submit', (e) => {
+  const form = e.target.closest('[data-comment-form]');
+  if (!form) return;
+  e.preventDefault();
+  const name = form.querySelector('.care-comment-name').value.trim();
+  const text = form.querySelector('.care-comment-text').value.trim();
+  if (!name || !text) return;
+  const post = carePosts.find((x) => x.id === form.getAttribute('data-comment-form'));
+  if (post) { post.comments.push({ name, text }); renderCareFeed(); }
+});
+renderCareFeed();
 
-    document.querySelectorAll('.dance-word').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.dance-word').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
+// DETAILS PANEL
+const details = {
+  'UI Research': { owner: 'Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
+  'Design Systems': { owner: 'Nikhil (Founder)', desc: 'Reusable tokens across cream, crimson, and cobalt modes.', items: ['Display + serif pairing', 'Unified badges'] },
+  'Prototyping': { owner: 'Madhu & Joshua', desc: 'Kinetic motion, orbiting rings, and tap-state feedback.', items: ['Smooth scroll', 'Touch-ready cards'] },
+  'Mobile Apps': { owner: 'Joshua & Junaid', desc: 'Responsive builds with safe portrait framing.', items: ['Top-crop portraits', 'Asset resilience'] },
+  '01. UX Research': { owner: 'Nikhil', desc: 'Structuring campus milestones and quotes.', items: ['Event archive flow', 'Readable copy'] },
+  '02. UI Design': { owner: 'Nikhil', desc: 'Editorial balance between school pride and studio flex.', items: ['Crest framing', 'High contrast'] },
+  '03. Design Systems': { owner: 'Fazil & Nikhil', desc: 'Modular CSS rules for repeatable releases.', items: ['Zero bloat', 'Scalable grids'] },
+  '04. Prototyping': { owner: 'Madhu', desc: 'Testing transitions and dance timing.', items: ['Preloader rhythm', 'Interactive drawers'] },
+  '01 Discover': { owner: 'Step 01 • Origin', desc: 'One spark starts every campus & brand idea.', items: ['Goal alignment', 'Reference capture'] },
+  '02 Wireframe': { owner: 'Step 02 • Structure', desc: 'Laying out sections so every role has breathing room.', items: ['Grid skeleton', 'Tap paths'] },
+  '03 Systemize': { owner: 'Step 03 • Scale', desc: 'Turning single screens into repeatable systems.', items: ['Tokens', 'Components'] },
+  '04 Launch': { owner: 'Step 04 • Ship', desc: 'Publishing live with monitoring and feedback.', items: ['GitHub Pages', 'Live countdown'] },
+  'Prompt': { owner: 'The Vision • Origin', desc: 'Clear intent turns raw ideas into sharp direction.', items: ['Focused brief', 'Stronger outcomes'] },
+  'System': { owner: 'The Vision • Architecture', desc: 'Connected layers keep motion and layout coherent.', items: ['Tokens + rules', 'Predictable UI'] },
+  'Flow': { owner: 'The Vision • Journey', desc: 'Guides visitors naturally from hero to tie-up.', items: ['Zero friction', 'Clear next step'] },
+  'Craft': { owner: 'The Vision • Finish', desc: 'Every dot, rotation, and portrait crop is intentional.', items: ['Polish matters', 'Team pride'] },
+  '01 Origin • One Spark': { owner: 'The Vision • Matrix Pillar 01', desc: 'Every project begins with a focused prompt and clear student role.', items: ['Idea framing', 'Rapid prototyping'] },
+  '02 Journeys • UX Flows': { owner: 'The Vision • Matrix Pillar 02', desc: 'Connecting events, countdowns, and team showcases seamlessly.', items: ['Zero dead ends', 'Mobile-first tap flow'] },
+  '03 Scale • Design Systems': { owner: 'The Vision • Matrix Pillar 03', desc: 'Building a lasting digital identity for Sri Ravichandra School.', items: ['Reusable components', 'Future-ready tie-up'] },
+  'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026 • 4:30 PM', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 at 4:30 PM evening'] },
+  'World Ozone Day': { owner: 'School Event • 16 September', desc: 'Save Ozone Layer, Save Life — protecting harmful UV rays and supporting life on Earth.', items: ['Cleaner air & greener Earth', 'Student awareness'] },
+  'Parent-Teacher Meeting': { owner: 'School Event • 28/11/2026', desc: 'Together for a Brighter Future — Parent-Teacher Meeting at Sri Ravichandra School & Jr College.', items: ['Discuss progress', 'Share concerns & plan learning'] },
+  'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
+  'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
+  'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
+  'Future ?': { owner: 'Next Chapter', desc: 'Official Nax × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
+};
+const inspector = document.getElementById('feature-inspector');
+function openInspector(key) {
+  const d = details[key];
+  if (!d) return;
+  document.getElementById('fi-owner').textContent = d.owner;
+  document.getElementById('fi-title').textContent = key;
+  document.getElementById('fi-desc').textContent = d.desc;
+  document.getElementById('fi-items').innerHTML = d.items.map((x) => `<li>${x}</li>`).join('');
+  inspector.style.display = 'block';
+  inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+document.querySelectorAll('[data-key]').forEach((el) => el.addEventListener('click', () => openInspector(el.dataset.key)));
+document.getElementById('future-box').addEventListener('click', () => openInspector('Future ?'));
+document.getElementById('fi-close').addEventListener('click', () => inspector.style.display = 'none');
+document.querySelectorAll('.dance-word').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.dance-word').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
 
-    const canvas = document.getElementById('dot-matrix-canvas');
-    const ctx = canvas.getContext('2d');
-    let t = 0;
-    function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+// DOT MATRIX
+const canvas = document.getElementById('dot-matrix-canvas');
+const ctx = canvas.getContext('2d');
+let t = 0;
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width;
+  canvas.height = rect.height;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+(function drawMatrix() {
+  t += 0.04;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let y = 12; y < canvas.height; y += 22) {
+    for (let x = 12; x < canvas.width; x += 22) {
+      const wave = Math.sin(x * 0.015 + t) * Math.cos(y * 0.015 - t);
+      ctx.fillStyle = wave > 0.35 ? 'rgba(37, 99, 235, 0.85)' : 'rgba(239, 233, 220, 0.35)';
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(1.2, 2.8 + wave * 2.1), 0, Math.PI * 2);
+      ctx.fill();
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    (function drawMatrix() {
-      t += 0.04;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const gap = 22;
-      for (let y = 12; y < canvas.height; y += gap) {
-        for (let x = 12; x < canvas.width; x += gap) {
-          const wave = Math.sin(x * 0.015 + t) * Math.cos(y * 0.015 - t);
-          const r = Math.max(1.2, 2.8 + wave * 2.1);
-          ctx.fillStyle = wave > 0.35 ? 'rgba(37, 99, 235, 0.85)' : 'rgba(239, 233, 220, 0.35)';
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(drawMatrix);
-    })();
+  }
+  requestAnimationFrame(drawMatrix);
+})();
 
-    document.getElementById('feedback-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('feedback-ok').style.display = 'block';
-      e.target.reset();
-    });
-  </script>
+document.getElementById('feedback-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('feedback-ok').style.display = 'block';
+  e.target.reset();
+});
+</script>
 </body>
 </html>
