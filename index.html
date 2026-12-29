@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ravichandra Excellence × CareNest — Parts 1, 2 & 3</title>
+  <title>Ravichandra Excellence × Nax Studio — Parts 1, 2 & 3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,70 +34,33 @@
     }
     .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-    /* ================= PRELOADER (EXACT 3 SECONDS) ================= */
+    /* ================= PRELOADER ================= */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.18), #050507 70%);
+      background: #050507;
       display: grid;
       place-items: center;
-      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
     }
-    #preloader.hide {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .loader-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      text-align: center;
-    }
-    .loader-brand {
-      font-size: 0.72rem;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 800;
-    }
-    .loader-pct {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(2.8rem, 8vw, 5.2rem);
-      color: var(--cream);
-      line-height: 1;
-    }
+    #preloader.hide { transform: translateY(-100%); pointer-events: none; }
+    .loader-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .loader-pct { font-family: 'Anton', sans-serif; font-size: clamp(2.8rem, 8vw, 5.2rem); color: var(--cream); }
     .loader-arc {
       width: 78px;
       height: 78px;
       border-radius: 50%;
       border: 6px solid rgba(239, 233, 220, 0.14);
-      border-top-color: var(--cobalt-bright);
+      border-top-color: var(--cobalt);
       border-right-color: var(--gold);
-      animation: spin 0.85s linear infinite;
-    }
-    .loader-bar-track {
-      width: min(260px, 70vw);
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(239, 233, 220, 0.14);
-      overflow: hidden;
-    }
-    .loader-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--cobalt-bright));
-      transition: width 0.08s linear;
+      animation: spin 0.8s linear infinite;
     }
     .loader-hello {
       display: none;
       font-family: 'Caveat', cursive;
-      font-size: clamp(4.2rem, 12vw, 7.6rem);
+      font-size: clamp(4.2rem, 12vw, 8rem);
       color: var(--gold);
-      line-height: 1;
-      animation: popIn 0.35s ease;
     }
 
     /* ================= KEYFRAMES ================= */
@@ -109,7 +72,7 @@
       50% { transform: translateY(-6px) rotate(2deg); }
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes letterDance {
@@ -245,8 +208,8 @@
       font-weight: 700;
     }
     .spin-seal {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       border: 1.5px solid var(--ink);
       display: grid;
@@ -285,7 +248,7 @@
     .section-title .ch { display: inline-block; animation: letterDance 4.2s ease-in-out infinite; }
     .section-title .space { width: 0.32em; }
 
-    /* ================= FOUNDER & CO-FOUNDER ================= */
+    /* ================= FOUNDER & CO-FOUNDER (NIKHIL + CHARAN BESIDE) ================= */
     .about-grid { display: grid; grid-template-columns: 540px 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
     .founders-pair {
       display: grid;
@@ -303,27 +266,26 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--gold), #f3cf7a);
+      background: var(--gold);
       color: var(--ink);
       border: none;
       border-radius: 999px;
-      padding: 13px 24px;
+      padding: 12px 22px;
       font-weight: 800;
       font-size: 0.78rem;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       cursor: pointer;
       margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(226, 184, 87, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, background 0.2s;
     }
-    .know-more-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(226, 184, 87, 0.38); }
+    .know-more-btn:hover { transform: translateY(-2px); background: var(--cream); }
     .stats-row { display: grid; grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 14px; }
     .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
     .stat-box strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.7rem; color: var(--gold); }
     .stat-box span { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 
-    /* ================= AESTHETIC "KNOW ABOUT ME" MODAL ================= */
+    /* ================= NIKHIL JOURNEY LOADER & MODAL ================= */
     #journey-loader {
       position: fixed;
       inset: 0;
@@ -376,21 +338,21 @@
       position: fixed;
       inset: 0;
       z-index: 9400;
-      background: rgba(4, 5, 10, 0.94);
-      backdrop-filter: blur(14px);
+      background: rgba(4, 5, 9, 0.92);
+      backdrop-filter: blur(12px);
       display: none;
       overflow-y: auto;
-      padding: 32px 5%;
+      padding: 36px 5%;
     }
-    #journey-modal.open { display: block; animation: popIn 0.32s ease; }
+    #journey-modal.open { display: block; animation: popIn 0.3s ease; }
     .journey-sheet {
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
-      background: linear-gradient(165deg, #12141e, #0b0c12);
-      border: 1.5px solid rgba(226, 184, 87, 0.65);
-      border-radius: 28px;
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
       padding: 32px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.82);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
     }
     .journey-top {
       display: flex;
@@ -398,7 +360,7 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 22px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 24px;
     }
@@ -411,149 +373,72 @@
     .journey-profile img {
       width: 84px;
       height: 84px;
-      border-radius: 20px;
+      border-radius: 18px;
       object-fit: cover;
       object-position: top center;
       border: 2px solid var(--gold);
-      animation: gentleFloat 4.2s ease-in-out infinite;
     }
     .journey-close {
       background: var(--cream);
       color: var(--ink);
       border: none;
       border-radius: 999px;
-      padding: 11px 20px;
+      padding: 10px 18px;
       font-weight: 800;
-      font-size: 0.76rem;
-      letter-spacing: 1.5px;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
     }
-    .journey-close:hover { transform: scale(1.04); background: var(--gold); }
-
-    .journey-hero-card {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 20px;
-      background: radial-gradient(circle at 15% 15%, rgba(226, 184, 87, 0.2), rgba(37, 99, 235, 0.14) 65%, rgba(15, 17, 26, 0.9));
-      border: 1px solid rgba(226, 184, 87, 0.35);
-      border-radius: 22px;
-      padding: 26px;
-      margin-bottom: 22px;
-      align-items: center;
-    }
-    .journey-hero-quote {
+    .journey-big-quote {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(1.55rem, 3vw, 2.3rem);
-      line-height: 1.25;
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      line-height: 1.32;
       color: var(--cream);
+      background: linear-gradient(135deg, rgba(226, 184, 87, 0.14), rgba(37, 99, 235, 0.12));
+      border: 1px solid rgba(226, 184, 87, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
     }
-    .journey-pillars-mini {
+    .journey-40-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
     }
-    .mini-stat-tile {
-      background: rgba(9, 11, 18, 0.82);
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .mini-stat-tile strong {
-      display: block;
-      font-family: 'Anton', sans-serif;
-      font-size: 1.5rem;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-    }
-    .mini-stat-tile span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--muted);
-    }
-
-    .chapter-tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .chapter-tab {
+    .journey-line-card {
       background: var(--panel-2);
-      color: var(--cream);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .chapter-tab:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .chapter-tab.active {
-      background: var(--gold);
-      color: var(--ink);
-      border-color: var(--gold);
-    }
-
-    .journey-showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .aesthetic-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(24, 27, 39, 0.95), rgba(13, 15, 23, 0.98));
-      border: 1px solid rgba(239, 233, 220, 0.14);
-      border-radius: 18px;
-      padding: 20px;
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 15px;
       display: flex;
-      flex-direction: column;
       gap: 10px;
-      animation: popIn 0.35s ease backwards;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      align-items: flex-start;
     }
-    .aesthetic-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
-    .aesthetic-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--cobalt-bright);
-    }
-    .aesthetic-card h4 {
+    .journey-line-num {
       font-family: 'Anton', sans-serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
       color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
     }
-    .aesthetic-card p {
+    .journey-line-card p {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 1.24rem;
-      line-height: 1.36;
+      font-size: 1.18rem;
+      line-height: 1.35;
       color: var(--cream);
     }
-    .aesthetic-card mark {
+    .journey-line-card mark {
       background: rgba(226, 184, 87, 0.22);
       color: #fde68a;
-      padding: 1px 6px;
-      border-radius: 5px;
+      padding: 0 5px;
+      border-radius: 4px;
       font-weight: 700;
     }
 
-    /* ================= TEAM ROLES ================= */
     .assignment-layout { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 26px; align-items: start; }
     .role-rows { display: grid; gap: 12px; }
     .role-row {
@@ -818,7 +703,7 @@
     .orbit-card.c3 { bottom: -16px; left: calc(50% - 49px); background: var(--crimson-dark); }
     .orbit-card.c4 { left: -16px; top: calc(50% - 26px); background: #27272f; }
 
-    /* ================= SCHOOL LEADERSHIP ADVOCATORS ================= */
+    /* ================= SCHOOL LEADERSHIP ADVOCATORS (SHINTO SIR LEFT • SAIJU THOMAS SIR RIGHT) ================= */
     .leadership-duo {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1022,7 +907,7 @@
     footer { border-top: 1px solid var(--line); padding: 24px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.84rem; }
 
     @media (max-width: 960px) {
-      .about-grid, .assignment-layout, .part2-banner, .carenest-grid, .leadership-duo, .annual-countdown-banner, .contact-grid, .journey-hero-card { grid-template-columns: 1fr; }
+      .about-grid, .assignment-layout, .part2-banner, .carenest-grid, .leadership-duo, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
       .preview-stage { position: static; }
     }
     @media (max-width: 560px) {
@@ -1042,13 +927,10 @@
     </filter>
   </svg>
 
-  <!-- 3-SECOND OPENING PRELOADER -->
-  <div id="preloader" aria-label="Loading Ravichandra Excellence and CareNest">
+  <div id="preloader">
     <div class="loader-wrap">
-      <div class="loader-brand">Ravichandra Excellence × CareNest</div>
       <div class="loader-pct" id="loader-pct">0%</div>
       <div class="loader-arc" id="loader-arc"></div>
-      <div class="loader-bar-track"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
       <div class="loader-hello" id="loader-hello">hello</div>
     </div>
   </div>
@@ -1063,41 +945,25 @@
     </div>
   </div>
 
-  <!-- AESTHETIC NIKHIL CHILDHOOD TO 17 YRS MODAL -->
+  <!-- NIKHIL CHILDHOOD TO 17 YRS MODAL -->
   <div id="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title">
     <div class="journey-sheet">
       <div class="journey-top">
         <div class="journey-profile">
           <img src="1797161015549~2.jpg" alt="Nikhil — Childhood to 17 Years">
           <div>
-            <div class="eyebrow" style="margin-bottom:4px;">Childhood to 17 Years • Curated Chapters</div>
+            <div class="eyebrow" style="margin-bottom:4px;">Childhood to 17 Years • Personal Story</div>
             <h2 id="journey-modal-title" style="font-family:'Anton',sans-serif;font-size:2rem;text-transform:uppercase;">NIKHIL — THE JOURNEY</h2>
           </div>
         </div>
-        <button type="button" class="journey-close" id="journey-close">Close Showcase</button>
+        <button type="button" class="journey-close" id="journey-close">Close Journey</button>
       </div>
 
-      <div class="journey-hero-card">
-        <blockquote class="journey-hero-quote">
-          “From childhood sketches on borrowed paper to standing at seventeen with a clear mind and bold heart—every stage shaped how I see beauty, people, and purpose.”
-        </blockquote>
-        <div class="journey-pillars-mini">
-          <div class="mini-stat-tile"><strong>17 YRS</strong><span>Growth &amp; Vision</span></div>
-          <div class="mini-stat-tile"><strong>CREATIVE</strong><span>Core Identity</span></div>
-          <div class="mini-stat-tile"><strong>CARENEST</strong><span>Community Spirit</span></div>
-          <div class="mini-stat-tile"><strong>4 CHAPTERS</strong><span>Life Milestones</span></div>
-        </div>
-      </div>
+      <blockquote class="journey-big-quote">
+        “From tiny childhood sketches on borrowed paper to standing at seventeen with a clear mind and bold heart—every stage shaped how I see beauty, people, and purpose. I was always deeply creative, noticing small details others rushed past, turning quiet curiosity into design, leadership, and care that stays real.”
+      </blockquote>
 
-      <div class="chapter-tabs" id="chapter-tabs">
-        <button type="button" class="chapter-tab active" data-chapter="all">All Highlights</button>
-        <button type="button" class="chapter-tab" data-chapter="childhood">01 • Childhood Sparks</button>
-        <button type="button" class="chapter-tab" data-chapter="craft">02 • Craft &amp; Curiosity</button>
-        <button type="button" class="chapter-tab" data-chapter="teen">03 • Teen Growth</button>
-        <button type="button" class="chapter-tab" data-chapter="seventeen">04 • At 17 &amp; Ahead</button>
-      </div>
-
-      <div class="journey-showcase-grid" id="journey-showcase-grid"></div>
+      <div class="journey-40-grid" id="journey-40-grid"></div>
     </div>
   </div>
 
@@ -1130,7 +996,7 @@
     </div>
     <div class="hero-bottom">
       <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
-      <div class="spin-seal">CARENEST • 2026 •</div>
+      <div class="spin-seal">NAX STUDIO • 2026 •</div>
       <span>@mr_nikku_vr_46 • WA 6300121247</span>
     </div>
   </section>
@@ -1138,7 +1004,7 @@
   <div class="quote-band">
     <div class="kicker">School Philosophy</div>
     <blockquote>“Sri Ravichandra represents the most brilliant minds—where discipline sharpens intellect, curiosity builds leaders, and every student’s craft lights the future.”</blockquote>
-    <cite>— Founded by Nikhil • Co-Founded by Charan • CareNest Brand Innovators</cite>
+    <cite>— Founded by Nikhil • Co-Founded by Charan • Nax Brand Innovators</cite>
   </div>
 
   <section id="team">
@@ -1155,7 +1021,7 @@
           </div>
         </div>
         <div class="founder-card cofounder photo-shake">
-          <img src="1000049669.jpg" alt="Charan — Co-Founder">
+          <img src="Screenshot_20261229_230743.jpg" alt="Charan — Co-Founder">
           <div class="founder-meta">
             <div><strong>CHARAN</strong><div style="color:var(--cobalt-bright);font-size:0.74rem;letter-spacing:1.4px;text-transform:uppercase;">Co-Founder • Strategy &amp; Ops</div></div>
             <span class="student-chip">#02</span>
@@ -1165,8 +1031,8 @@
 
       <div class="about-copy">
         <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
-        <p>Founded by Nikhil with Co-Founder Charan beside him—every student and school leader owns one dedicated craft so the team ships as one unified collective.</p>
-        <button type="button" class="know-more-btn" id="know-more-btn">Know About Me • Childhood → 17 Yrs</button>
+        <p>Founded by Nikhil with Co-Founder Charan beside him—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
+        <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
         <div class="stats-row">
           <div class="stat-box"><strong>9</strong><span>Team &amp; Leadership</span></div>
           <div class="stat-box"><strong>3</strong><span>Combined Parts</span></div>
@@ -1178,13 +1044,13 @@
     <div class="assignment-layout">
       <div class="role-rows">
         <div class="role-row active" data-img="1797161015549~2.jpg" data-name="Nikhil" data-role="Founder • UI/UX Design & Brand Identity"><div class="role-num">01</div><div><h3>UI/UX Design &amp; Brand Direction</h3><p>Visual hierarchy, layout systems, and brand storytelling.</p></div><span class="student-chip">Nikhil</span></div>
-        <div class="role-row" data-img="1000049669.jpg" data-name="Charan" data-role="Co-Founder • Strategy & Team Operations"><div class="role-num">02</div><div><h3>Co-Founder &amp; Strategy</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
+        <div class="role-row" data-img="Screenshot_20261229_230743.jpg" data-name="Charan" data-role="Co-Founder • Strategy & Team Operations"><div class="role-num">02</div><div><h3>Co-Founder &amp; Strategy</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
         <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Creative Front-End Development"><div class="role-num">03</div><div><h3>Creative Development</h3><p>Responsive structure, semantic code, and interactive pages.</p></div><span class="student-chip">Joshua</span></div>
         <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
         <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
         <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
         <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">07</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
-        <div class="role-row" data-img="1000049668.jpg" data-name="Adv. Shinto Emmanuel" data-role="Correspondent & Advocate • Sri Ravichandra School"><div class="role-num">08</div><div><h3>Correspondent • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Shinto Sir</span></div>
+        <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Correspondent & Advocate • Sri Ravichandra School"><div class="role-num">08</div><div><h3>Correspondent • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Shinto Sir</span></div>
         <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra School"><div class="role-num">09</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Saiju Thomas Sir</span></div>
       </div>
 
@@ -1325,7 +1191,7 @@
         <article class="leader-card">
           <div class="leader-photo-wrap">
             <a class="leader-insta-behind" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Shinto Emmanuel Instagram">@adv_shinto_emmanuel</a>
-            <img src="1000049668.jpg" alt="Adv. Shinto Emmanuel — Correspondent & Advocate">
+            <img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel — Correspondent & Advocate">
           </div>
           <div class="leader-body">
             <span class="leader-role-pill">Correspondent • Advocate • Sri Ravichandra School</span>
@@ -1478,31 +1344,31 @@
     <div class="future-box" id="future-box">
       <div class="eyebrow">Future Chapter</div>
       <span class="big-q" aria-label="Future Unknown">?</span>
-      <p>Tap to reveal teaser • Next release locked with Ravichandra Excellence &amp; CareNest.</p>
+      <p>Tap to reveal teaser • Next release locked with Ravichandra Excellence &amp; Nax Studio.</p>
     </div>
   </section>
 
   <section class="tieup-section" id="tieup">
     <div class="eyebrow">Official Tie-Up • Future Alliance</div>
-    <h2 class="section-title" data-letters="CARENEST × SRI RAVICHANDRA SCHOOL"></h2>
+    <h2 class="section-title" data-letters="NAX STUDIO × SRI RAVICHANDRA SCHOOL"></h2>
     <p style="color:var(--muted);max-width:760px;line-height:1.65;">
-      Our creators and leadership standing together in an official future tie-up between CareNest and Sri Ravichandra School, Galiveedu.
+      Our creators and leadership standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
     </p>
     <div class="tieup-grid">
       <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
-      <div class="tieup-card photo-shake"><img src="1000049669.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Co-Founder</span></div></div>
+      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_230743.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Co-Founder</span></div></div>
       <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Dev</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
       <div class="tieup-card photo-shake"><img src="file_000000007ea4920885fb4bc5abcba9dc.png" alt="Yogeswar"><div class="meta"><strong>Yogeswar</strong><span>Copy</span></div></div>
-      <div class="tieup-card photo-shake"><img src="1000049668.jpg" alt="Adv. Shinto Emmanuel"><div class="meta"><strong>Adv. Shinto Emmanuel</strong><span>Correspondent</span></div></div>
+      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"><div class="meta"><strong>Adv. Shinto Emmanuel</strong><span>Correspondent</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas"><div class="meta"><strong>Adv. Saiju Thomas</strong><span>Director</span></div></div>
     </div>
   </section>
 
   <div class="marquee-ribbon" aria-hidden="true">
-    <div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • CARENEST • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • CARENEST •</div>
+    <div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO •</div>
   </div>
 
   <section id="contact">
@@ -1533,39 +1399,24 @@
   </section>
 
   <footer>
-    <span>© 2026 Ravichandra Excellence × CareNest • Galiveedu</span>
+    <span>© 2026 Ravichandra Excellence × Nax Studio • Galiveedu</span>
     <span>Founder: Nikhil • Co-Founder: Charan • @mr_nikku_vr_46 • 6300121247</span>
   </footer>
 
   <script>
-    // ================= EXACT 3-SECOND OPENING PRELOADER =================
     const pctEl = document.getElementById('loader-pct');
     const arcEl = document.getElementById('loader-arc');
-    const barFillEl = document.getElementById('loader-bar-fill');
     const helloEl = document.getElementById('loader-hello');
     const preloader = document.getElementById('preloader');
-
-    const totalPreloaderMs = 3000;
-    const preloaderStart = performance.now();
-
-    const loaderRaf = setInterval(() => {
-      const elapsed = performance.now() - preloaderStart;
-      const progress = Math.min(1, elapsed / totalPreloaderMs);
-      const pctVal = Math.round(progress * 100);
-
-      pctEl.textContent = pctVal + '%';
-      barFillEl.style.width = pctVal + '%';
-
-      if (progress >= 0.72 && helloEl.style.display !== 'block') {
-        arcEl.style.display = 'none';
-        helloEl.style.display = 'block';
-      }
-
-      if (progress >= 1) {
-        clearInterval(loaderRaf);
-        preloader.classList.add('hide');
-      }
-    }, 30);
+    let pct = 0;
+    const loaderTimer = setInterval(() => {
+      pct += Math.floor(Math.random() * 12) + 6;
+      if (pct >= 100) {
+        pct = 100; pctEl.textContent = '100%'; clearInterval(loaderTimer);
+        setTimeout(() => { pctEl.style.display = 'none'; arcEl.style.display = 'none'; helloEl.style.display = 'block'; }, 240);
+        setTimeout(() => preloader.classList.add('hide'), 880);
+      } else { pctEl.textContent = pct + '%'; }
+    }, 50);
 
     document.querySelectorAll('#hero-title span').forEach((sp, idx) => {
       sp.style.animationDelay = (idx * 0.12) + 's';
@@ -1607,107 +1458,59 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
-    // ================= AESTHETIC "KNOW ABOUT ME" CHAPTER CARDS =================
-    const journeyChapters = [
-      {
-        chapter: 'childhood',
-        badge: '01 • Childhood Sparks',
-        title: 'Wonder in Every Corner',
-        quote: 'In early childhood, I was <mark>very creative</mark>, turning everyday corners into worlds of wonder.'
-      },
-      {
-        chapter: 'childhood',
-        badge: '01 • Childhood Sparks',
-        title: 'Blank Page Universes',
-        quote: 'A single crayon and a blank page felt like an entire universe waiting to be shaped.'
-      },
-      {
-        chapter: 'childhood',
-        badge: '01 • Childhood Sparks',
-        title: 'Imagination Over Toys',
-        quote: 'I imagined stories, roles, and quiet reasons behind every scene I built.'
-      },
-      {
-        chapter: 'craft',
-        badge: '02 • Craft & Curiosity',
-        title: 'Harmony & Clarity',
-        quote: 'I began noticing harmony in colors, rhythm in words, and <mark>creative expression</mark> in clean layouts.'
-      },
-      {
-        chapter: 'craft',
-        badge: '02 • Craft & Curiosity',
-        title: 'Design With Feeling',
-        quote: 'Design became a way to bring order, warmth, and feeling together on screen.'
-      },
-      {
-        chapter: 'craft',
-        badge: '02 • Craft & Curiosity',
-        title: 'Beauty in Simplicity',
-        quote: 'True polish comes from stripping away clutter until only the real story shines.'
-      },
-      {
-        chapter: 'teen',
-        badge: '03 • Teen Growth',
-        title: 'Resilience & Focus',
-        quote: 'Every setback sharpened my resilience while discipline turned raw sparks into skill.'
-      },
-      {
-        chapter: 'teen',
-        badge: '03 • Teen Growth',
-        title: 'Empathy & Teamwork',
-        quote: 'Great vision grows stronger when shared with friends, leaders, and a united team.'
-      },
-      {
-        chapter: 'teen',
-        badge: '03 • Teen Growth',
-        title: 'Purpose Beyond Noise',
-        quote: 'I learned to value honest effort over loud noise, letting craft speak clearly.'
-      },
-      {
-        chapter: 'seventeen',
-        badge: '04 • At 17 & Ahead',
-        title: 'Seventeen & Grounded',
-        quote: 'Standing at seventeen, I carry every childhood memory like a compass in my pocket.'
-      },
-      {
-        chapter: 'seventeen',
-        badge: '04 • At 17 & Ahead',
-        title: 'CareNest & Impact',
-        quote: 'I want everything I build—especially <mark>CareNest</mark>—to carry genuine care and clarity.'
-      },
-      {
-        chapter: 'seventeen',
-        badge: '04 • At 17 & Ahead',
-        title: 'Best Chapters Ahead',
-        quote: 'Still <mark>very creative</mark> at heart, with steadier hands and bold chapters still ahead.'
-      }
+    // 40 AESTHETIC JOURNEY SENTENCES (CHILDHOOD TO 17 YRS)
+    const journey40 = [
+      "In early childhood, I was <mark>very creative</mark>, turning everyday corners into worlds of wonder.",
+      "A single crayon and a blank page felt like an entire universe waiting to be shaped.",
+      "Long before I knew design terms, I naturally cared about how things looked and felt.",
+      "Childhood taught me to observe quietly—how light falls, how people smile, and what matters.",
+      "I loved building ideas from nothing, even when my hands were small and my tools were simple.",
+      "Curiosity was my earliest compass, pulling me toward questions instead of shortcuts.",
+      "Every small experiment in my younger years planted seeds for how I think today.",
+      "I didn't just play with toys; I imagined stories, roles, and reasons behind every scene.",
+      "Growing up meant learning patience—watching rough drafts slowly turn into something recognizable.",
+      "Even as a kid, <mark>creative expression</mark> was how I spoke loudest without saying much.",
+      "School days introduced discipline, showing me that talent shines brightest when paired with focus.",
+      "I began noticing harmony in colors, rhythm in words, and clarity in clean layouts.",
+      "Whenever a moment felt ordinary, my mind looked for a softer, more poetic angle.",
+      "Friendships along the way taught me empathy—to listen closely and stand beside people.",
+      "Stepping into my teens brought deeper questions about identity, purpose, and what I wanted to build.",
+      "I was <mark>very creative</mark> in how I solved problems, often seeing paths others hadn't tried yet.",
+      "Late nights with ideas taught me that real growth happens when you keep going after others pause.",
+      "I learned to value honest effort over loud noise, letting work speak quietly and clearly.",
+      "Every setback in my growing years sharpened my resilience rather than dimming my spark.",
+      "Design became more than visuals for me—it became a way to bring order and feeling together.",
+      "I started caring deeply about details, because small touches carry the soul of a piece.",
+      "Through changing seasons and moods, creativity stayed my steady anchor.",
+      "I found beauty in simplicity—stripping away clutter until only the true message remained.",
+      "Leading and collaborating showed me that great vision grows stronger when shared with others.",
+      "I realized that <mark>being creative</mark> isn't a phase; it's a lens you carry through every year.",
+      "At fifteen and sixteen, my ambition matured from just making things to making things meaningful.",
+      "I began connecting school pride, modern craft, and real-world care into one unified voice.",
+      "Every milestone taught me humility—there is always more to learn, refine, and discover.",
+      "I learned to appreciate quiet mornings, fresh starts, and the courage to begin again.",
+      "Protecting my inner spark became essential as expectations and responsibilities grew.",
+      "I saw how a single thoughtful idea can lift a room, a friend, or an entire community.",
+      "My journey wasn't a straight line—it was a mosaic of sparks, pauses, and breakthroughs.",
+      "I grew to love storytelling that feels warm, human, and true rather than rehearsed.",
+      "Standing near seventeen, I carry every childhood memory like a compass in my pocket.",
+      "I am still <mark>very creative</mark> at heart, only now I have stronger vision and steadier hands.",
+      "Seventeen feels like a threshold—old enough to take responsibility, young enough to dream boldly.",
+      "I want everything I build to carry warmth, clarity, and respect for the people who use it.",
+      "Looking back from childhood to seventeen, the thread is clear: create with heart, stay grounded.",
+      "I am proud of every step that shaped Nikhil—the learner, the dreamer, and the builder.",
+      "From childhood wonder at seventeen—the story is still unfolding, and the best chapters are ahead."
     ];
 
-    const journeyGrid = document.getElementById('journey-showcase-grid');
-    function renderJourneyCards(filterChapter = 'all') {
-      const items = filterChapter === 'all'
-        ? journeyChapters
-        : journeyChapters.filter((item) => item.chapter === filterChapter);
-
-      journeyGrid.innerHTML = items
-        .map((item, idx) => `
-          <article class="aesthetic-card" style="animation-delay:${(idx * 0.04).toFixed(2)}s;">
-            <span class="aesthetic-tag">${item.badge}</span>
-            <h4>${item.title}</h4>
-            <p>${item.quote}</p>
-          </article>
-        `)
-        .join('');
-    }
-    renderJourneyCards('all');
-
-    document.querySelectorAll('.chapter-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.chapter-tab').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderJourneyCards(tab.dataset.chapter);
-      });
-    });
+    const journeyGrid = document.getElementById('journey-40-grid');
+    journeyGrid.innerHTML = journey40
+      .map((line, idx) => `
+        <div class="journey-line-card">
+          <span class="journey-line-num">${String(idx + 1).padStart(2, '0')}</span>
+          <p>${line}</p>
+        </div>
+      `)
+      .join('');
 
     const journeyLoader = document.getElementById('journey-loader');
     const journeyModal = document.getElementById('journey-modal');
@@ -1716,7 +1519,7 @@
       setTimeout(() => {
         journeyLoader.classList.remove('active');
         journeyModal.classList.add('open');
-      }, 900);
+      }, 1100);
     });
     document.getElementById('journey-close').addEventListener('click', () => {
       journeyModal.classList.remove('open');
@@ -1966,7 +1769,7 @@
       'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
       'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
       'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
-      'Future ?': { owner: 'Next Chapter', desc: 'Official CareNest × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
+      'Future ?': { owner: 'Next Chapter', desc: 'Official Nax × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
     };
 
     const inspector = document.getElementById('feature-inspector');
