@@ -248,12 +248,18 @@
     .section-title .ch { display: inline-block; animation: letterDance 4.2s ease-in-out infinite; }
     .section-title .space { width: 0.32em; }
 
-    /* ================= FOUNDER & TEAM ================= */
-    .about-grid { display: grid; grid-template-columns: 330px 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
+    /* ================= FOUNDER & CO-FOUNDER (NIKHIL + CHARAN BESIDE) ================= */
+    .about-grid { display: grid; grid-template-columns: 540px 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
+    .founders-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
     .founder-card { background: var(--panel); border: 1.5px solid var(--gold); border-radius: 16px; overflow: hidden; }
-    .founder-card img { width: 100%; height: 375px; object-fit: cover; object-position: top center; display: block; }
-    .founder-meta { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
-    .student-chip { background: var(--cream); color: var(--ink); font-weight: 800; font-size: 0.74rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+    .founder-card.cofounder { border-color: var(--cobalt-bright); }
+    .founder-card img { width: 100%; height: 345px; object-fit: cover; object-position: top center; display: block; }
+    .founder-meta { padding: 14px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
+    .student-chip { background: var(--cream); color: var(--ink); font-weight: 800; font-size: 0.72rem; letter-spacing: 1.3px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
     .about-copy h3 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; text-transform: uppercase; margin-bottom: 12px; }
     .about-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 18px; max-width: 720px; }
     .know-more-btn {
@@ -274,7 +280,7 @@
       transition: transform 0.2s, background 0.2s;
     }
     .know-more-btn:hover { transform: translateY(-2px); background: var(--cream); }
-    .stats-row { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 14px; }
     .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
     .stat-box strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.7rem; color: var(--gold); }
     .stat-box span { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
@@ -440,35 +446,11 @@
       display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; cursor: pointer; transition: 0.25s ease;
     }
     .role-row:hover, .role-row.active { border-color: var(--gold); background: var(--panel-2); transform: translateX(8px); }
-    .role-row.blank-slot { border-style: dashed; border-color: rgba(226, 184, 87, 0.45); background: rgba(17, 17, 21, 0.55); }
     .role-num { font-family: 'Anton', sans-serif; font-size: 1.45rem; color: var(--gold); }
     .role-row h3 { font-family: 'Anton', sans-serif; font-size: 1.35rem; }
     .role-row p { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-    .blank-placeholder {
-      width: 100%;
-      height: 390px;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 24px;
-      text-align: center;
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(239, 233, 220, 0.03),
-        rgba(239, 233, 220, 0.03) 12px,
-        rgba(226, 184, 87, 0.06) 12px,
-        rgba(226, 184, 87, 0.06) 24px
-      );
-      color: var(--muted);
-      border-bottom: 1px dashed rgba(226, 184, 87, 0.4);
-    }
-    .blank-placeholder strong { font-family: 'Anton', sans-serif; font-size: 1.6rem; color: var(--gold); letter-spacing: 1px; }
     .preview-stage { position: sticky; top: 84px; background: var(--panel); border: 1.5px solid var(--gold); border-radius: 18px; overflow: hidden; }
     .preview-stage img { width: 100%; height: 390px; object-fit: cover; object-position: top center; display: block; }
-    .preview-stage.is-blank img { display: none; }
-    .preview-stage.is-blank .blank-placeholder { display: flex; }
     .preview-caption { padding: 18px; }
     .preview-caption strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.55rem; }
     .preview-caption span { color: var(--gold); font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; }
@@ -514,6 +496,23 @@
       padding-bottom: 22px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 24px;
+    }
+    .carenest-logo-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .carenest-logo-pill img {
+      width: 68px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
     }
     .carenest-creator-badge {
       display: flex;
@@ -704,6 +703,130 @@
     .orbit-card.c3 { bottom: -16px; left: calc(50% - 49px); background: var(--crimson-dark); }
     .orbit-card.c4 { left: -16px; top: calc(50% - 26px); background: #27272f; }
 
+    /* ================= SCHOOL LEADERSHIP ADVOCATORS (SHINTO SIR LEFT • SAIJU THOMAS SIR RIGHT) ================= */
+    .leadership-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .leader-card {
+      background: linear-gradient(165deg, #151722, #0d0f16);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+    .leader-photo-wrap {
+      position: relative;
+      height: 360px;
+      background: #10121a;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .leader-insta-behind {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+      letter-spacing: 1.5px;
+      color: rgba(226, 184, 87, 0.42);
+      background: rgba(8, 8, 12, 0.55);
+      border: 1px solid rgba(226, 184, 87, 0.45);
+      border-radius: 999px;
+      padding: 6px 18px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: 0.25s ease;
+    }
+    .leader-photo-wrap:hover .leader-insta-behind,
+    .leader-insta-behind:hover {
+      color: #ffffff;
+      background: rgba(225, 29, 29, 0.85);
+      border-color: var(--gold);
+      transform: translateX(-50%) scale(1.04);
+      z-index: 3;
+    }
+    .leader-photo-wrap img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      pointer-events: none;
+    }
+    .leader-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .leader-role-pill {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(226, 184, 87, 0.16);
+      border: 1px solid rgba(226, 184, 87, 0.45);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .leader-body h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .leader-insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      background: var(--panel-2);
+      border: 1px solid var(--cobalt-bright);
+      color: #bfdbfe;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+    .leader-insta-btn:hover {
+      background: var(--cobalt);
+      color: #fff;
+    }
+    .leader-quotes {
+      margin-top: 6px;
+      display: grid;
+      gap: 9px;
+    }
+    .leader-quote-item {
+      background: rgba(239, 233, 220, 0.04);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.38;
+      color: var(--cream);
+    }
+
     .annual-countdown-banner {
       background: linear-gradient(135deg, #172554, #090d1a);
       border: 2px solid var(--gold); border-radius: 20px; padding: 26px;
@@ -784,10 +907,11 @@
     footer { border-top: 1px solid var(--line); padding: 24px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.84rem; }
 
     @media (max-width: 960px) {
-      .about-grid, .assignment-layout, .part2-banner, .carenest-grid, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid, .assignment-layout, .part2-banner, .carenest-grid, .leadership-duo, .annual-countdown-banner, .contact-grid { grid-template-columns: 1fr; }
       .preview-stage { position: static; }
     }
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
+      .founders-pair { grid-template-columns: 1fr; }
       .dhms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
@@ -862,13 +986,13 @@
   </header>
 
   <section class="part1-hero" id="part1">
-    <div class="hero-top"><span>PART 1 • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL</span></div>
+    <div class="hero-top"><span>PART 1 • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL • CO-FOUNDER: CHARAN</span></div>
     <div class="hero-center">
       <h1 class="hero-title" id="hero-title">
         <span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span>
       </h1>
       <div class="hero-sub">EXCELLENCE</div>
-      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>8 MINDS</span></div>
+      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>9 MINDS</span></div>
     </div>
     <div class="hero-bottom">
       <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
@@ -880,26 +1004,37 @@
   <div class="quote-band">
     <div class="kicker">School Philosophy</div>
     <blockquote>“Sri Ravichandra represents the most brilliant minds—where discipline sharpens intellect, curiosity builds leaders, and every student’s craft lights the future.”</blockquote>
-    <cite>— Founded &amp; Directed by Nikhil • Nax Brand Innovator</cite>
+    <cite>— Founded by Nikhil • Co-Founded by Charan • Nax Brand Innovators</cite>
   </div>
 
   <section id="team">
-    <div class="eyebrow">Part 1 • Founder &amp; Team Roles</div>
-    <h2 class="section-title" data-letters="ABOUT NIKHIL &amp; THE CREATORS"></h2>
+    <div class="eyebrow">Part 1 • Founder, Co-Founder &amp; Team Roles</div>
+    <h2 class="section-title" data-letters="ABOUT NIKHIL, CHARAN &amp; THE CREATORS"></h2>
     <div class="about-grid">
-      <div class="founder-card photo-shake">
-        <img src="1797161015549~2.jpg" alt="Nikhil — Founder">
-        <div class="founder-meta">
-          <div><strong>NIKHIL</strong><div style="color:var(--gold);font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;">Founder • UI/UX &amp; Brand</div></div>
-          <span class="student-chip">#01</span>
+      <!-- NIKHIL (FOUNDER) & CHARAN (CO-FOUNDER) SIDE BY SIDE -->
+      <div class="founders-pair">
+        <div class="founder-card photo-shake">
+          <img src="1797161015549~2.jpg" alt="Nikhil — Founder">
+          <div class="founder-meta">
+            <div><strong>NIKHIL</strong><div style="color:var(--gold);font-size:0.74rem;letter-spacing:1.4px;text-transform:uppercase;">Founder • UI/UX &amp; Brand</div></div>
+            <span class="student-chip">#01</span>
+          </div>
+        </div>
+        <div class="founder-card cofounder photo-shake">
+          <img src="Screenshot_20261229_230743.jpg" alt="Charan — Co-Founder">
+          <div class="founder-meta">
+            <div><strong>CHARAN</strong><div style="color:var(--cobalt-bright);font-size:0.74rem;letter-spacing:1.4px;text-transform:uppercase;">Co-Founder • Strategy &amp; Ops</div></div>
+            <span class="student-chip">#02</span>
+          </div>
         </div>
       </div>
+
       <div class="about-copy">
         <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
-        <p>Every student owns one dedicated craft so the team ships as one unified studio.</p>
+        <p>Founded by Nikhil with Co-Founder Charan beside him—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
         <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
         <div class="stats-row">
-          <div class="stat-box"><strong>8</strong><span>Team &amp; Leadership</span></div>
+          <div class="stat-box"><strong>9</strong><span>Team &amp; Leadership</span></div>
           <div class="stat-box"><strong>3</strong><span>Combined Parts</span></div>
           <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
         </div>
@@ -909,21 +1044,18 @@
     <div class="assignment-layout">
       <div class="role-rows">
         <div class="role-row active" data-img="1797161015549~2.jpg" data-name="Nikhil" data-role="Founder • UI/UX Design & Brand Identity"><div class="role-num">01</div><div><h3>UI/UX Design &amp; Brand Direction</h3><p>Visual hierarchy, layout systems, and brand storytelling.</p></div><span class="student-chip">Nikhil</span></div>
-        <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Creative Front-End Development"><div class="role-num">02</div><div><h3>Creative Development</h3><p>Responsive structure, semantic code, and interactive pages.</p></div><span class="student-chip">Joshua</span></div>
-        <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">03</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
-        <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">04</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
-        <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">05</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
-        <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">06</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
-        <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Shinto Emannuel" data-role="Correspondent • Sri Ravichandra School"><div class="role-num">07</div><div><h3>Correspondent</h3><p>School leadership, guidance, and institutional vision.</p></div><span class="student-chip">Shinto Emannuel</span></div>
-        <div class="role-row blank-slot" data-blank="true" data-img="" data-name="Thomas Sir" data-role="Director • Blank Slot"><div class="role-num">08</div><div><h3>Director</h3><p></p></div><span class="student-chip">Thomas Sir</span></div>
+        <div class="role-row" data-img="Screenshot_20261229_230743.jpg" data-name="Charan" data-role="Co-Founder • Strategy & Team Operations"><div class="role-num">02</div><div><h3>Co-Founder &amp; Strategy</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
+        <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Creative Front-End Development"><div class="role-num">03</div><div><h3>Creative Development</h3><p>Responsive structure, semantic code, and interactive pages.</p></div><span class="student-chip">Joshua</span></div>
+        <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
+        <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
+        <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
+        <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">07</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
+        <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Correspondent & Advocate • Sri Ravichandra School"><div class="role-num">08</div><div><h3>Correspondent • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Shinto Sir</span></div>
+        <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra School"><div class="role-num">09</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Saiju Thomas Sir</span></div>
       </div>
 
       <aside class="preview-stage photo-shake" id="preview-stage">
         <img id="preview-img" src="1797161015549~2.jpg" alt="Selected Team Member Preview">
-        <div class="blank-placeholder" id="blank-placeholder">
-          <strong>THOMAS SIR</strong>
-          <span>Director • Blank Slot Ready</span>
-        </div>
         <div class="preview-caption">
           <strong id="preview-name">Nikhil</strong>
           <span id="preview-role">Founder • UI/UX Design &amp; Brand Identity</span>
@@ -970,11 +1102,22 @@
             Upload photos or videos with a description below, verify with Name, Valid Phone Number &amp; OTP to notify everyone on the web, and interact with likes, comments, shares, or delete.
           </p>
         </div>
-        <div class="carenest-creator-badge">
-          <img src="1797161015549~2.jpg" alt="Nikhil — CareNest">
-          <div>
-            <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;">Nikhil</strong>
-            <span style="font-size:0.74rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">CareNest Initiator</span>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <div class="carenest-logo-pill">
+            <img src="Screenshot_20261229_231138.jpg" alt="CareNest — Together We Care">
+            <div>
+              <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;color:var(--ink);">CARENEST</strong>
+              <span style="font-size:0.72rem;color:#2563eb;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Together We Care...</span>
+            </div>
+          </div>
+
+          <div class="carenest-creator-badge">
+            <img src="1797161015549~2.jpg" alt="Nikhil — CareNest">
+            <div>
+              <strong style="display:block;font-family:'Anton',sans-serif;font-size:1.1rem;">Nikhil</strong>
+              <span style="font-size:0.74rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">CareNest Initiator</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1039,8 +1182,49 @@
     </div>
 
     <div id="events">
-      <div class="eyebrow">School Events • Highlights &amp; Archive</div>
-      <h2 class="section-title" data-letters="ANNUAL DAY &amp; ARCHIVE"></h2>
+      <div class="eyebrow">School Leadership &amp; Events • Highlights &amp; Archive</div>
+      <h2 class="section-title" data-letters="LEADERSHIP &amp; ANNUAL DAY"></h2>
+
+      <!-- LEFT SIDE: ADV. SHINTO EMMANUEL (CORRESPONDENT) | RIGHT SIDE: ADV. SAIJU THOMAS (DIRECTOR) -->
+      <div class="leadership-duo">
+        <!-- LEFT SIDE: SHINTO SIR -->
+        <article class="leader-card">
+          <div class="leader-photo-wrap">
+            <a class="leader-insta-behind" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Shinto Emmanuel Instagram">@adv_shinto_emmanuel</a>
+            <img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel — Correspondent & Advocate">
+          </div>
+          <div class="leader-body">
+            <span class="leader-role-pill">Correspondent • Advocate • Sri Ravichandra School</span>
+            <h3>Adv. Shinto Emmanuel</h3>
+            <a class="leader-insta-btn" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer">Instagram: @adv_shinto_emmanuel ↗</a>
+            <div class="leader-quotes">
+              <div class="leader-quote-item">“True education stands on justice, discipline, and character—when a school nurtures both sharp minds and principled hearts, every child rises with dignity.”</div>
+              <div class="leader-quote-item">“As an advocate and educator, I believe knowledge is the strongest voice a young person can ever carry into the world.”</div>
+              <div class="leader-quote-item">“Every classroom at Sri Ravichandra is a promise to parents that their children will grow fearless, fair-minded, and future-ready.”</div>
+              <div class="leader-quote-item">“Leadership is not authority over others; it is standing firmly for truth and creating opportunities where every student can shine.”</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT SIDE: SAIJU THOMAS SIR -->
+        <article class="leader-card">
+          <div class="leader-photo-wrap">
+            <a class="leader-insta-behind" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Saiju Thomas Instagram">@saijuthomas9</a>
+            <img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas — Director & Advocate">
+          </div>
+          <div class="leader-body">
+            <span class="leader-role-pill">Director • Advocate • Sri Ravichandra School</span>
+            <h3>Adv. Saiju Thomas</h3>
+            <a class="leader-insta-btn" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer">Instagram: @saijuthomas9 ↗</a>
+            <div class="leader-quotes">
+              <div class="leader-quote-item">“Discipline and compassion walk hand in hand—when students respect truth and work with integrity, excellence becomes a lifelong habit.”</div>
+              <div class="leader-quote-item">“Guided by the spirit of advocacy and service, we shape learners who think clearly, speak courageously, and uplift their community.”</div>
+              <div class="leader-quote-item">“Great schools do more than prepare students for exams; they prepare young citizens to stand tall with wisdom and humility.”</div>
+              <div class="leader-quote-item">“Every Annual Day celebrates the hard work behind closed doors—the curiosity of students, the dedication of teachers, and the trust of families.”</div>
+            </div>
+          </div>
+        </article>
+      </div>
 
       <div class="annual-countdown-banner">
         <div>
@@ -1171,13 +1355,15 @@
       Our creators and leadership standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
     </p>
     <div class="tieup-grid">
-      <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>UI/UX &amp; Founder</span></div></div>
+      <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
+      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_230743.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Co-Founder</span></div></div>
       <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Dev</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
       <div class="tieup-card photo-shake"><img src="file_000000007ea4920885fb4bc5abcba9dc.png" alt="Yogeswar"><div class="meta"><strong>Yogeswar</strong><span>Copy</span></div></div>
-      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Shinto Emannuel"><div class="meta"><strong>Shinto Emannuel</strong><span>Correspondent</span></div></div>
+      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"><div class="meta"><strong>Adv. Shinto Emmanuel</strong><span>Correspondent</span></div></div>
+      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas"><div class="meta"><strong>Adv. Saiju Thomas</strong><span>Director</span></div></div>
     </div>
   </section>
 
@@ -1193,6 +1379,8 @@
         <h3>DIRECT CONTACTS</h3>
         <div class="contact-cards">
           <a class="contact-link" href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer"><small>School Instagram</small>@ravichandra_school_galiveedu</a>
+          <a class="contact-link" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer"><small>Correspondent &amp; Advocate Instagram</small>@adv_shinto_emmanuel</a>
+          <a class="contact-link" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer"><small>Director &amp; Advocate Instagram</small>@saijuthomas9</a>
           <a class="contact-link" href="https://www.instagram.com/mr_nikku_vr_46/" target="_blank" rel="noopener noreferrer"><small>Nikhil • Founder Instagram</small>@mr_nikku_vr_46</a>
           <a class="contact-link" href="https://wa.me/916300121247" target="_blank" rel="noopener noreferrer"><small>Nikhil • WhatsApp</small>+91 63001 21247</a>
         </div>
@@ -1212,7 +1400,7 @@
 
   <footer>
     <span>© 2026 Ravichandra Excellence × Nax Studio • Galiveedu</span>
-    <span>Founder: Nikhil • @mr_nikku_vr_46 • 6300121247</span>
+    <span>Founder: Nikhil • Co-Founder: Charan • @mr_nikku_vr_46 • 6300121247</span>
   </footer>
 
   <script>
@@ -1340,8 +1528,7 @@
       if (e.target === journeyModal) journeyModal.classList.remove('open');
     });
 
-    // TEAM PREVIEW (INCLUDING SHINTO EMANNUEL & BLANK SLOT FOR THOMAS SIR)
-    const previewStage = document.getElementById('preview-stage');
+    // TEAM PREVIEW
     const previewImg = document.getElementById('preview-img');
     const previewName = document.getElementById('preview-name');
     const previewRole = document.getElementById('preview-role');
@@ -1351,21 +1538,14 @@
         row.classList.add('active');
         previewName.textContent = row.dataset.name;
         previewRole.textContent = row.dataset.role;
-        if (row.dataset.blank === 'true' || !row.dataset.img) {
-          previewStage.classList.add('is-blank');
-          previewImg.removeAttribute('src');
-          previewImg.alt = '';
-        } else {
-          previewStage.classList.remove('is-blank');
-          previewImg.alt = row.dataset.name;
-          previewImg.src = row.dataset.img;
-        }
+        previewImg.alt = row.dataset.name;
+        previewImg.src = row.dataset.img;
       };
       row.addEventListener('mouseenter', pick);
       row.addEventListener('click', pick);
     });
 
-    // CARENEST INTERACTIVE SYSTEM (OTP, NOTIFY ALL, UPLOAD PHOTO/VIDEO, DESC, LIKE, COMMENT, SHARE, DELETE)
+    // CARENEST INTERACTIVE SYSTEM
     let pendingDraft = null;
     let generatedOtp = '';
 
@@ -1375,14 +1555,14 @@
         author: 'Nikhil',
         phoneMasked: '******1247',
         mediaType: 'image',
-        mediaUrl: '1797161015549~2.jpg',
-        description: 'Example CareNest post: If a close friend meets with an accident and urgently needs financial support for treatment, post their photo or video here with clear details so everyone can help and leave encouraging comments.',
+        mediaUrl: 'Screenshot_20261229_231138.jpg',
+        description: 'CareNest — Together We Care: If a close friend meets with an accident and urgently needs financial support for treatment, post their photo or video here with clear details so everyone can help and leave encouraging comments.',
         likes: 12,
         likedByMe: false,
         shares: 4,
         comments: [
-          { name: 'Joshua', text: 'Shared this with the squad—let us know how we can chip in.' },
-          { name: 'Yogeswar', text: 'Staying ready to help right away.' }
+          { name: 'Charan', text: 'Standing together—everyone can verify and support right away.' },
+          { name: 'Joshua', text: 'Shared this with the squad—let us know how we can chip in.' }
         ]
       }
     ];
@@ -1411,7 +1591,7 @@
         const mediaHtml = post.mediaUrl
           ? (post.mediaType === 'video'
               ? `<div class="care-post-media"><video src="${post.mediaUrl}" controls playsinline></video></div>`
-              : `<div class="care-post-media"><img src="${post.mediaUrl}" alt="CareNest upload by ${post.author}"></div>`)
+              : `<div class="care-post-media"><img src="${post.mediaUrl}" alt="CareNest upload by ${escapeHtml(post.author)}"></div>`)
           : '';
 
         const commentsHtml = post.comments
