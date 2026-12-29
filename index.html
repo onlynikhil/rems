@@ -267,11 +267,35 @@
       display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; cursor: pointer; transition: 0.25s ease;
     }
     .role-row:hover, .role-row.active { border-color: var(--gold); background: var(--panel-2); transform: translateX(8px); }
+    .role-row.blank-slot { border-style: dashed; border-color: rgba(226, 184, 87, 0.45); background: rgba(17, 17, 21, 0.55); }
     .role-num { font-family: 'Anton', sans-serif; font-size: 1.45rem; color: var(--gold); }
     .role-row h3 { font-family: 'Anton', sans-serif; font-size: 1.35rem; }
     .role-row p { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+    .blank-placeholder {
+      width: 100%;
+      height: 390px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 233, 220, 0.03),
+        rgba(239, 233, 220, 0.03) 12px,
+        rgba(226, 184, 87, 0.06) 12px,
+        rgba(226, 184, 87, 0.06) 24px
+      );
+      color: var(--muted);
+      border-bottom: 1px dashed rgba(226, 184, 87, 0.4);
+    }
+    .blank-placeholder strong { font-family: 'Anton', sans-serif; font-size: 1.6rem; color: var(--gold); letter-spacing: 1px; }
     .preview-stage { position: sticky; top: 84px; background: var(--panel); border: 1.5px solid var(--gold); border-radius: 18px; overflow: hidden; }
     .preview-stage img { width: 100%; height: 390px; object-fit: cover; object-position: top center; display: block; }
+    .preview-stage.is-blank img { display: none; }
+    .preview-stage.is-blank .blank-placeholder { display: flex; }
     .preview-caption { padding: 18px; }
     .preview-caption strong { display: block; font-family: 'Anton', sans-serif; font-size: 1.55rem; }
     .preview-caption span { color: var(--gold); font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; }
@@ -447,7 +471,7 @@
         <span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span>
       </h1>
       <div class="hero-sub">EXCELLENCE</div>
-      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>6 MINDS</span></div>
+      <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>8 MINDS</span></div>
     </div>
     <div class="hero-bottom">
       <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
@@ -477,7 +501,7 @@
         <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
         <p>Every student owns one dedicated craft so the team ships as one unified studio.</p>
         <div class="stats-row">
-          <div class="stat-box"><strong>6</strong><span>Assigned Roles</span></div>
+          <div class="stat-box"><strong>8</strong><span>Team &amp; Leadership</span></div>
           <div class="stat-box"><strong>3</strong><span>Combined Parts</span></div>
           <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
         </div>
@@ -492,10 +516,16 @@
         <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">04</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
         <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">05</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
         <div class="role-row" data-img="file_000000007ea4920885fb4bc5abcba9dc.png" data-name="Yogeswar" data-role="Editorial Copy & Research"><div class="role-num">06</div><div><h3>Copywriting &amp; Research</h3><p>Quotes, narratives, event notes, and clarity.</p></div><span class="student-chip">Yogeswar</span></div>
+        <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Shinto Emannuel" data-role="Correspondent • Sri Ravichandra School"><div class="role-num">07</div><div><h3>Correspondent</h3><p>School leadership, guidance, and institutional vision.</p></div><span class="student-chip">Shinto Emannuel</span></div>
+        <div class="role-row blank-slot" data-blank="true" data-img="" data-name="Thomas Sir" data-role="Director • Photo &amp; Details Slot"><div class="role-num">08</div><div><h3>Director</h3><p></p></div><span class="student-chip">Thomas Sir</span></div>
       </div>
 
       <aside class="preview-stage photo-shake" id="preview-stage">
         <img id="preview-img" src="1797161015549~2.jpg" alt="Selected Team Member Preview">
+        <div class="blank-placeholder" id="blank-placeholder">
+          <strong>THOMAS SIR</strong>
+          <span>Director • Blank Slot Ready</span>
+        </div>
         <div class="preview-caption">
           <strong id="preview-name">Nikhil</strong>
           <span id="preview-role">Founder • UI/UX Design &amp; Brand Identity</span>
@@ -553,7 +583,7 @@
     </div>
 
     <div id="events">
-      <div class="eyebrow">School Events • Upcoming Side</div>
+      <div class="eyebrow">School Events • Highlights &amp; Archive</div>
       <h2 class="section-title" data-letters="ANNUAL DAY &amp; ARCHIVE"></h2>
 
       <div class="annual-countdown-banner">
@@ -571,6 +601,30 @@
       </div>
 
       <div class="work-grid">
+        <article class="work-card" data-key="Aurora 2026 — Annual Day Program">
+          <img src="Screenshot_20261229_221106.jpg" alt="Aurora 2026 Annual Day Program">
+          <div class="work-card-body">
+            <span class="pill-up">★ Annual Day • 30 Dec 2026</span>
+            <h3>Aurora 2026 — Annual Day Program</h3>
+            <p>“An eye of symphony and talent—celebrating stage artistry, music, and student excellence.”</p>
+          </div>
+        </article>
+        <article class="work-card" data-key="World Ozone Day">
+          <img src="Screenshot_20261229_221205.jpg" alt="World Ozone Day">
+          <div class="work-card-body">
+            <span class="pill-done">✓ 16 September</span>
+            <h3>World Ozone Day</h3>
+            <p>“Save Ozone Layer, Save Life — a healthier ozone layer means a safer planet.”</p>
+          </div>
+        </article>
+        <article class="work-card" data-key="Parent-Teacher Meeting">
+          <img src="Screenshot_20261229_221328.jpg" alt="Parent-Teacher Meeting">
+          <div class="work-card-body">
+            <span class="pill-done">✓ 28/11/2026</span>
+            <h3>Parent-Teacher Meeting</h3>
+            <p>“Together for a brighter future — discussing progress, sharing concerns, and planning learning.”</p>
+          </div>
+        </article>
         <article class="work-card" data-key="Annual Day Program">
           <img src="1798206111273.png" alt="Annual Day Program">
           <div class="work-card-body">
@@ -658,7 +712,7 @@
     <div class="eyebrow">Official Tie-Up • Future Alliance</div>
     <h2 class="section-title" data-letters="NAX STUDIO × SRI RAVICHANDRA SCHOOL"></h2>
     <p style="color:var(--muted);max-width:760px;line-height:1.65;">
-      Our creators standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
+      Our creators and leadership standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.
     </p>
     <div class="tieup-grid">
       <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>UI/UX &amp; Founder</span></div></div>
@@ -667,6 +721,7 @@
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
       <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
       <div class="tieup-card photo-shake"><img src="file_000000007ea4920885fb4bc5abcba9dc.png" alt="Yogeswar"><div class="meta"><strong>Yogeswar</strong><span>Copy</span></div></div>
+      <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Shinto Emannuel"><div class="meta"><strong>Shinto Emannuel</strong><span>Correspondent</span></div></div>
     </div>
   </section>
 
@@ -758,6 +813,7 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
+    const previewStage = document.getElementById('preview-stage');
     const previewImg = document.getElementById('preview-img');
     const previewName = document.getElementById('preview-name');
     const previewRole = document.getElementById('preview-role');
@@ -765,10 +821,17 @@
       const pick = () => {
         document.querySelectorAll('.role-row').forEach((r) => r.classList.remove('active'));
         row.classList.add('active');
-        previewImg.alt = row.dataset.name;
         previewName.textContent = row.dataset.name;
         previewRole.textContent = row.dataset.role;
-        previewImg.src = row.dataset.img;
+        if (row.dataset.blank === 'true' || !row.dataset.img) {
+          previewStage.classList.add('is-blank');
+          previewImg.removeAttribute('src');
+          previewImg.alt = '';
+        } else {
+          previewStage.classList.remove('is-blank');
+          previewImg.alt = row.dataset.name;
+          previewImg.src = row.dataset.img;
+        }
       };
       row.addEventListener('mouseenter', pick);
       row.addEventListener('click', pick);
@@ -794,6 +857,9 @@
       '01 Origin • One Spark': { owner: 'Part 3 • Matrix Pillar 01', desc: 'Every project begins with a focused prompt and clear student role.', items: ['Idea framing', 'Rapid prototyping'] },
       '02 Journeys • UX Flows': { owner: 'Part 3 • Matrix Pillar 02', desc: 'Connecting events, countdowns, and team showcases seamlessly.', items: ['Zero dead ends', 'Mobile-first tap flow'] },
       '03 Scale • Design Systems': { owner: 'Part 3 • Matrix Pillar 03', desc: 'Building a lasting digital identity for Sri Ravichandra School.', items: ['Reusable components', 'Future-ready tie-up'] },
+      'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 celebration'] },
+      'World Ozone Day': { owner: 'School Event • 16 September', desc: 'Save Ozone Layer, Save Life — protecting harmful UV rays and supporting life on Earth.', items: ['Cleaner air & greener Earth', 'Student awareness'] },
+      'Parent-Teacher Meeting': { owner: 'School Event • 28/11/2026', desc: 'Together for a Brighter Future — Parent-Teacher Meeting at Sri Ravichandra School & Jr College.', items: ['Discuss progress', 'Share concerns & plan learning'] },
       'Annual Day Program': { owner: 'Upcoming • 30 Dec 2026', desc: 'Flagship Sri Ravichandra celebration with live D:H:M:S timer.', items: ['Cultural stage', 'Awards & unity'] },
       'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
       'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
