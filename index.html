@@ -50,15 +50,23 @@ nav a{color:var(--muted);text-decoration:none;font-size:.73rem;letter-spacing:2p
 nav a:hover{color:var(--gold);transform:translateY(-1px)}
 
 /* HERO */
-.part1-hero{background:var(--cream);color:var(--ink);min-height:88vh;padding:36px 5% 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.part1-hero{background:var(--cream);color:var(--ink);min-height:92vh;padding:28px 5% 30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden}
 .hero-top,.hero-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.76rem;letter-spacing:2.2px;text-transform:uppercase;font-weight:700}
 .hero-bottom{border-top:1px solid rgba(13,13,15,.22);padding-top:14px}
-.hero-center{text-align:center;margin:16px 0}
-.hero-title{font-family:'Anton',sans-serif;font-size:clamp(3.4rem,13vw,10.8rem);line-height:.85;text-transform:uppercase;cursor:pointer;display:inline-flex;flex-wrap:wrap;justify-content:center}
+.hero-leaders-strip,.hero-founder-strip{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:14px;max-width:780px;margin:0 auto;width:100%}
+.hero-person-card{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:10px 14px;text-decoration:none;color:var(--ink);box-shadow:0 8px 20px rgba(13,13,15,.08);transition:transform .2s,border-color .2s}
+.hero-person-card:hover{transform:translateY(-3px);border-color:var(--cobalt)}
+.hero-person-card img{width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:top center;flex-shrink:0;border:1.5px solid var(--gold)}
+.hero-person-card strong{display:block;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:.4px}
+.hero-person-card span{display:block;font-size:.72rem;color:#2563eb;font-weight:700}
+.hero-school-link{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:14px;padding:12px 16px;font-size:.76rem;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;transition:background .2s}
+.hero-school-link:hover{background:var(--cobalt)}
+.hero-center{text-align:center;margin:8px 0}
+.hero-title{font-family:'Anton',sans-serif;font-size:clamp(3.2rem,12.5vw,10.2rem);line-height:.85;text-transform:uppercase;cursor:pointer;display:inline-flex;flex-wrap:wrap;justify-content:center}
 .hero-title span{display:inline-block;animation:letterDance 3s ease-in-out infinite}
 .hero-title:hover,.hero-title.waving{filter:url(#liquid-wave);transform:scale(1.02)}
 .hero-sub{font-family:'Anton',sans-serif;font-size:clamp(1.5rem,4.5vw,3.2rem);letter-spacing:6px;margin-top:10px;text-transform:uppercase}
-.hero-pills{margin-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.hero-pills{margin-top:14px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;font-weight:700}
 .spin-seal{width:92px;height:92px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:.6rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-align:center;padding:8px;animation:spinSlow 14s linear infinite}
 .quote-band{padding:78px 5%;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(226,184,87,.16),transparent 65%);text-align:center}
 .quote-band .kicker{font-size:.76rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:700}
@@ -136,11 +144,11 @@ section{padding:84px 5%}
 .part2-section{border-top:3px solid var(--crimson);background:#09090c}
 .part2-banner{background:linear-gradient(135deg,var(--crimson),var(--crimson-dark));color:#fff;border-radius:24px;padding:42px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;margin-bottom:28px}
 .part2-banner h2{font-family:'Anton',sans-serif;font-size:clamp(2.8rem,6.8vw,5.2rem);line-height:.92;text-transform:uppercase;margin:10px 0 12px}
-.part2-tiles{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:14px}
-.part2-tile{background:rgba(10,10,12,.78);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px;cursor:pointer;animation:cardDance 4.5s ease-in-out infinite}
-.part2-tile:nth-child(2){animation-delay:.8s}.part2-tile:nth-child(3){animation-delay:1.6s}.part2-tile:nth-child(4){animation-delay:2.4s}
-.part2-tile strong{display:block;font-family:'Anton',sans-serif;font-size:1.25rem}
-.part2-tile span{font-size:.78rem;color:#ffd6d6}
+.part2-tiles{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px}
+.part2-tile{background:rgba(10,10,12,.78);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:15px;cursor:pointer;animation:cardDance 4.5s ease-in-out infinite}
+.part2-tile:nth-child(2){animation-delay:.6s}.part2-tile:nth-child(3){animation-delay:1.2s}.part2-tile:nth-child(4){animation-delay:1.8s}.part2-tile:nth-child(5){animation-delay:2.4s}.part2-tile:nth-child(6){animation-delay:3s}
+.part2-tile strong{display:block;font-family:'Anton',sans-serif;font-size:1.15rem}
+.part2-tile span{font-size:.76rem;color:#ffd6d6}
 
 /* CARENEST */
 .carenest-box{background:linear-gradient(160deg,#121520,#0b0d14);border:2px solid var(--cobalt-bright);border-radius:24px;padding:32px;margin-bottom:38px}
@@ -188,13 +196,14 @@ section{padding:84px 5%}
 .service-card h3{font-family:'Anton',sans-serif;font-size:1.38rem;margin-bottom:6px}
 .service-card p{color:var(--muted);font-size:.88rem}
 .process-stage{background:var(--cream);color:var(--ink);border-radius:24px;padding:44px 24px;margin-bottom:38px;text-align:center;overflow:hidden}
+.process-sub{font-size:.82rem;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#2563eb;margin-top:6px}
 .orbit-wheel{position:relative;width:min(350px,82vw);height:min(350px,82vw);margin:22px auto 6px;display:grid;place-items:center}
-.orbit-center{font-family:'Anton',sans-serif;font-size:2rem;line-height:.95;z-index:2}
+.orbit-center{font-family:'Anton',sans-serif;font-size:1.85rem;line-height:.95;z-index:2}
 .orbit-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(13,13,15,.28);animation:spinSlow 18s linear infinite}
-.orbit-card{position:absolute;width:98px;padding:10px 8px;border-radius:12px;font-family:'Anton',sans-serif;font-size:.9rem;text-transform:uppercase;color:#fff;animation:counterSpin 18s linear infinite;cursor:pointer}
-.orbit-card.c1{top:-16px;left:calc(50% - 49px);background:var(--crimson)}
+.orbit-card{position:absolute;width:104px;padding:10px 8px;border-radius:12px;font-family:'Anton',sans-serif;font-size:.88rem;text-transform:uppercase;color:#fff;animation:counterSpin 18s linear infinite;cursor:pointer}
+.orbit-card.c1{top:-16px;left:calc(50% - 52px);background:var(--crimson)}
 .orbit-card.c2{right:-16px;top:calc(50% - 26px);background:var(--ink)}
-.orbit-card.c3{bottom:-16px;left:calc(50% - 49px);background:var(--crimson-dark)}
+.orbit-card.c3{bottom:-16px;left:calc(50% - 52px);background:var(--cobalt)}
 .orbit-card.c4{left:-16px;top:calc(50% - 26px);background:#27272f}
 
 /* LEADERSHIP & EVENTS */
@@ -231,7 +240,7 @@ section{padding:84px 5%}
 .work-card-body p{color:var(--muted);font-size:.88rem}
 .view-more-wrap{margin-top:26px;text-align:center}
 
-/* VISION (SECTION 1ST PHOTO — CARENEST HUB & IMPACT) */
+/* VISION */
 .part3-section{border-top:3px solid var(--cobalt);background:#070a12}
 .part3-stage{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid rgba(37,99,235,.55);background:#05070d;padding:48px 34px}
 #dot-matrix-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none}
@@ -249,22 +258,28 @@ section{padding:84px 5%}
 .pillar-card small{display:block;color:var(--cobalt-bright);font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
 .pillar-card h3{font-family:'Anton',sans-serif;font-size:1.45rem;margin-bottom:6px}
 .pillar-card p{color:var(--muted);font-size:.86rem;line-height:1.5}
-.carenest-vision-detail{margin-top:22px;background:rgba(11,16,30,.94);border:1.5px solid var(--cobalt-bright);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
-.carenest-vision-detail h4{font-family:'Anton',sans-serif;font-size:1.65rem;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
-.carenest-vision-detail p{color:var(--cream);font-size:.92rem;line-height:1.6}
-.carenest-vision-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.carenest-vision-tags span{background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.45);color:#bfdbfe;font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px}
 .future-section{padding:84px 5%;border-top:1px solid var(--line);text-align:center}
 .future-box{max-width:980px;margin:0 auto;background:radial-gradient(circle at 50% 35%,rgba(37,99,235,.18),var(--panel) 72%);border:2px dashed rgba(239,233,220,.3);border-radius:26px;padding:54px 24px;cursor:pointer}
 .big-q{font-family:'Anton',sans-serif;font-size:clamp(8.5rem,26vw,18rem);line-height:.85;color:var(--gold);display:inline-block;animation:qDance 3.2s ease-in-out infinite}
+
+/* TIE-UP & BIGGER LEADERSHIP CARDS */
 .tieup-section{border-top:2px solid var(--gold);background:#0a0c12}
-.tieup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin-top:22px}
+.tieup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:22px}
 .tieup-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;transition:.25s ease}
 .tieup-card:hover{transform:translateY(-6px);border-color:var(--cobalt)}
 .tieup-card img{width:100%;height:220px;object-fit:cover;object-position:top center;display:block}
 .tieup-card .meta{padding:12px 10px}
 .tieup-card strong{display:block;font-family:'Anton',sans-serif;font-size:1.15rem}
 .tieup-card span{font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.tieup-leaders-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:22px}
+.tieup-card.leader-big{border:1.5px solid var(--gold);background:linear-gradient(165deg,#161926,#0d0f16)}
+.tieup-card.leader-big .leader-stage{position:relative;height:360px;overflow:hidden;background:#090b12}
+.tieup-card.leader-big .leader-stage img{height:100%;transition:transform .35s ease}
+.tieup-card.leader-big .leader-contact-drawer{position:relative;z-index:2;background:#07080d;border-top:1px solid rgba(226,184,87,.45);padding:14px;display:grid;gap:8px;text-align:left}
+.tieup-card.leader-big .leader-contact-drawer a{color:#93c5fd;text-decoration:none;font-size:.82rem;font-weight:700}
+.tieup-card.leader-big .leader-contact-drawer a:hover{color:var(--gold)}
+.tieup-card.leader-big .leader-contact-drawer small{color:var(--gold);font-size:.7rem;letter-spacing:1.4px;text-transform:uppercase;font-weight:800}
+
 .marquee-ribbon{background:var(--crimson);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap}
 .marquee-track{display:inline-block;font-family:'Anton',sans-serif;font-size:1.7rem;letter-spacing:3px;animation:marqueeSlide 16s linear infinite}
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px}
@@ -279,7 +294,7 @@ section{padding:84px 5%}
 .btn-cream{padding:13px 24px;border-radius:999px;border:none;background:var(--cream);color:var(--ink);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;width:fit-content}
 .feedback-ok{display:none;color:#6ee7b7;font-size:.9rem;font-weight:600}
 footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.84rem}
-@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.annual-countdown-banner,.carenest-vision-detail,.contact-grid{grid-template-columns:1fr}.preview-stage{position:static}}
+@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.annual-countdown-banner,.contact-grid,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
 @media (max-width:560px){.dhms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-sheet{padding:18px}}
 </style>
 </head>
@@ -347,11 +362,39 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 
 <section class="part1-hero" id="origin">
   <div class="hero-top"><span>THE ORIGIN • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL • CO-FOUNDER: JOSHUA</span></div>
+
+  <div class="hero-leaders-strip">
+    <a class="hero-person-card" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer">
+      <img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel">
+      <div><strong>Adv. Shinto Emmanuel</strong><span>Correspondent • @adv_shinto_emmanuel ↗</span></div>
+    </a>
+    <a class="hero-person-card" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer">
+      <img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas">
+      <div><strong>Adv. Saiju Thomas</strong><span>Director • @saijuthomas9 ↗</span></div>
+    </a>
+  </div>
+
   <div class="hero-center">
     <h1 class="hero-title" id="hero-title"><span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span></h1>
     <div class="hero-sub">EXCELLENCE</div>
     <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>8 MINDS</span></div>
   </div>
+
+  <div class="hero-founder-strip">
+    <a class="hero-person-card" href="https://www.instagram.com/mr_nikku_vr_46/" target="_blank" rel="noopener noreferrer">
+      <img src="1797161015549~2.jpg" alt="Nikhil">
+      <div><strong>Nikhil (Founder)</strong><span>Instagram • @mr_nikku_vr_46 ↗</span></div>
+    </a>
+    <a class="hero-person-card" href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer">
+      <img src="1798205747858.png" alt="Sri Ravichandra School">
+      <div><strong>Sri Ravichandra School</strong><span>Insta • @ravichandra_school_galiveedu ↗</span></div>
+    </a>
+    <a class="hero-school-link" href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer">
+      <span>School Contact: Galiveedu, AP • WA +91 63001 21247</span>
+      <span>Open School Instagram ↗</span>
+    </a>
+  </div>
+
   <div class="hero-bottom">
     <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
     <div class="spin-seal">NAX STUDIO • 2026 •</div>
@@ -415,9 +458,11 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <div>
       <span style="font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;">FIGMA × AI DESIGN SYSTEM</span>
       <h2>SELECTED PROJECTS (06)</h2>
-      <p style="color:#ffe4e4;line-height:1.6;">Tap any tile, service, orbiting step, or event card to inspect related thoughts and ideas.</p>
+      <p style="color:#ffe4e4;line-height:1.6;">Includes About Me &amp; CareNest alongside our core system tiles. Tap any tile to inspect.</p>
     </div>
     <div class="part2-tiles">
+      <div class="part2-tile" data-key="About Me"><strong>About Me</strong><span>Nikhil story</span></div>
+      <div class="part2-tile" data-key="CareNest"><strong>CareNest</strong><span>Real help hub</span></div>
       <div class="part2-tile" data-key="UI Research"><strong>UI Research</strong><span>Flows &amp; audits</span></div>
       <div class="part2-tile" data-key="Design Systems"><strong>Design Systems</strong><span>Tokens &amp; cards</span></div>
       <div class="part2-tile" data-key="Prototyping"><strong>Prototyping</strong><span>Transitions</span></div>
@@ -498,14 +543,15 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   </div>
 
   <div class="process-stage">
-    <div class="eyebrow" style="color:var(--crimson);">Designer &amp; Problem Solver</div>
+    <div class="eyebrow" style="color:var(--crimson);">School Academics &amp; CareNest</div>
+    <div class="process-sub">Academic Excellence × Verified Community Support</div>
     <div class="orbit-wheel">
-      <div class="orbit-center">MY<br>PROCESS</div>
+      <div class="orbit-center">SCHL &amp;<br>CARENEST</div>
       <div class="orbit-ring">
-        <div class="orbit-card c1" data-key="01 Discover">01 Discover</div>
-        <div class="orbit-card c2" data-key="02 Wireframe">02 Wireframe</div>
-        <div class="orbit-card c3" data-key="03 Systemize">03 Systemize</div>
-        <div class="orbit-card c4" data-key="04 Launch">04 Launch</div>
+        <div class="orbit-card c1" data-key="01 Academics">01 Academics</div>
+        <div class="orbit-card c2" data-key="02 CareNest">02 CareNest</div>
+        <div class="orbit-card c3" data-key="03 Mentorship">03 Mentorship</div>
+        <div class="orbit-card c4" data-key="04 Action">04 Action</div>
       </div>
     </div>
   </div>
@@ -517,7 +563,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       <h3 class="school-name">✦ Sri Ravichandra CBSE School ✦</h3>
       <article class="leader-card">
         <div class="leader-photo-wrap">
-          <a class="leader-insta-behind" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Shinto Emmanuel Instagram">@adv_shinto_emmanuel</a>
+          <a class="leader-insta-behind" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer">@adv_shinto_emmanuel</a>
           <img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel — Correspondent & Advocate">
         </div>
         <div class="leader-body">
@@ -527,14 +573,12 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
           <div class="leader-quotes">
             <div class="leader-quote-item">“True education stands on justice, discipline, and character—when a school nurtures both sharp minds and principled hearts, every child rises with dignity.”</div>
             <div class="leader-quote-item">“As an advocate and educator, I believe knowledge is the strongest voice a young person can ever carry into the world.”</div>
-            <div class="leader-quote-item">“Every classroom at Sri Ravichandra is a promise to parents that their children will grow fearless, fair-minded, and future-ready.”</div>
-            <div class="leader-quote-item">“Leadership is not authority over others; it is standing firmly for truth and creating opportunities where every student can shine.”</div>
           </div>
         </div>
       </article>
       <article class="leader-card">
         <div class="leader-photo-wrap">
-          <a class="leader-insta-behind" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer" aria-label="Open Adv Saiju Thomas Instagram">@saijuthomas9</a>
+          <a class="leader-insta-behind" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer">@saijuthomas9</a>
           <img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas — Director & Advocate">
         </div>
         <div class="leader-body">
@@ -544,8 +588,6 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
           <div class="leader-quotes">
             <div class="leader-quote-item">“Discipline and compassion walk hand in hand—when students respect truth and work with integrity, excellence becomes a lifelong habit.”</div>
             <div class="leader-quote-item">“Guided by the spirit of advocacy and service, we shape learners who think clearly, speak courageously, and uplift their community.”</div>
-            <div class="leader-quote-item">“Great schools do more than prepare students for exams; they prepare young citizens to stand tall with wisdom and humility.”</div>
-            <div class="leader-quote-item">“Every Annual Day celebrates the hard work behind closed doors—the curiosity of students, the dedication of teachers, and the trust of families.”</div>
           </div>
         </div>
       </article>
@@ -589,7 +631,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
         <div class="eyebrow" style="color:#60a5fa;margin-bottom:0;">CareNest • Together We Care • Community Help Platform</div>
       </div>
       <h2 class="section-title" data-letters="CARENEST — TOGETHER WE CARE" style="margin-bottom:8px;"></h2>
-      <p style="color:var(--muted);max-width:740px;line-height:1.6;">CareNest is our student-built real-time help &amp; crisis-response network—connecting people in urgent need with verified community support. Tap any pillar or card below to explore how CareNest works.</p>
+      <p style="color:var(--muted);max-width:740px;line-height:1.6;">CareNest is our student-built real-time help &amp; crisis-response network—connecting people in urgent need with verified community support.</p>
       <div class="word-dance-row">
         <button type="button" class="dance-word active" data-key="Urgent Help">Urgent Help</button>
         <button type="button" class="dance-word" data-key="OTP Verified">OTP Verified</button>
@@ -598,23 +640,8 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       </div>
       <div class="matrix-pillars">
         <div class="pillar-card" data-key="01 CareNest • Rapid Crisis Posts"><small>01 Real Need</small><h3>Rapid Crisis Posts</h3><p>Share photos or videos with clear medical, accident, or emergency details so help reaches friends without delay.</p></div>
-        <div class="pillar-card" data-key="02 CareNest • OTP Trust Shield"><small>02 Authenticity</small><h3>OTP Trust Shield</h3><p>Every post is verified with Name, valid 10-digit phone number, and 4-digit OTP so genuine stories stay protected from spam.</p></div>
-        <div class="pillar-card" data-key="03 CareNest • Web-Wide Rally"><small>03 Collective Action</small><h3>Web-Wide Rally</h3><p>Instant community alerts, likes, one-tap link sharing, and open comments let everyone stand together when it matters most.</p></div>
-      </div>
-      <div class="carenest-vision-detail">
-        <div>
-          <h4>About CareNest • Built For Real People</h4>
-          <p>Initiated by Nikhil with Co-Founder Joshua and the Ravichandra squad, CareNest turns a simple web page into a living lifeline. Whether a classmate faces a sudden medical emergency, a family needs urgent blood or financial aid, or a local cause needs voices, CareNest verifies the story, notifies everyone immediately, and turns empathy into action.</p>
-          <div class="carenest-vision-tags">
-            <span>Photo &amp; Video Proof</span>
-            <span>10-Digit Phone + OTP</span>
-            <span>Broadcast Web Alert</span>
-            <span>Live Likes, Shares &amp; Comments</span>
-          </div>
-        </div>
-        <div style="text-align:center;">
-          <a href="#carenest" class="btn-cobalt" style="display:inline-block;text-decoration:none;padding:14px 24px;">Open CareNest Live Hub ↑</a>
-        </div>
+        <div class="pillar-card" data-key="02 CareNest • OTP Trust Shield"><small>02 Authenticity</small><h3>OTP Trust Shield</h3><p>Every post is verified with Name, valid 10-digit phone number, and 4-digit OTP so genuine stories stay protected.</p></div>
+        <div class="pillar-card" data-key="03 CareNest • Web-Wide Rally"><small>03 Collective Action</small><h3>Web-Wide Rally</h3><p>Instant community alerts, likes, one-tap link sharing, and open comments let everyone stand together.</p></div>
       </div>
     </div>
   </div>
@@ -640,8 +667,26 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
     <h3 class="school-name">✦ Sri Ravichandra CBSE School ✦</h3>
-    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"><div class="meta"><strong>Adv. Shinto Emmanuel</strong><span>Correspondent</span></div></div>
-    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas"><div class="meta"><strong>Adv. Saiju Thomas</strong><span>Director</span></div></div>
+    <div class="tieup-leaders-row">
+      <div class="tieup-card leader-big photo-shake">
+        <div class="leader-stage"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"></div>
+        <div class="leader-contact-drawer">
+          <small>Behind Photo • Correspondent Contact</small>
+          <strong>Adv. Shinto Emmanuel</strong>
+          <a href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer">Instagram: @adv_shinto_emmanuel ↗</a>
+          <a href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer">School Desk: @ravichandra_school_galiveedu • Galiveedu, AP ↗</a>
+        </div>
+      </div>
+      <div class="tieup-card leader-big photo-shake">
+        <div class="leader-stage"><img src="Screenshot_20261229_221448.jpg" alt="Adv. Saiju Thomas"></div>
+        <div class="leader-contact-drawer">
+          <small>Behind Photo • Director Contact</small>
+          <strong>Adv. Saiju Thomas</strong>
+          <a href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer">Instagram: @saijuthomas9 ↗</a>
+          <a href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer">School Desk: @ravichandra_school_galiveedu • Galiveedu, AP ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -680,7 +725,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 </footer>
 
 <script>
-// PRELOADER: exactly 3 seconds to 100%
+// PRELOADER
 const pctEl = document.getElementById('loader-pct');
 const arcEl = document.getElementById('loader-arc');
 const helloEl = document.getElementById('loader-hello');
@@ -1004,6 +1049,8 @@ const viewMoreBtn = document.getElementById('view-more-events-btn');
 
 // DETAILS PANEL
 const details = {
+  'About Me': { owner: 'Nikhil • Founder', desc: 'Childhood sketches to 17 years of creative direction, UI/UX design, and Nax Studio builds.', items: ['@mr_nikku_vr_46', 'Galiveedu, Andhra Pradesh'] },
+  'CareNest': { owner: 'CareNest • Together We Care', desc: 'OTP-verified emergency post feed with photo/video uploads, likes, shares, and named comments.', items: ['10-digit phone + 4-digit OTP', 'Web-wide broadcast banner'] },
   'UI Research': { owner: 'Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
   'Design Systems': { owner: 'Nikhil (Founder)', desc: 'Reusable tokens across cream, crimson, and cobalt modes.', items: ['Display + serif pairing', 'Unified badges'] },
   'Prototyping': { owner: 'Madhu & Joshua', desc: 'Kinetic motion, orbiting rings, and tap-state feedback.', items: ['Smooth scroll', 'Touch-ready cards'] },
@@ -1012,17 +1059,17 @@ const details = {
   '02. UI Design': { owner: 'Nikhil', desc: 'Editorial balance between school pride and studio flex.', items: ['Crest framing', 'High contrast'] },
   '03. Design Systems': { owner: 'Fazil & Nikhil', desc: 'Modular CSS rules for repeatable releases.', items: ['Zero bloat', 'Scalable grids'] },
   '04. Prototyping': { owner: 'Madhu', desc: 'Testing transitions and dance timing.', items: ['Preloader rhythm', 'Interactive drawers'] },
-  '01 Discover': { owner: 'Step 01 • Origin', desc: 'One spark starts every campus & brand idea.', items: ['Goal alignment', 'Reference capture'] },
-  '02 Wireframe': { owner: 'Step 02 • Structure', desc: 'Laying out sections so every role has breathing room.', items: ['Grid skeleton', 'Tap paths'] },
-  '03 Systemize': { owner: 'Step 03 • Scale', desc: 'Turning single screens into repeatable systems.', items: ['Tokens', 'Components'] },
-  '04 Launch': { owner: 'Step 04 • Ship', desc: 'Publishing live with monitoring and feedback.', items: ['GitHub Pages', 'Live countdown'] },
-  'Urgent Help': { owner: 'CareNest • Pillar 01', desc: 'Post medical emergencies, accidents, or urgent family needs in seconds so the whole community sees it immediately.', items: ['Photo or video proof', 'Clear help instructions'] },
-  'OTP Verified': { owner: 'CareNest • Pillar 02', desc: 'Every post requires a valid 10-digit phone number and 4-digit OTP confirmation to keep appeals trustworthy.', items: ['Zero fake posts', 'Verified initiator badge'] },
-  'Instant Alert': { owner: 'CareNest • Pillar 03', desc: 'Once OTP is confirmed, a live web-wide notification alerts visitors right away so support starts fast.', items: ['Real-time web banner', 'One-tap link sharing'] },
-  'Community Care': { owner: 'CareNest • Pillar 04', desc: 'Friends, classmates, and neighbors can like, share, and comment using their own name to coordinate help.', items: ['Open named comments', 'Together We Care spirit'] },
-  '01 CareNest • Rapid Crisis Posts': { owner: 'CareNest • Real Need', desc: 'Built for moments when a friend or neighbor urgently needs treatment funds, blood support, or immediate help.', items: ['Upload photo or video', 'Describe how people can help'] },
-  '02 CareNest • OTP Trust Shield': { owner: 'CareNest • Authenticity', desc: 'Name + 10-digit phone + 4-digit OTP verification ensures every CareNest post is accountable and genuine.', items: ['4-digit OTP check', 'Masked phone badge'] },
-  '03 CareNest • Web-Wide Rally': { owner: 'CareNest • Collective Action', desc: 'Turns passive viewers into an active support circle through instant alerts, shares, and named comments.', items: ['Broadcast notification', 'Community encouragement'] },
+  '01 Academics': { owner: 'Sri Ravichandra CBSE School', desc: 'Structured academics, Olympiads, and mentorship building strong foundations.', items: ['Concept clarity', 'Exam readiness'] },
+  '02 CareNest': { owner: 'CareNest Hub', desc: 'Instant verified help threads when students or families face emergencies.', items: ['OTP-verified appeals', 'Community response'] },
+  '03 Mentorship': { owner: 'Leadership & Faculty', desc: 'Guidance from Adv. Shinto Emmanuel and Adv. Saiju Thomas.', items: ['Character & discipline', 'Future readiness'] },
+  '04 Action': { owner: 'Nax × School Squad', desc: 'Turning awareness into real-world support and digital showcases.', items: ['Live web updates', 'Shared responsibility'] },
+  'Urgent Help': { owner: 'CareNest • Pillar 01', desc: 'Post medical emergencies, accidents, or urgent family needs in seconds.', items: ['Photo or video proof', 'Clear help instructions'] },
+  'OTP Verified': { owner: 'CareNest • Pillar 02', desc: 'Every post requires a valid 10-digit phone number and 4-digit OTP confirmation.', items: ['Zero fake posts', 'Verified initiator badge'] },
+  'Instant Alert': { owner: 'CareNest • Pillar 03', desc: 'Once OTP is confirmed, a live web-wide notification alerts visitors right away.', items: ['Real-time web banner', 'One-tap link sharing'] },
+  'Community Care': { owner: 'CareNest • Pillar 04', desc: 'Friends, classmates, and neighbors can like, share, and comment using their own name.', items: ['Open named comments', 'Together We Care spirit'] },
+  '01 CareNest • Rapid Crisis Posts': { owner: 'CareNest • Real Need', desc: 'Built for moments when a friend or neighbor urgently needs treatment funds or help.', items: ['Upload photo or video', 'Describe how people can help'] },
+  '02 CareNest • OTP Trust Shield': { owner: 'CareNest • Authenticity', desc: 'Name + 10-digit phone + 4-digit OTP verification ensures every CareNest post is genuine.', items: ['4-digit OTP check', 'Masked phone badge'] },
+  '03 CareNest • Web-Wide Rally': { owner: 'CareNest • Collective Action', desc: 'Turns passive viewers into an active support circle through alerts, shares, and comments.', items: ['Broadcast notification', 'Community encouragement'] },
   'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026 • 4:30 PM', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 at 4:30 PM evening'] },
   'World Ozone Day': { owner: 'School Event • 16 September', desc: 'Save Ozone Layer, Save Life — protecting harmful UV rays and supporting life on Earth.', items: ['Cleaner air & greener Earth', 'Student awareness'] },
   'Parent-Teacher Meeting': { owner: 'School Event • 28/11/2026', desc: 'Together for a Brighter Future — Parent-Teacher Meeting at Sri Ravichandra School & Jr College.', items: ['Discuss progress', 'Share concerns & plan learning'] },
