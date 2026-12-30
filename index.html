@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ravichandra Excellence × Nax Studio</title>
+<title>Ravichandra Excellence × CareNest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,6 +84,7 @@ body{
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 @keyframes counterSpin{to{transform:rotate(-360deg)}}
 @keyframes gentleFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes photoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(1.4deg)}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes letterDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-11px) rotate(-4deg)}75%{transform:translateY(5px) rotate(4deg)}}
 @keyframes photoShake{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-2px,1px) rotate(-.8deg)}40%{transform:translate(2px,-1px) rotate(.8deg)}60%{transform:translate(-1.5px,-1px) rotate(-.5deg)}80%{transform:translate(1.5px,1px) rotate(.5deg)}}
@@ -105,6 +106,7 @@ body{
 }
 .photo-shake img{animation:photoShake 2.6s ease-in-out infinite}
 .photo-shake:hover img{animation-duration:.45s}
+.photo-float{animation:photoFloat 4.2s ease-in-out infinite}
 
 /* HEADER */
 header{position:sticky;top:0;z-index:300;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 5%;background:rgba(11,13,24,.94);backdrop-filter:blur(12px);border-bottom:2px solid rgba(255,212,59,.45)}
@@ -208,6 +210,46 @@ section{padding:84px 5%}
 .preview-caption strong{display:block;font-family:'Anton',sans-serif;font-size:1.55rem;color:var(--gold)}
 .preview-caption span{color:var(--cobalt-bright);font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
 #feature-inspector{display:none;margin:24px 0;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:24px;animation:popIn .3s ease forwards}
+
+/* YOGESWAR SPOTLIGHT */
+.yogeswar-spotlight{
+  margin-top:28px;
+  background:linear-gradient(145deg,#192347,#0d1224);
+  border:2px solid var(--gold);
+  border-radius:22px;
+  padding:26px;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:26px;
+  align-items:center;
+  box-shadow:0 18px 46px rgba(56,189,248,.18);
+}
+.yogeswar-float-frame{
+  border-radius:18px;
+  overflow:hidden;
+  border:2.5px solid var(--gold);
+  background:linear-gradient(180deg,#f8fafc,#e2e8f0);
+  box-shadow:0 20px 44px rgba(0,0,0,.45);
+}
+.yogeswar-float-frame img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+}
+.yogeswar-quotes-panel h3{font-family:'Anton',sans-serif;font-size:2rem;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.yogeswar-quotes-grid{display:grid;gap:10px;margin-top:14px}
+.yogeswar-quote{
+  background:rgba(255,255,255,.06);
+  border-left:4px solid var(--cobalt-bright);
+  border-radius:12px;
+  padding:12px 15px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:1.22rem;
+  line-height:1.4;
+}
 
 /* SHOWCASE */
 .part2-section{border-top:3px solid var(--crimson)}
@@ -434,7 +476,7 @@ section{padding:84px 5%}
 .btn-cream{padding:13px 24px;border-radius:999px;border:none;background:linear-gradient(90deg,var(--gold),#ff922b);color:var(--ink);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;width:fit-content}
 .feedback-ok{display:none;color:#6ee7b7;font-size:.9rem;font-weight:600}
 footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.84rem}
-@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.leader-card.principal-card,.annual-countdown-banner,.contact-grid,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
+@media (max-width:960px){.about-grid,.assignment-layout,.yogeswar-spotlight,.part2-banner,.carenest-grid,.leadership-duo,.leader-card.principal-card,.annual-countdown-banner,.contact-grid,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
 @media (max-width:560px){.dhms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-sheet{padding:18px}}
 </style>
 </head>
@@ -450,7 +492,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 
 <div id="opening-banner" role="region" aria-label="Opening Celebration Banner">
   <div>
-    <strong>🎉 Ravichandra Excellence × Aurora 2026 Celebration!</strong>
+    <strong>🎉 Ravichandra Excellence × CareNest Celebration!</strong>
     <span>Birthday sprays, golden flames &amp; live countdown to Annual Day (30 Dec 2026 • 4:30 PM).</span>
   </div>
   <button type="button" class="banner-close" id="close-opening-banner">✕ Hide</button>
@@ -547,7 +589,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   <div class="hero-center">
     <h1 class="hero-title" id="hero-title"><span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span></h1>
     <div class="hero-sub">EXCELLENCE</div>
-    <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>9 MINDS</span></div>
+    <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>10 MINDS</span></div>
   </div>
 
   <div class="hero-founder-strip">
@@ -567,7 +609,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 
   <div class="hero-bottom">
     <span>SRI RAVICHANDRA SQUAD • GALIVEEDU</span>
-    <div class="spin-seal">NAX STUDIO • 2026 •</div>
+    <div class="spin-seal">CARENEST • 2026 •</div>
     <span>@mr_nikku_vr_46 • WA 6300121247</span>
   </div>
 </section>
@@ -591,10 +633,10 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     </div>
     <div class="about-copy">
       <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
-      <p>Founded by Nikhil with Co-Founder Joshua—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
+      <p>Founded by Nikhil with Co-Founder Joshua—every team member, employee, and school leader owns one dedicated craft so CareNest ships as one unified collective.</p>
       <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
       <div class="stats-row">
-        <div class="stat-box"><strong>9</strong><span>Team &amp; Leadership</span></div>
+        <div class="stat-box"><strong>10</strong><span>Team &amp; Leadership</span></div>
         <div class="stat-box"><strong>3</strong><span>Chapters</span></div>
         <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
       </div>
@@ -609,9 +651,10 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
-      <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">07</div><div><h3>Director • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Director</span></div>
-      <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">08</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Director</span></div>
-      <div class="role-row" data-img="Screenshot_20261230_105655.jpg" data-name="Lija Joy" data-role="Principal • Sri Ravichandra CBSE School"><div class="role-num">09</div><div><h3>Principal • Academic Leadership</h3><p>Campus administration, student guidance, and holistic school growth.</p></div><span class="student-chip">Principal</span></div>
+      <div class="role-row" data-img="1000049892.jpg" data-name="YOGESWAR" data-role="CareNest Employee • UI Designer & Experience Specialist"><div class="role-num">07</div><div><h3>UI Designer &amp; Experience Specialist</h3><p>Clean interface craft, empathetic user flows, and CareNest visual polish.</p></div><span class="student-chip">YOGESWAR</span></div>
+      <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">08</div><div><h3>Director • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Director</span></div>
+      <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">09</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Director</span></div>
+      <div class="role-row" data-img="Screenshot_20261230_105655.jpg" data-name="Lija Joy" data-role="Principal • Sri Ravichandra CBSE School"><div class="role-num">10</div><div><h3>Principal • Academic Leadership</h3><p>Campus administration, student guidance, and holistic school growth.</p></div><span class="student-chip">Principal</span></div>
     </div>
     <aside class="preview-stage photo-shake" id="preview-stage">
       <img id="preview-img" src="1797161015549~2.jpg" alt="Selected Team Member Preview">
@@ -621,13 +664,30 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       </div>
     </aside>
   </div>
+
+  <!-- FLOATING YOGESWAR SPOTLIGHT + POSITIVE QUOTES -->
+  <div class="yogeswar-spotlight" id="yogeswar-spotlight">
+    <div class="yogeswar-float-frame photo-float">
+      <img src="1000049892.jpg" alt="YOGESWAR — CareNest UI Designer">
+    </div>
+    <div class="yogeswar-quotes-panel">
+      <span class="leader-role-pill">CareNest Employee • UI Designer</span>
+      <h3>YOGESWAR</h3>
+      <p style="color:var(--muted);font-size:.92rem;margin-top:4px;">Bringing calm precision, sharp composure, and human-first interface design to CareNest.</p>
+      <div class="yogeswar-quotes-grid">
+        <div class="yogeswar-quote">“Great UI design feels effortless—when every screen is clear and kind, people get help without hesitation.”</div>
+        <div class="yogeswar-quote">“Consistency, grace, and quiet focus turn everyday layouts into experiences that inspire trust.”</div>
+        <div class="yogeswar-quote">“At CareNest, every pixel is a promise to stand beside our community with clarity and heart.”</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="part2-section" id="showcase">
   <div class="eyebrow" style="color:var(--gold);">The Showcase • UI/UX &amp; Motion</div>
   <div class="part2-banner">
     <div>
-      <span style="font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;">FIGMA × AI DESIGN SYSTEM</span>
+      <span style="font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;">CARENEST × AI DESIGN SYSTEM</span>
       <h2>SELECTED PROJECTS (06)</h2>
       <p style="color:#fff8e7;line-height:1.6;">Includes About Me &amp; CareNest alongside our core system tiles. Tap any tile to inspect.</p>
     </div>
@@ -842,14 +902,14 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   <div class="future-box" id="future-box">
     <div class="eyebrow">Future Chapter</div>
     <span class="big-q" aria-label="Future Unknown">?</span>
-    <p>Tap to reveal teaser • Next release locked with Ravichandra Excellence &amp; Nax Studio.</p>
+    <p>Tap to reveal teaser • Next release locked with Ravichandra Excellence &amp; CareNest.</p>
   </div>
 </section>
 
 <section class="tieup-section" id="tieup">
   <div class="eyebrow">Official Tie-Up • Future Alliance</div>
-  <h2 class="section-title" data-letters="NAX STUDIO × SRI RAVICHANDRA SCHOOL"></h2>
-  <p style="color:var(--muted);max-width:760px;line-height:1.65;">Our creators, directors, and principal standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.</p>
+  <h2 class="section-title" data-letters="CARENEST × SRI RAVICHANDRA SCHOOL"></h2>
+  <p style="color:var(--muted);max-width:760px;line-height:1.65;">Our creators, employees, directors, and principal standing together in an official future tie-up between CareNest and Sri Ravichandra School, Galiveedu.</p>
   <div class="tieup-grid">
     <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
     <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Co-Founder • Dev</span></div></div>
@@ -857,6 +917,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
+    <div class="tieup-card photo-float"><img src="1000049892.jpg" alt="YOGESWAR"><div class="meta"><strong>YOGESWAR</strong><span>Employee • UI Designer</span></div></div>
     <h3 class="school-name">✦ Sri Ravichandra CBSE School — Directors &amp; Principal ✦</h3>
     <div class="tieup-leaders-row">
       <div class="tieup-card leader-big photo-shake">
@@ -890,7 +951,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   </div>
 </section>
 
-<div class="marquee-ribbon" aria-hidden="true"><div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO • AURORA 2026 • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • NAX STUDIO •</div></div>
+<div class="marquee-ribbon" aria-hidden="true"><div class="marquee-track">LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • CARENEST • AURORA 2026 • LET'S WORK TOGETHER • RAVICHANDRA EXCELLENCE • CARENEST •</div></div>
 
 <section id="contact">
   <div class="eyebrow">Let’s Talk</div>
@@ -921,7 +982,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 </section>
 
 <footer>
-  <span>© 2026 Ravichandra Excellence × Nax Studio • Galiveedu</span>
+  <span>© 2026 Ravichandra Excellence × CareNest • Galiveedu</span>
   <span>Founder: Nikhil • Co-Founder: Joshua • @mr_nikku_vr_46 • 6300121247</span>
 </footer>
 
@@ -1343,20 +1404,20 @@ const eventsGrid = document.getElementById('events-grid');
 const viewMoreBtn = document.getElementById('view-more-events-btn');
 
 const details = {
-  'About Me': { owner: 'Nikhil • Founder', desc: 'Childhood sketches to 17 years of creative direction, UI/UX design, and Nax Studio builds.', items: ['@mr_nikku_vr_46', 'Galiveedu, Andhra Pradesh'] },
+  'About Me': { owner: 'Nikhil • Founder', desc: 'Childhood sketches to 17 years of creative direction, UI/UX design, and CareNest builds.', items: ['@mr_nikku_vr_46', 'Galiveedu, Andhra Pradesh'] },
   'CareNest': { owner: 'CareNest • Together We Care', desc: 'OTP-verified emergency post feed with photo/video uploads, likes, shares, and named comments.', items: ['10-digit phone + 4-digit OTP', 'Web-wide broadcast banner'] },
   'UI Research': { owner: 'Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
   'Design Systems': { owner: 'Nikhil (Founder)', desc: 'Reusable tokens across bright gold, pink, and cobalt modes.', items: ['Display + serif pairing', 'Unified badges'] },
   'Prototyping': { owner: 'Madhu & Joshua', desc: 'Kinetic motion, orbiting rings, and tap-state feedback.', items: ['Smooth scroll', 'Touch-ready cards'] },
   'Mobile Apps': { owner: 'Joshua & Junaid', desc: 'Responsive builds with safe portrait framing.', items: ['Top-crop portraits', 'Asset resilience'] },
   '01. UX Research': { owner: 'Nikhil', desc: 'Structuring campus milestones and quotes.', items: ['Event archive flow', 'Readable copy'] },
-  '02. UI Design': { owner: 'Nikhil', desc: 'Editorial balance between school pride and studio flex.', items: ['Crest framing', 'High contrast'] },
+  '02. UI Design': { owner: 'Nikhil', desc: 'Editorial balance between school pride and CareNest flex.', items: ['Crest framing', 'High contrast'] },
   '03. Design Systems': { owner: 'Fazil & Nikhil', desc: 'Modular CSS rules for repeatable releases.', items: ['Zero bloat', 'Scalable grids'] },
   '04. Prototyping': { owner: 'Madhu', desc: 'Testing transitions and dance timing.', items: ['Preloader rhythm', 'Interactive drawers'] },
   '01 Academics': { owner: 'Sri Ravichandra CBSE School', desc: 'Structured academics, Olympiads, and mentorship building strong foundations.', items: ['Concept clarity', 'Exam readiness'] },
   '02 CareNest': { owner: 'CareNest Hub', desc: 'Instant verified help threads when students or families face emergencies.', items: ['OTP-verified appeals', 'Community response'] },
   '03 Mentorship': { owner: 'Directors, Principal & Faculty', desc: 'Guidance from Directors Adv. Shinto Emmanuel & Adv. Saiju Thomas and Principal Lija Joy.', items: ['Character & discipline', 'Future readiness'] },
-  '04 Action': { owner: 'Nax × School Squad', desc: 'Turning awareness into real-world support and digital showcases.', items: ['Live web updates', 'Shared responsibility'] },
+  '04 Action': { owner: 'CareNest × School Squad', desc: 'Turning awareness into real-world support and digital showcases.', items: ['Live web updates', 'Shared responsibility'] },
   'Urgent Help': { owner: 'CareNest • Pillar 01', desc: 'Post medical emergencies, accidents, or urgent family needs in seconds.', items: ['Photo or video proof', 'Clear help instructions'] },
   'OTP Verified': { owner: 'CareNest • Pillar 02', desc: 'Every post requires a valid 10-digit phone number and 4-digit OTP confirmation.', items: ['Zero fake posts', 'Verified initiator badge'] },
   'Instant Alert': { owner: 'CareNest • Pillar 03', desc: 'Once OTP is confirmed, a live web-wide notification alerts visitors right away.', items: ['Real-time web banner', 'One-tap link sharing'] },
@@ -1370,7 +1431,7 @@ const details = {
   'Farmers Day': { owner: 'Completed', desc: 'Honoring farmers with speeches and gratitude.', items: ['Archived highlight'] },
   'World AIDS Day': { owner: 'Completed', desc: 'Awareness rally and health talks.', items: ['Archived highlight'] },
   'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
-  'Future ?': { owner: 'Next Chapter', desc: 'Official Nax × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
+  'Future ?': { owner: 'Next Chapter', desc: 'Official CareNest × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
 };
 
 extraCompletedEvents.forEach((ev, idx) => {
