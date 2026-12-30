@@ -475,8 +475,42 @@ section{padding:84px 5%}
 .feedback-form input,.feedback-form textarea{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:#090c18;color:var(--cream);font-family:inherit}
 .btn-cream{padding:13px 24px;border-radius:999px;border:none;background:linear-gradient(90deg,var(--gold),#ff922b);color:var(--ink);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;width:fit-content}
 .feedback-ok{display:none;color:#6ee7b7;font-size:.9rem;font-weight:600}
+
+/* 10TH CLASSMATES FINALE */
+.classmates-section{border-top:2px solid var(--gold)}
+.classmates-showcase{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+  align-items:center;
+  background:linear-gradient(155deg,#172554,#1e1b4b,#0d1224);
+  border:2px solid var(--gold);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 20px 52px rgba(59,130,246,.24);
+}
+.classmates-frame{
+  border-radius:18px;
+  overflow:hidden;
+  border:2.5px solid var(--gold);
+  background:#090d1a;
+}
+.classmates-frame img{width:100%;max-height:460px;object-fit:cover;display:block}
+.classmates-quotes h3{font-family:'Anton',sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.classmates-quote-list{display:grid;gap:12px}
+.classmates-quote-card{
+  background:rgba(255,255,255,.06);
+  border-left:4px solid var(--gold);
+  border-radius:12px;
+  padding:14px 16px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:1.25rem;
+  line-height:1.45;
+}
+
 footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.84rem}
-@media (max-width:960px){.about-grid,.assignment-layout,.yogeswar-spotlight,.part2-banner,.carenest-grid,.leadership-duo,.leader-card.principal-card,.annual-countdown-banner,.contact-grid,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
+@media (max-width:960px){.about-grid,.assignment-layout,.yogeswar-spotlight,.part2-banner,.carenest-grid,.leadership-duo,.leader-card.principal-card,.annual-countdown-banner,.contact-grid,.classmates-showcase,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
 @media (max-width:560px){.dhms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-sheet{padding:18px}}
 </style>
 </head>
@@ -569,6 +603,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <a href="#future">Future ?</a>
     <a href="#tieup">Tie-Up</a>
     <a href="#contact">Contact</a>
+    <a href="#classmates">10th Class</a>
   </nav>
 </header>
 
@@ -977,6 +1012,26 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
         <button type="submit" class="btn-cream">Send Feedback</button>
         <div class="feedback-ok" id="feedback-ok">✓ Feedback recorded! Thank you.</div>
       </form>
+    </div>
+  </div>
+</section>
+
+<!-- 10TH CLASSMATES FINALE -->
+<section class="classmates-section" id="classmates">
+  <div class="eyebrow">Final Memory • 10th Standard Squad</div>
+  <h2 class="section-title" data-letters="10TH CLASSMATES"></h2>
+  <div class="classmates-showcase">
+    <div class="classmates-frame photo-float">
+      <img src="WhatsApp Image 2026-12-30 at 12.43.06 AM.jpeg" alt="10th Classmates — Sri Ravichandra CBSE School">
+    </div>
+    <div class="classmates-quotes">
+      <span class="leader-role-pill">Class of 2026 • Galiveedu</span>
+      <h3>TOGETHER, WE SHINE</h3>
+      <div class="classmates-quote-list">
+        <div class="classmates-quote-card">“Ten years of memories, laughter, and shared dreams—every classmate here makes the journey unforgettable.”</div>
+        <div class="classmates-quote-card">“Side by side in classrooms and corridors, we learned that kindness and ambition grow stronger together.”</div>
+        <div class="classmates-quote-card">“Wherever life takes our 10th batch next, we carry the pride of Sri Ravichandra in every step.”</div>
+      </div>
     </div>
   </div>
 </section>
