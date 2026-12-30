@@ -205,7 +205,7 @@ section{padding:84px 5%}
 .role-row h3{font-family:'Anton',sans-serif;font-size:1.35rem}
 .role-row p{color:var(--muted);font-size:.86rem;margin-top:2px}
 .preview-stage{position:sticky;top:84px;background:var(--panel);border:2px solid var(--gold);border-radius:18px;overflow:hidden}
-.preview-stage img{width:100%;height:390px;object-fit:cover;object-position:top center;display:block}
+.preview-stage img{width:100%;height:390px;object-fit:cover;object-position:top center;display:block;background:#090d1a}
 .preview-caption{padding:18px}
 .preview-caption strong{display:block;font-family:'Anton',sans-serif;font-size:1.55rem;color:var(--gold)}
 .preview-caption span{color:var(--cobalt-bright);font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
@@ -651,7 +651,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
-      <div class="role-row" data-img="1000049892.jpg" data-name="YOGESWAR" data-role="CareNest Employee • UI Designer & Experience Specialist"><div class="role-num">07</div><div><h3>UI Designer &amp; Experience Specialist</h3><p>Clean interface craft, empathetic user flows, and CareNest visual polish.</p></div><span class="student-chip">YOGESWAR</span></div>
+      <div class="role-row" data-img="yogeswar.jpeg" data-name="YOGESWAR" data-role="CareNest Employee • UI Designer & Experience Specialist"><div class="role-num">07</div><div><h3>UI Designer &amp; Experience Specialist</h3><p>Clean interface craft, empathetic user flows, and CareNest visual polish.</p></div><span class="student-chip">YOGESWAR</span></div>
       <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">08</div><div><h3>Director • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Director</span></div>
       <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">09</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Director</span></div>
       <div class="role-row" data-img="Screenshot_20261230_105655.jpg" data-name="Lija Joy" data-role="Principal • Sri Ravichandra CBSE School"><div class="role-num">10</div><div><h3>Principal • Academic Leadership</h3><p>Campus administration, student guidance, and holistic school growth.</p></div><span class="student-chip">Principal</span></div>
@@ -668,7 +668,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   <!-- FLOATING YOGESWAR SPOTLIGHT + POSITIVE QUOTES -->
   <div class="yogeswar-spotlight" id="yogeswar-spotlight">
     <div class="yogeswar-float-frame photo-float">
-      <img src="1000049892.jpg" alt="YOGESWAR — CareNest UI Designer">
+      <img src="yogeswar.jpeg" alt="YOGESWAR — CareNest UI Designer">
     </div>
     <div class="yogeswar-quotes-panel">
       <span class="leader-role-pill">CareNest Employee • UI Designer</span>
@@ -917,7 +917,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
-    <div class="tieup-card photo-float"><img src="1000049892.jpg" alt="YOGESWAR"><div class="meta"><strong>YOGESWAR</strong><span>Employee • UI Designer</span></div></div>
+    <div class="tieup-card photo-float"><img src="yogeswar.jpeg" alt="YOGESWAR"><div class="meta"><strong>YOGESWAR</strong><span>Employee • UI Designer</span></div></div>
     <h3 class="school-name">✦ Sri Ravichandra CBSE School — Directors &amp; Principal ✦</h3>
     <div class="tieup-leaders-row">
       <div class="tieup-card leader-big photo-shake">
@@ -1031,6 +1031,17 @@ document.querySelectorAll('.section-title[data-letters]').forEach((h) => {
 
 const heroTitle = document.getElementById('hero-title');
 heroTitle.addEventListener('click', () => heroTitle.classList.toggle('waving'));
+
+// IMAGE FALLBACK GUARD FOR REPO ASSETS
+document.querySelectorAll('img').forEach((img) => {
+  img.addEventListener('error', () => {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = '1';
+    if (img.src.includes('yogeswar')) {
+      img.src = '1000049892.jpg';
+    }
+  });
+});
 
 // BIRTHDAY SPRAY & GOLDEN FLAMES CANVAS
 const sprayCanvas = document.getElementById('spray-canvas');
@@ -1245,6 +1256,7 @@ document.querySelectorAll('.role-row').forEach((row) => {
     previewName.textContent = row.dataset.name;
     previewRole.textContent = row.dataset.role;
     previewImg.alt = row.dataset.name;
+    delete previewImg.dataset.fallbackApplied;
     previewImg.src = row.dataset.img;
   };
   row.addEventListener('mouseenter', pick);
