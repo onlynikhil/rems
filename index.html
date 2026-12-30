@@ -282,9 +282,12 @@ section{padding:84px 5%}
 .school-name{grid-column:1/-1;text-align:center;font-family:'Anton',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-top:2px solid rgba(255,212,59,.55);border-bottom:2px solid rgba(255,212,59,.55);padding:10px;background:rgba(59,130,246,.12)}
 .leadership-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:28px}
 .leader-card{background:linear-gradient(165deg,#1d2548,#0d1224);border:2px solid var(--gold);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(59,130,246,.22)}
+.leader-card.principal-card{grid-column:1/-1;display:grid;grid-template-columns:360px 1fr;align-items:stretch}
 .leader-photo-wrap{position:relative;height:360px;background:#10121a;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.leader-card.principal-card .leader-photo-wrap{height:100%;min-height:360px;background:linear-gradient(180deg,#f8fafc,#e2e8f0)}
 .leader-photo-wrap img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.leader-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.leader-card.principal-card .leader-photo-wrap img{object-fit:contain;object-position:bottom center}
+.leader-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
 .leader-role-pill{display:inline-block;width:fit-content;background:linear-gradient(90deg,#ffd43b,#ff922b);color:var(--ink);font-size:.72rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .leader-body h3{font-family:'Anton',sans-serif;font-size:1.85rem;letter-spacing:.5px;text-transform:uppercase;color:#fff}
 .leader-insta-btn{display:inline-flex;align-items:center;gap:8px;width:fit-content;background:var(--cobalt);color:#fff;text-decoration:none;font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:999px}
@@ -397,7 +400,7 @@ section{padding:84px 5%}
 .future-box{max-width:980px;margin:0 auto;background:radial-gradient(circle at 50% 35%,rgba(255,46,99,.25),rgba(59,130,246,.2) 55%,var(--panel) 85%);border:2px dashed var(--gold);border-radius:26px;padding:54px 24px;cursor:pointer}
 .big-q{font-family:'Anton',sans-serif;font-size:clamp(8.5rem,26vw,18rem);line-height:.85;color:var(--gold);display:inline-block;animation:qDance 3.2s ease-in-out infinite}
 
-/* TIE-UP & BIGGER DIRECTOR CARDS */
+/* TIE-UP & BIGGER DIRECTOR/PRINCIPAL CARDS */
 .tieup-section{border-top:2px solid var(--gold)}
 .tieup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:22px}
 .tieup-card{background:var(--panel);border:1.5px solid rgba(56,189,248,.35);border-radius:14px;overflow:hidden;text-align:center;transition:.25s ease}
@@ -406,9 +409,11 @@ section{padding:84px 5%}
 .tieup-card .meta{padding:12px 10px}
 .tieup-card strong{display:block;font-family:'Anton',sans-serif;font-size:1.15rem;color:var(--gold)}
 .tieup-card span{font-size:.72rem;color:var(--cobalt-bright);text-transform:uppercase;letter-spacing:1px}
-.tieup-leaders-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:22px}
+.tieup-leaders-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(240px,1fr));gap:22px}
 .tieup-card.leader-big{border:2.5px solid var(--gold);background:linear-gradient(165deg,#1d2548,#0d1224)}
-.tieup-card.leader-big .leader-stage{position:relative;height:380px;overflow:hidden;background:#090b12}
+.tieup-card.leader-big .leader-stage{position:relative;height:360px;overflow:hidden;background:#090b12}
+.tieup-card.leader-big.principal-tieup .leader-stage{background:linear-gradient(180deg,#f8fafc,#e2e8f0)}
+.tieup-card.leader-big.principal-tieup .leader-stage img{object-fit:contain;object-position:bottom center}
 .tieup-card.leader-big .leader-stage img{height:100%}
 .tieup-card.leader-big .leader-contact-drawer{position:relative;z-index:2;background:#090d1a;border-top:2px solid var(--gold);padding:16px;display:grid;gap:8px;text-align:left}
 .tieup-card.leader-big .leader-contact-drawer a{color:#7dd3fc;text-decoration:none;font-size:.84rem;font-weight:700}
@@ -429,7 +434,7 @@ section{padding:84px 5%}
 .btn-cream{padding:13px 24px;border-radius:999px;border:none;background:linear-gradient(90deg,var(--gold),#ff922b);color:var(--ink);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;width:fit-content}
 .feedback-ok{display:none;color:#6ee7b7;font-size:.9rem;font-weight:600}
 footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.84rem}
-@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.annual-countdown-banner,.contact-grid,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
+@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.leader-card.principal-card,.annual-countdown-banner,.contact-grid,.hero-leaders-strip,.hero-founder-strip,.tieup-leaders-row{grid-template-columns:1fr}.part2-tiles{grid-template-columns:repeat(2,minmax(120px,1fr))}.preview-stage{position:static}}
 @media (max-width:560px){.dhms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-sheet{padding:18px}}
 </style>
 </head>
@@ -542,7 +547,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   <div class="hero-center">
     <h1 class="hero-title" id="hero-title"><span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span></h1>
     <div class="hero-sub">EXCELLENCE</div>
-    <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>8 MINDS</span></div>
+    <div class="hero-pills"><span>1 PERSON</span><span>•</span><span>1 CRAFT</span><span>•</span><span>9 MINDS</span></div>
   </div>
 
   <div class="hero-founder-strip">
@@ -570,7 +575,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 <div class="quote-band">
   <div class="kicker">School Philosophy</div>
   <blockquote>“Sri Ravichandra represents the most brilliant minds—where discipline sharpens intellect, curiosity builds leaders, and every student’s craft lights the future.”</blockquote>
-  <cite>— Founded by Nikhil • Co-Founded by Joshua • Directors: Adv. Shinto Emmanuel &amp; Adv. Saiju Thomas</cite>
+  <cite>— Founded by Nikhil • Co-Founded by Joshua • Directors: Adv. Shinto Emmanuel &amp; Adv. Saiju Thomas • Principal: Lija Joy</cite>
 </div>
 
 <section id="team">
@@ -586,10 +591,10 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     </div>
     <div class="about-copy">
       <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
-      <p>Founded by Nikhil with Co-Founder Joshua—every student and school director owns one dedicated craft so the team ships as one unified studio.</p>
+      <p>Founded by Nikhil with Co-Founder Joshua—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
       <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
       <div class="stats-row">
-        <div class="stat-box"><strong>8</strong><span>Team &amp; Leadership</span></div>
+        <div class="stat-box"><strong>9</strong><span>Team &amp; Leadership</span></div>
         <div class="stat-box"><strong>3</strong><span>Chapters</span></div>
         <div class="stat-box"><strong id="stat-days">00D</strong><span>Annual Day Dec 30</span></div>
       </div>
@@ -606,6 +611,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
       <div class="role-row" data-img="Screenshot_20261229_220906.jpg" data-name="Adv. Shinto Emmanuel" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">07</div><div><h3>Director • Advocate</h3><p>Institutional leadership, legal wisdom, and educational vision.</p></div><span class="student-chip">Director</span></div>
       <div class="role-row" data-img="Screenshot_20261229_221448.jpg" data-name="Adv. Saiju Thomas" data-role="Director & Advocate • Sri Ravichandra CBSE School"><div class="role-num">08</div><div><h3>Director • Advocate</h3><p>Academic governance, student mentorship, and school excellence.</p></div><span class="student-chip">Director</span></div>
+      <div class="role-row" data-img="Screenshot_20261230_105655.jpg" data-name="Lija Joy" data-role="Principal • Sri Ravichandra CBSE School"><div class="role-num">09</div><div><h3>Principal • Academic Leadership</h3><p>Campus administration, student guidance, and holistic school growth.</p></div><span class="student-chip">Principal</span></div>
     </div>
     <aside class="preview-stage photo-shake" id="preview-stage">
       <img id="preview-img" src="1797161015549~2.jpg" alt="Selected Team Member Preview">
@@ -754,6 +760,20 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
           </div>
         </div>
       </article>
+      <article class="leader-card principal-card">
+        <div class="leader-photo-wrap">
+          <img src="Screenshot_20261230_105655.jpg" alt="Lija Joy — Principal, Sri Ravichandra CBSE School">
+        </div>
+        <div class="leader-body">
+          <span class="leader-role-pill">Principal • Sri Ravichandra CBSE School</span>
+          <h3>Lija Joy</h3>
+          <a class="leader-insta-btn" href="https://www.instagram.com/lija.joy.319/" target="_blank" rel="noopener noreferrer">Instagram: @lija.joy.319 ↗</a>
+          <div class="leader-quotes">
+            <div class="leader-quote-item">“Every student carries a unique spark—when guided with warmth, curiosity, and daily dedication, that spark grows into confident leadership.”</div>
+            <div class="leader-quote-item">“At Sri Ravichandra CBSE School, we celebrate both academic rigor and creative expression so every child shines on stage and in life.”</div>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="annual-countdown-banner" id="annual-countdown-banner">
@@ -829,7 +849,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 <section class="tieup-section" id="tieup">
   <div class="eyebrow">Official Tie-Up • Future Alliance</div>
   <h2 class="section-title" data-letters="NAX STUDIO × SRI RAVICHANDRA SCHOOL"></h2>
-  <p style="color:var(--muted);max-width:760px;line-height:1.65;">Our creators and directors standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.</p>
+  <p style="color:var(--muted);max-width:760px;line-height:1.65;">Our creators, directors, and principal standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.</p>
   <div class="tieup-grid">
     <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
     <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Co-Founder • Dev</span></div></div>
@@ -837,7 +857,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
-    <h3 class="school-name">✦ Sri Ravichandra CBSE School — Directors ✦</h3>
+    <h3 class="school-name">✦ Sri Ravichandra CBSE School — Directors &amp; Principal ✦</h3>
     <div class="tieup-leaders-row">
       <div class="tieup-card leader-big photo-shake">
         <div class="leader-stage"><img src="Screenshot_20261229_220906.jpg" alt="Adv. Shinto Emmanuel"></div>
@@ -857,6 +877,15 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
           <a href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer">School Desk: @ravichandra_school_galiveedu • Galiveedu, AP ↗</a>
         </div>
       </div>
+      <div class="tieup-card leader-big principal-tieup photo-shake">
+        <div class="leader-stage"><img src="Screenshot_20261230_105655.jpg" alt="Lija Joy — Principal"></div>
+        <div class="leader-contact-drawer">
+          <small>Behind Photo • Principal Contact</small>
+          <strong>Lija Joy (Principal)</strong>
+          <a href="https://www.instagram.com/lija.joy.319/" target="_blank" rel="noopener noreferrer">Instagram: @lija.joy.319 ↗</a>
+          <a href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer">School Desk: @ravichandra_school_galiveedu • Galiveedu, AP ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -873,6 +902,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
         <a class="contact-link" href="https://www.instagram.com/ravichandra_school_galiveedu/" target="_blank" rel="noopener noreferrer"><small>School Instagram</small>@ravichandra_school_galiveedu</a>
         <a class="contact-link" href="https://www.instagram.com/adv_shinto_emmanuel/" target="_blank" rel="noopener noreferrer"><small>Director &amp; Advocate Instagram</small>@adv_shinto_emmanuel</a>
         <a class="contact-link" href="https://www.instagram.com/saijuthomas9/" target="_blank" rel="noopener noreferrer"><small>Director &amp; Advocate Instagram</small>@saijuthomas9</a>
+        <a class="contact-link" href="https://www.instagram.com/lija.joy.319/" target="_blank" rel="noopener noreferrer"><small>Principal Instagram</small>@lija.joy.319</a>
         <a class="contact-link" href="https://www.instagram.com/mr_nikku_vr_46/" target="_blank" rel="noopener noreferrer"><small>Nikhil • Founder Instagram</small>@mr_nikku_vr_46</a>
         <a class="contact-link" href="https://wa.me/916300121247" target="_blank" rel="noopener noreferrer"><small>Nikhil • WhatsApp</small>+91 63001 21247</a>
       </div>
@@ -1325,7 +1355,7 @@ const details = {
   '04. Prototyping': { owner: 'Madhu', desc: 'Testing transitions and dance timing.', items: ['Preloader rhythm', 'Interactive drawers'] },
   '01 Academics': { owner: 'Sri Ravichandra CBSE School', desc: 'Structured academics, Olympiads, and mentorship building strong foundations.', items: ['Concept clarity', 'Exam readiness'] },
   '02 CareNest': { owner: 'CareNest Hub', desc: 'Instant verified help threads when students or families face emergencies.', items: ['OTP-verified appeals', 'Community response'] },
-  '03 Mentorship': { owner: 'Directors & Faculty', desc: 'Guidance from Directors Adv. Shinto Emmanuel and Adv. Saiju Thomas.', items: ['Character & discipline', 'Future readiness'] },
+  '03 Mentorship': { owner: 'Directors, Principal & Faculty', desc: 'Guidance from Directors Adv. Shinto Emmanuel & Adv. Saiju Thomas and Principal Lija Joy.', items: ['Character & discipline', 'Future readiness'] },
   '04 Action': { owner: 'Nax × School Squad', desc: 'Turning awareness into real-world support and digital showcases.', items: ['Live web updates', 'Shared responsibility'] },
   'Urgent Help': { owner: 'CareNest • Pillar 01', desc: 'Post medical emergencies, accidents, or urgent family needs in seconds.', items: ['Photo or video proof', 'Clear help instructions'] },
   'OTP Verified': { owner: 'CareNest • Pillar 02', desc: 'Every post requires a valid 10-digit phone number and 4-digit OTP confirmation.', items: ['Zero fake posts', 'Verified initiator badge'] },
