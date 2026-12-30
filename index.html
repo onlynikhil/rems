@@ -197,7 +197,7 @@ section{padding:84px 5%}
 .orbit-card.c3{bottom:-16px;left:calc(50% - 49px);background:var(--crimson-dark)}
 .orbit-card.c4{left:-16px;top:calc(50% - 26px);background:#27272f}
 
-/* LEADERSHIP */
+/* LEADERSHIP & EVENTS */
 .school-name{grid-column:1/-1;text-align:center;font-family:'Anton',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-top:1px solid rgba(226,184,87,.45);border-bottom:1px solid rgba(226,184,87,.45);padding:10px}
 .leadership-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:28px}
 .leader-card{background:linear-gradient(165deg,#151722,#0d0f16);border:1.5px solid var(--gold);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(0,0,0,.45)}
@@ -222,13 +222,16 @@ section{padding:84px 5%}
 .work-card:hover{transform:translateY(-6px);border-color:var(--gold)}
 .work-card img{width:100%;height:205px;object-fit:cover;display:block}
 .work-card-body{padding:18px}
+.work-card.no-img{border-left:4px solid var(--emerald);display:flex;flex-direction:column;justify-content:space-between}
+.work-card.no-img.hidden-event{display:none}
 .pill-done,.pill-up{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
 .pill-done{background:rgba(52,211,153,.16);color:#6ee7b7}
 .pill-up{background:rgba(226,184,87,.2);color:var(--gold)}
 .work-card-body h3{font-family:'Anton',sans-serif;font-size:1.38rem;margin-bottom:6px}
 .work-card-body p{color:var(--muted);font-size:.88rem}
+.view-more-wrap{margin-top:26px;text-align:center}
 
-/* VISION */
+/* VISION (SECTION 1ST PHOTO — CARENEST HUB & IMPACT) */
 .part3-section{border-top:3px solid var(--cobalt);background:#070a12}
 .part3-stage{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid rgba(37,99,235,.55);background:#05070d;padding:48px 34px}
 #dot-matrix-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none}
@@ -246,6 +249,11 @@ section{padding:84px 5%}
 .pillar-card small{display:block;color:var(--cobalt-bright);font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
 .pillar-card h3{font-family:'Anton',sans-serif;font-size:1.45rem;margin-bottom:6px}
 .pillar-card p{color:var(--muted);font-size:.86rem;line-height:1.5}
+.carenest-vision-detail{margin-top:22px;background:rgba(11,16,30,.94);border:1.5px solid var(--cobalt-bright);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
+.carenest-vision-detail h4{font-family:'Anton',sans-serif;font-size:1.65rem;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+.carenest-vision-detail p{color:var(--cream);font-size:.92rem;line-height:1.6}
+.carenest-vision-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.carenest-vision-tags span{background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.45);color:#bfdbfe;font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px}
 .future-section{padding:84px 5%;border-top:1px solid var(--line);text-align:center}
 .future-box{max-width:980px;margin:0 auto;background:radial-gradient(circle at 50% 35%,rgba(37,99,235,.18),var(--panel) 72%);border:2px dashed rgba(239,233,220,.3);border-radius:26px;padding:54px 24px;cursor:pointer}
 .big-q{font-family:'Anton',sans-serif;font-size:clamp(8.5rem,26vw,18rem);line-height:.85;color:var(--gold);display:inline-block;animation:qDance 3.2s ease-in-out infinite}
@@ -271,7 +279,7 @@ section{padding:84px 5%}
 .btn-cream{padding:13px 24px;border-radius:999px;border:none;background:var(--cream);color:var(--ink);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;width:fit-content}
 .feedback-ok{display:none;color:#6ee7b7;font-size:.9rem;font-weight:600}
 footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.84rem}
-@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.annual-countdown-banner,.contact-grid{grid-template-columns:1fr}.preview-stage{position:static}}
+@media (max-width:960px){.about-grid,.assignment-layout,.part2-banner,.carenest-grid,.leadership-duo,.annual-countdown-banner,.carenest-vision-detail,.contact-grid{grid-template-columns:1fr}.preview-stage{position:static}}
 @media (max-width:560px){.dhms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-sheet{padding:18px}}
 </style>
 </head>
@@ -330,7 +338,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <a href="#showcase">The Showcase</a>
     <a href="#carenest">CareNest</a>
     <a href="#events">Events</a>
-    <a href="#vision">The Vision</a>
+    <a href="#vision">CareNest Vision</a>
     <a href="#future">Future ?</a>
     <a href="#tieup">Tie-Up</a>
     <a href="#contact">Contact</a>
@@ -338,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 </header>
 
 <section class="part1-hero" id="origin">
-  <div class="hero-top"><span>THE ORIGIN • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL • CO-FOUNDER: CHARAN</span></div>
+  <div class="hero-top"><span>THE ORIGIN • PORTFOLIO × DEVELOPER FLEX</span><span>FOUNDER: NIKHIL • CO-FOUNDER: JOSHUA</span></div>
   <div class="hero-center">
     <h1 class="hero-title" id="hero-title"><span>R</span><span>A</span><span>V</span><span>I</span><span>C</span><span>H</span><span>A</span><span>N</span><span>D</span><span>R</span><span>A</span></h1>
     <div class="hero-sub">EXCELLENCE</div>
@@ -354,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 <div class="quote-band">
   <div class="kicker">School Philosophy</div>
   <blockquote>“Sri Ravichandra represents the most brilliant minds—where discipline sharpens intellect, curiosity builds leaders, and every student’s craft lights the future.”</blockquote>
-  <cite>— Founded by Nikhil • Co-Founded by Charan • Nax Brand Innovators</cite>
+  <cite>— Founded by Nikhil • Co-Founded by Joshua • Nax Brand Innovators</cite>
 </div>
 
 <section id="team">
@@ -370,7 +378,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     </div>
     <div class="about-copy">
       <h3>REPRESENTING US AS ONE COLLECTIVE.</h3>
-      <p>Founded by Nikhil with Co-Founder Charan—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
+      <p>Founded by Nikhil with Co-Founder Joshua—every student and school leader owns one dedicated craft so the team ships as one unified studio.</p>
       <button type="button" class="know-more-btn" id="know-more-btn">Know More About Me (Childhood → 17 Yrs)</button>
       <div class="stats-row">
         <div class="stat-box"><strong>8</strong><span>Team &amp; Leadership</span></div>
@@ -383,8 +391,8 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   <div class="assignment-layout">
     <div class="role-rows">
       <div class="role-row active" data-img="1797161015549~2.jpg" data-name="Nikhil" data-role="Founder • UI/UX Design & Brand Identity"><div class="role-num">01</div><div><h3>UI/UX Design &amp; Brand Direction</h3><p>Visual hierarchy, layout systems, and brand storytelling.</p></div><span class="student-chip">Nikhil</span></div>
-      <div class="role-row" data-img="Screenshot_20261229_230743.jpg" data-name="Charan" data-role="Co-Founder • Strategy & Team Operations"><div class="role-num">02</div><div><h3>Co-Founder &amp; Strategy</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
-      <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Creative Front-End Development"><div class="role-num">03</div><div><h3>Creative Development</h3><p>Responsive structure, semantic code, and interactive pages.</p></div><span class="student-chip">Joshua</span></div>
+      <div class="role-row" data-img="1798207270688.png" data-name="Joshua" data-role="Co-Founder • Creative Front-End Development"><div class="role-num">02</div><div><h3>Co-Founder &amp; Creative Development</h3><p>Responsive architecture, semantic code, and interactive builds.</p></div><span class="student-chip">Joshua</span></div>
+      <div class="role-row" data-img="Screenshot_20261229_230743.jpg" data-name="Charan" data-role="Strategy & Team Operations"><div class="role-num">03</div><div><h3>Strategy &amp; Team Operations</h3><p>Team coordination, creative alignment, and vision execution.</p></div><span class="student-chip">Charan</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" data-name="Madhu" data-role="Motion & Interaction Choreography"><div class="role-num">04</div><div><h3>Motion &amp; Interaction</h3><p>Preloader pacing, hover transitions, and kinetic rhythm.</p></div><span class="student-chip">Madhu</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" data-name="Fazil" data-role="Modern Web Apps & Architecture"><div class="role-num">05</div><div><h3>Modern Web Apps</h3><p>Modular components, state logic, and scalable builds.</p></div><span class="student-chip">Fazil</span></div>
       <div class="role-row" data-img="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" data-name="Junaid" data-role="QA, Speed & Deployment"><div class="role-num">06</div><div><h3>Performance &amp; QA</h3><p>Mobile polish, asset checks, and release stability.</p></div><span class="student-chip">Junaid</span></div>
@@ -557,13 +565,17 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
       </div>
     </div>
 
-    <div class="work-grid">
+    <div class="work-grid" id="events-grid">
       <article class="work-card" data-key="Aurora 2026 — Annual Day Program"><img src="Screenshot_20261229_221106.jpg" alt="Aurora 2026 Annual Day Program"><div class="work-card-body"><span class="pill-up">★ Annual Day • 30 Dec 2026 • 4:30 PM</span><h3>Aurora 2026 — Annual Day Program</h3><p>“An eye of symphony and talent—celebrating stage artistry, music, and student excellence.”</p></div></article>
       <article class="work-card" data-key="World Ozone Day"><img src="Screenshot_20261229_221205.jpg" alt="World Ozone Day"><div class="work-card-body"><span class="pill-done">✓ 16 September</span><h3>World Ozone Day</h3><p>“Save Ozone Layer, Save Life — a healthier ozone layer means a safer planet.”</p></div></article>
       <article class="work-card" data-key="Parent-Teacher Meeting"><img src="Screenshot_20261229_221328.jpg" alt="Parent-Teacher Meeting"><div class="work-card-body"><span class="pill-done">✓ 28/11/2026</span><h3>Parent-Teacher Meeting</h3><p>“Together for a brighter future — discussing progress, sharing concerns, and planning learning.”</p></div></article>
       <article class="work-card" data-key="Farmers Day"><img src="Screenshot_2026-12-25-18-00-36-020_com.instagram.android.jpg" alt="Farmers Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>Farmers Day</h3><p>“If you ate today, thank a farmer.”</p></div></article>
       <article class="work-card" data-key="World AIDS Day"><img src="Screenshot_2026-12-25-18-01-16-328_com.instagram.android.jpg" alt="World AIDS Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>World AIDS Day</h3><p>“Awareness saves lives; compassion builds a stronger tomorrow.”</p></div></article>
       <article class="work-card" data-key="Mathematics Day"><img src="Screenshot_2026-12-25-18-06-31-675_com.instagram.android.jpg" alt="Mathematics Day"><div class="work-card-body"><span class="pill-done">✓ Completed</span><h3>Mathematics Day</h3><p>“Pure mathematics is, in its way, the poetry of logical ideas.”</p></div></article>
+    </div>
+
+    <div class="view-more-wrap">
+      <button type="button" class="know-more-btn" id="view-more-events-btn" aria-expanded="false">View More Events (+20 Completed)</button>
     </div>
   </div>
 </section>
@@ -573,21 +585,36 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
     <canvas id="dot-matrix-canvas"></canvas>
     <div class="part3-inner">
       <div class="hi-badge-row">
-        <span class="hi-arc-pill">Hi <span class="cobalt-dot"></span></span>
-        <div class="eyebrow" style="color:#60a5fa;margin-bottom:0;">The Vision • Cobalt System &amp; Dot Matrix</div>
+        <span class="hi-arc-pill">CareNest <span class="cobalt-dot"></span></span>
+        <div class="eyebrow" style="color:#60a5fa;margin-bottom:0;">CareNest • Together We Care • Community Help Platform</div>
       </div>
-      <h2 class="section-title" data-letters="I DESIGN EVERYTHING" style="margin-bottom:8px;"></h2>
-      <p style="color:var(--muted);max-width:680px;line-height:1.6;">Tap any dancing word or matrix card below to inspect the thought and idea behind it.</p>
+      <h2 class="section-title" data-letters="CARENEST — TOGETHER WE CARE" style="margin-bottom:8px;"></h2>
+      <p style="color:var(--muted);max-width:740px;line-height:1.6;">CareNest is our student-built real-time help &amp; crisis-response network—connecting people in urgent need with verified community support. Tap any pillar or card below to explore how CareNest works.</p>
       <div class="word-dance-row">
-        <button type="button" class="dance-word active" data-key="Prompt">Prompt</button>
-        <button type="button" class="dance-word" data-key="System">System</button>
-        <button type="button" class="dance-word" data-key="Flow">Flow</button>
-        <button type="button" class="dance-word" data-key="Craft">Craft</button>
+        <button type="button" class="dance-word active" data-key="Urgent Help">Urgent Help</button>
+        <button type="button" class="dance-word" data-key="OTP Verified">OTP Verified</button>
+        <button type="button" class="dance-word" data-key="Instant Alert">Instant Alert</button>
+        <button type="button" class="dance-word" data-key="Community Care">Community Care</button>
       </div>
       <div class="matrix-pillars">
-        <div class="pillar-card" data-key="01 Origin • One Spark"><small>01 Origin</small><h3>One Spark</h3><p>AI-assisted prompting &amp; rapid concept validation from a single seed idea.</p></div>
-        <div class="pillar-card" data-key="02 Journeys • UX Flows"><small>02 Journeys</small><h3>UX Flows</h3><p>Connected nodes guiding students, parents, and guests smoothly.</p></div>
-        <div class="pillar-card" data-key="03 Scale • Design Systems"><small>03 Scale</small><h3>Design Systems</h3><p>Tokens, architecture, and surface polish built to last.</p></div>
+        <div class="pillar-card" data-key="01 CareNest • Rapid Crisis Posts"><small>01 Real Need</small><h3>Rapid Crisis Posts</h3><p>Share photos or videos with clear medical, accident, or emergency details so help reaches friends without delay.</p></div>
+        <div class="pillar-card" data-key="02 CareNest • OTP Trust Shield"><small>02 Authenticity</small><h3>OTP Trust Shield</h3><p>Every post is verified with Name, valid 10-digit phone number, and 4-digit OTP so genuine stories stay protected from spam.</p></div>
+        <div class="pillar-card" data-key="03 CareNest • Web-Wide Rally"><small>03 Collective Action</small><h3>Web-Wide Rally</h3><p>Instant community alerts, likes, one-tap link sharing, and open comments let everyone stand together when it matters most.</p></div>
+      </div>
+      <div class="carenest-vision-detail">
+        <div>
+          <h4>About CareNest • Built For Real People</h4>
+          <p>Initiated by Nikhil with Co-Founder Joshua and the Ravichandra squad, CareNest turns a simple web page into a living lifeline. Whether a classmate faces a sudden medical emergency, a family needs urgent blood or financial aid, or a local cause needs voices, CareNest verifies the story, notifies everyone immediately, and turns empathy into action.</p>
+          <div class="carenest-vision-tags">
+            <span>Photo &amp; Video Proof</span>
+            <span>10-Digit Phone + OTP</span>
+            <span>Broadcast Web Alert</span>
+            <span>Live Likes, Shares &amp; Comments</span>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <a href="#carenest" class="btn-cobalt" style="display:inline-block;text-decoration:none;padding:14px 24px;">Open CareNest Live Hub ↑</a>
+        </div>
       </div>
     </div>
   </div>
@@ -607,8 +634,8 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
   <p style="color:var(--muted);max-width:760px;line-height:1.65;">Our creators and leadership standing together in an official future tie-up between Nax Studio and Sri Ravichandra School, Galiveedu.</p>
   <div class="tieup-grid">
     <div class="tieup-card photo-shake"><img src="1797161015549~2.jpg" alt="Nikhil"><div class="meta"><strong>Nikhil</strong><span>Founder • UI/UX</span></div></div>
-    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_230743.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Co-Founder</span></div></div>
-    <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Dev</span></div></div>
+    <div class="tieup-card photo-shake"><img src="1798207270688.png" alt="Joshua"><div class="meta"><strong>Joshua</strong><span>Co-Founder • Dev</span></div></div>
+    <div class="tieup-card photo-shake"><img src="Screenshot_20261229_230743.jpg" alt="Charan"><div class="meta"><strong>Charan</strong><span>Strategy &amp; Ops</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-42-03-172_com.openai.chatgpt.jpg" alt="Madhu"><div class="meta"><strong>Madhu</strong><span>Motion</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-47-45-331_com.openai.chatgpt.jpg" alt="Fazil"><div class="meta"><strong>Fazil</strong><span>Web Apps</span></div></div>
     <div class="tieup-card photo-shake"><img src="Screenshot_2026-12-25-18-59-30-961_com.openai.chatgpt.jpg" alt="Junaid"><div class="meta"><strong>Junaid</strong><span>QA</span></div></div>
@@ -649,7 +676,7 @@ footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;justify-con
 
 <footer>
   <span>© 2026 Ravichandra Excellence × Nax Studio • Galiveedu</span>
-  <span>Founder: Nikhil • Co-Founder: Charan • @mr_nikku_vr_46 • 6300121247</span>
+  <span>Founder: Nikhil • Co-Founder: Joshua • @mr_nikku_vr_46 • 6300121247</span>
 </footer>
 
 <script>
@@ -671,7 +698,7 @@ const loaderTimer = setInterval(() => {
 
 document.querySelectorAll('#hero-title span').forEach((sp, i) => sp.style.animationDelay = (i * 0.12) + 's');
 
-// DANCING TITLES (words no longer break in the middle)
+// DANCING TITLES
 document.querySelectorAll('.section-title[data-letters]').forEach((h) => {
   let i = 0;
   h.innerHTML = '';
@@ -706,7 +733,7 @@ function tickCountdown() {
 tickCountdown();
 setInterval(tickCountdown, 1000);
 
-// JOURNEY: **words** are highlighted and shake letter by letter
+// JOURNEY
 const journey40 = [
   "In early childhood, I was **very creative**, turning everyday corners into worlds of **wonder**.",
   "A single **crayon** and a blank page felt like an entire **universe** waiting to be shaped.",
@@ -814,7 +841,7 @@ document.querySelectorAll('.role-row').forEach((row) => {
   row.addEventListener('click', pick);
 });
 
-// CARENEST
+// CARENEST FEED
 let pendingDraft = null;
 let generatedOtp = '';
 const carePosts = [{
@@ -823,8 +850,8 @@ const carePosts = [{
   description: 'CareNest — Together We Care: If a close friend meets with an accident and urgently needs financial support for treatment, post their photo or video here with clear details so everyone can help and leave encouraging comments.',
   likes: 12, likedByMe: false, shares: 4,
   comments: [
-    { name: 'Charan', text: 'Standing together—everyone can verify and support right away.' },
-    { name: 'Joshua', text: 'Shared this with the squad—let us know how we can chip in.' }
+    { name: 'Joshua', text: 'Standing together—everyone can verify and support right away.' },
+    { name: 'Charan', text: 'Shared this with the squad—let us know how we can chip in.' }
   ]
 }];
 const careFeedEl = document.getElementById('carenest-feed');
@@ -948,6 +975,33 @@ careFeedEl.addEventListener('submit', (e) => {
 });
 renderCareFeed();
 
+// 20 MORE COMPLETED EVENTS (NO PHOTOS) + VIEW MORE TOGGLE
+const extraCompletedEvents = [
+  { title: 'Republic Day Celebration', date: '26 January', desc: 'Flag hoisting, patriotic march-past, and cultural tributes to the Constitution.' },
+  { title: 'National Science Day', date: '28 February', desc: 'Working student science models, live lab experiments, and innovation exhibits.' },
+  { title: 'International Women’s Day', date: '08 March', desc: 'Honoring women educators, mothers, and student achievers with special talks.' },
+  { title: 'World Water Day', date: '22 March', desc: 'Campus rainwater awareness drive and student pledge for water conservation.' },
+  { title: 'World Health Day', date: '07 April', desc: 'Wellness checkups, nutrition guidance, and active lifestyle workshops.' },
+  { title: 'Earth Day Green Drive', date: '22 April', desc: 'Tree plantation across the Galiveedu campus and plastic-free school pledge.' },
+  { title: 'International Yoga Day', date: '21 June', desc: 'Morning mass yoga session promoting balance, focus, and student mindfulness.' },
+  { title: 'Investiture Ceremony', date: '15 July', desc: 'Badge pinning and oath-taking for the newly elected Student Council leaders.' },
+  { title: 'Kargil Vijay Diwas', date: '26 July', desc: 'Solemn tribute and speeches honoring the courage of Indian armed forces.' },
+  { title: 'Independence Day Parade', date: '15 August', desc: 'Tricolor hoisting, house drills, and inspiring student performances.' },
+  { title: 'National Sports Day', date: '29 August', desc: 'Inter-house athletics, relay races, and team championships on the ground.' },
+  { title: 'Teachers’ Day Tribute', date: '05 September', desc: 'Student-led classes, gratitude cards, and cultural celebration for mentors.' },
+  { title: 'International Literacy Day', date: '08 September', desc: 'Book reading marathon and peer-mentoring drive across primary grades.' },
+  { title: 'Hindi Diwas Celebration', date: '14 September', desc: 'Poetry recitation, elocution, and essay competitions celebrating Hindi.' },
+  { title: 'Gandhi Jayanti & Swachhata Drive', date: '02 October', desc: 'Campus cleanliness campaign and peace assembly inspired by Mahatma Gandhi.' },
+  { title: 'World Students’ Day', date: '15 October', desc: 'STEM quiz and innovation challenge honoring Dr. A.P.J. Abdul Kalam.' },
+  { title: 'National Unity Day', date: '31 October', desc: 'Run for Unity and pledge celebrating Sardar Vallabhbhai Patel’s legacy.' },
+  { title: 'Children’s Day Fiesta', date: '14 November', desc: 'Teacher performances, fun games, and joyful celebrations for every child.' },
+  { title: 'Constitution Day Assembly', date: '26 November', desc: 'Reading of the Preamble and student debate on fundamental rights and duties.' },
+  { title: 'National Pollution Control Day', date: '02 December', desc: 'Clean-air awareness posters and eco-club presentations by students.' }
+];
+
+const eventsGrid = document.getElementById('events-grid');
+const viewMoreBtn = document.getElementById('view-more-events-btn');
+
 // DETAILS PANEL
 const details = {
   'UI Research': { owner: 'Nikhil', desc: 'Mapping student & visitor intent before drawing screens.', items: ['Clear hierarchy', 'Fast mobile scan'] },
@@ -962,13 +1016,13 @@ const details = {
   '02 Wireframe': { owner: 'Step 02 • Structure', desc: 'Laying out sections so every role has breathing room.', items: ['Grid skeleton', 'Tap paths'] },
   '03 Systemize': { owner: 'Step 03 • Scale', desc: 'Turning single screens into repeatable systems.', items: ['Tokens', 'Components'] },
   '04 Launch': { owner: 'Step 04 • Ship', desc: 'Publishing live with monitoring and feedback.', items: ['GitHub Pages', 'Live countdown'] },
-  'Prompt': { owner: 'The Vision • Origin', desc: 'Clear intent turns raw ideas into sharp direction.', items: ['Focused brief', 'Stronger outcomes'] },
-  'System': { owner: 'The Vision • Architecture', desc: 'Connected layers keep motion and layout coherent.', items: ['Tokens + rules', 'Predictable UI'] },
-  'Flow': { owner: 'The Vision • Journey', desc: 'Guides visitors naturally from hero to tie-up.', items: ['Zero friction', 'Clear next step'] },
-  'Craft': { owner: 'The Vision • Finish', desc: 'Every dot, rotation, and portrait crop is intentional.', items: ['Polish matters', 'Team pride'] },
-  '01 Origin • One Spark': { owner: 'The Vision • Matrix Pillar 01', desc: 'Every project begins with a focused prompt and clear student role.', items: ['Idea framing', 'Rapid prototyping'] },
-  '02 Journeys • UX Flows': { owner: 'The Vision • Matrix Pillar 02', desc: 'Connecting events, countdowns, and team showcases seamlessly.', items: ['Zero dead ends', 'Mobile-first tap flow'] },
-  '03 Scale • Design Systems': { owner: 'The Vision • Matrix Pillar 03', desc: 'Building a lasting digital identity for Sri Ravichandra School.', items: ['Reusable components', 'Future-ready tie-up'] },
+  'Urgent Help': { owner: 'CareNest • Pillar 01', desc: 'Post medical emergencies, accidents, or urgent family needs in seconds so the whole community sees it immediately.', items: ['Photo or video proof', 'Clear help instructions'] },
+  'OTP Verified': { owner: 'CareNest • Pillar 02', desc: 'Every post requires a valid 10-digit phone number and 4-digit OTP confirmation to keep appeals trustworthy.', items: ['Zero fake posts', 'Verified initiator badge'] },
+  'Instant Alert': { owner: 'CareNest • Pillar 03', desc: 'Once OTP is confirmed, a live web-wide notification alerts visitors right away so support starts fast.', items: ['Real-time web banner', 'One-tap link sharing'] },
+  'Community Care': { owner: 'CareNest • Pillar 04', desc: 'Friends, classmates, and neighbors can like, share, and comment using their own name to coordinate help.', items: ['Open named comments', 'Together We Care spirit'] },
+  '01 CareNest • Rapid Crisis Posts': { owner: 'CareNest • Real Need', desc: 'Built for moments when a friend or neighbor urgently needs treatment funds, blood support, or immediate help.', items: ['Upload photo or video', 'Describe how people can help'] },
+  '02 CareNest • OTP Trust Shield': { owner: 'CareNest • Authenticity', desc: 'Name + 10-digit phone + 4-digit OTP verification ensures every CareNest post is accountable and genuine.', items: ['4-digit OTP check', 'Masked phone badge'] },
+  '03 CareNest • Web-Wide Rally': { owner: 'CareNest • Collective Action', desc: 'Turns passive viewers into an active support circle through instant alerts, shares, and named comments.', items: ['Broadcast notification', 'Community encouragement'] },
   'Aurora 2026 — Annual Day Program': { owner: 'Annual Day • 30 Dec 2026 • 4:30 PM', desc: 'Aurora 2026 — An Eye of Symphony and Talent at Sri Ravichandra School & Jr College.', items: ['Performances & talent', '30 Dec 2026 at 4:30 PM evening'] },
   'World Ozone Day': { owner: 'School Event • 16 September', desc: 'Save Ozone Layer, Save Life — protecting harmful UV rays and supporting life on Earth.', items: ['Cleaner air & greener Earth', 'Student awareness'] },
   'Parent-Teacher Meeting': { owner: 'School Event • 28/11/2026', desc: 'Together for a Brighter Future — Parent-Teacher Meeting at Sri Ravichandra School & Jr College.', items: ['Discuss progress', 'Share concerns & plan learning'] },
@@ -977,6 +1031,26 @@ const details = {
   'Mathematics Day': { owner: 'Completed', desc: 'Logic puzzles and problem-solving brilliance.', items: ['Archived highlight'] },
   'Future ?': { owner: 'Next Chapter', desc: 'Official Nax × Ravichandra tie-up expanding into 2027.', items: ['New builds', 'Student incubators'] }
 };
+
+extraCompletedEvents.forEach((ev, idx) => {
+  const card = document.createElement('article');
+  card.className = 'work-card no-img' + (idx >= 3 ? ' hidden-event' : '');
+  card.dataset.key = ev.title;
+  card.innerHTML = `<div class="work-card-body"><span class="pill-done">✓ Completed • ${ev.date}</span><h3>${ev.title}</h3><p>“${ev.desc}”</p></div>`;
+  eventsGrid.appendChild(card);
+  details[ev.title] = { owner: `Completed Event • ${ev.date}`, desc: ev.desc, items: ['Sri Ravichandra CBSE School Archive', 'Completed milestone'] };
+});
+
+let allEventsShown = false;
+viewMoreBtn.addEventListener('click', () => {
+  allEventsShown = !allEventsShown;
+  document.querySelectorAll('.work-card.hidden-event').forEach((card) => {
+    card.style.display = allEventsShown ? 'flex' : 'none';
+  });
+  viewMoreBtn.textContent = allEventsShown ? 'Show Fewer Events' : 'View More Events (+17 More)';
+  viewMoreBtn.setAttribute('aria-expanded', String(allEventsShown));
+});
+
 const inspector = document.getElementById('feature-inspector');
 function openInspector(key) {
   const d = details[key];
@@ -988,7 +1062,10 @@ function openInspector(key) {
   inspector.style.display = 'block';
   inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-document.querySelectorAll('[data-key]').forEach((el) => el.addEventListener('click', () => openInspector(el.dataset.key)));
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('[data-key]');
+  if (target) openInspector(target.dataset.key);
+});
 document.getElementById('future-box').addEventListener('click', () => openInspector('Future ?'));
 document.getElementById('fi-close').addEventListener('click', () => inspector.style.display = 'none');
 document.querySelectorAll('.dance-word').forEach((btn) => {
